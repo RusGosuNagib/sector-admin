@@ -1,0 +1,8 @@
+{
+  "data": [
+    { "name": "N. HAYASHI", "initials": "NH", "code": "OP-1042" },
+    { "name": "S. VOLKOV", "initials": "SV", "code": "OP-0981" },
+    { "name": "K. VOSS", "initials": "KV", "code": "OP-0001" }
+  ],
+  "requestId": "fixture-operators"
+}

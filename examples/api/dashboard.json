@@ -1,0 +1,24 @@
+{
+  "data": {
+    "transactions": [
+      { "id": "TRX-8432", "operator": "N. HAYASHI", "sector": "ORBITAL RELAY", "amount": 32100, "status": "complete", "date": "2026-12-05T15:02" }
+    ],
+    "operators": [
+      { "name": "N. HAYASHI", "initials": "NH", "code": "OP-1042" }
+    ],
+    "incidents": [
+      { "icon": "zap", "tone": "danger", "title": "Power surge detected", "text": "Reactor A spiked to 118% for 0.4s.", "at": "2026-12-05T20:58:00Z", "sector": "SECTOR 04" }
+    ],
+    "sessions": [
+      { "icon": "monitor", "tone": "accent", "device": "CONTROL TERMINAL", "meta": "NODE-01", "location": "NEON DISTRICT", "ip": "10.77.4.201", "at": "2026-12-05T21:00:00Z", "status": "CURRENT", "statusTone": "ok" }
+    ],
+    "activity": [
+      { "id": "ACT-1042", "at": "2026-12-05T21:00:00Z", "type": "AUTH", "operator": "K. VOSS", "text": "Signed in from control terminal", "severity": "ok", "ip": "10.77.4.201" }
+    ],
+    "notifications": [
+      { "id": "NTF-01", "icon": "alert-triangle", "tone": "warn", "title": "Relay offline", "text": "Sector 04 uplink lost.", "at": "2026-12-05T20:58:00Z", "read": false }
+    ],
+    "charts": {}
+  },
+  "requestId": "fixture-dashboard"
+}

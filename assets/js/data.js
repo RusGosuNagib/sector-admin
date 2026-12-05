@@ -416,52 +416,214 @@
     renderAll();
   }
 
+  var dataState = {
+    status: "idle",
+    source: null,
+    error: null,
+    meta: null
+  };
+
+  function normalizeOperators(value) {
+    if (!value) return operators;
+    if (!Array.isArray(value)) return value;
+
+    var map = {};
+    value.forEach(function (item) {
+      var name = item.name || item.operator || item.code;
+      if (name) map[name] = item;
+    });
+    return map;
+  }
+
+  /**
+   * Apply a dashboard payload (plain or `{ data, meta }` envelope) to the data layer.
+   * @param {object} payload
+   * @returns {object}
+   */
+  function applyPayload(payload) {
+    var data = payload && Object.prototype.hasOwnProperty.call(payload, "data") ? payload.data : payload;
+    if (!data || typeof data !== "object") return window.SectorData;
+
+    if (Array.isArray(data.transactions)) transactions = data.transactions;
+    if (Array.isArray(data.incidents)) incidents = data.incidents;
+    if (Array.isArray(data.sessions)) sessions = data.sessions;
+    if (data.operators) operators = normalizeOperators(data.operators);
+    if (Array.isArray(data.activity)) activity = data.activity;
+    if (data.charts) charts = data.charts;
+
+    if (Array.isArray(data.notifications)) {
+      notifications = data.notifications.map(function (item, index) {
+        if (!item.id) item.id = "NTF-" + String(index + 1).padStart(2, "0");
+        if (typeof item.read !== "boolean") item.read = false;
+        return item;
+      });
+      loadReadState();
+    }
+
+    api.transactions = transactions;
+    api.operators = operators;
+    api.incidents = incidents;
+    api.sessions = sessions;
+    api.activity = activity;
+    api.notifications = notifications;
+    api.charts = charts;
+    window.SectorData = api;
+
+    renderAll();
+    return api;
+  }
+
+  function errorStatus(error) {
+    return error && typeof error.status === "number" ? error.status : 0;
+  }
+
+  function failData(error, source) {
+    dataState.status = "error";
+    dataState.error = error;
+    dataState.source = source || dataState.source;
+
+    document.dispatchEvent(new CustomEvent("sector:data-error", {
+      detail: { error: error, source: dataState.source, status: errorStatus(error) }
+    }));
+
+    if (errorStatus(error) === 403) {
+      document.dispatchEvent(new CustomEvent("sector:data-forbidden", {
+        detail: { error: error, source: dataState.source }
+      }));
+    }
+
+    throw error;
+  }
+
   /**
    * Load a data payload from an API endpoint and re-render the page.
-   * Called without a URL it resolves with the bundled demo data.
-   * @param {string} [url]
+   * Called without a source it resolves with the bundled demo data.
+   * @param {string|object|Promise} [source] URL, payload or promise
+   * @param {object} [options]
    * @returns {Promise<object>}
    */
-  function load(url) {
-    if (!url) return Promise.resolve(window.SectorData);
+  function load(source, options) {
+    options = options || {};
 
-    document.dispatchEvent(new CustomEvent("sector:data-loading"));
+    if (!source) return Promise.resolve(window.SectorData);
 
-    return fetch(url, { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("Data request failed with " + response.status);
-        return response.json();
-      })
-      .then(function (payload) {
-        if (Array.isArray(payload.transactions)) transactions = payload.transactions;
-        if (Array.isArray(payload.incidents)) incidents = payload.incidents;
-        if (Array.isArray(payload.sessions)) sessions = payload.sessions;
-        if (Array.isArray(payload.notifications)) {
-          notifications = payload.notifications.map(function (item, index) {
-            if (!item.id) item.id = "NTF-" + String(index + 1).padStart(2, "0");
-            if (typeof item.read !== "boolean") item.read = false;
-            return item;
-          });
-          loadReadState();
+    dataState.status = "loading";
+    dataState.source = typeof source === "string" ? source : "inline";
+    document.dispatchEvent(new CustomEvent("sector:data-loading", {
+      detail: { source: dataState.source }
+    }));
+
+    var request;
+
+    if (typeof source === "string") {
+      if (window.Sector.api) {
+        request = window.Sector.api.request(source, {
+          method: "GET",
+          query: options.query,
+          timeout: options.timeout,
+          signal: options.signal
+        });
+      } else {
+        request = fetch(source, { cache: "no-store" }).then(function (response) {
+          if (!response.ok) throw new Error("Data request failed with " + response.status);
+          return response.json();
+        });
+      }
+    } else {
+      request = Promise.resolve(source);
+    }
+
+    return request.then(function (response) {
+      var payload = response && Object.prototype.hasOwnProperty.call(response, "data") && response.meta !== undefined
+        ? response.data
+        : response;
+
+      applyPayload(payload);
+      dataState.status = "ready";
+      dataState.error = null;
+      dataState.meta = response && response.meta ? response.meta : null;
+
+      document.dispatchEvent(new CustomEvent("sector:data-loaded", {
+        detail: {
+          meta: dataState.meta,
+          requestId: response && response.requestId ? response.requestId : null,
+          source: dataState.source
         }
-        if (payload.charts) charts = payload.charts;
+      }));
 
-        window.SectorData.transactions = transactions;
-        window.SectorData.incidents = incidents;
-        window.SectorData.sessions = sessions;
-        window.SectorData.notifications = notifications;
-        if (Array.isArray(payload.activity)) activity = payload.activity;
-        window.SectorData.activity = activity;
-        window.SectorData.charts = charts;
+      return window.SectorData;
+    }).catch(function (error) {
+      return failData(error, dataState.source);
+    });
+  }
 
-        renderAll();
-        document.dispatchEvent(new CustomEvent("sector:data-loaded"));
-        return window.SectorData;
-      })
-      .catch(function (error) {
-        document.dispatchEvent(new CustomEvent("sector:data-error"));
-        throw error;
-      });
+  /**
+   * Connect the demo data layer to a REST API exposing resource endpoints.
+   * Expected endpoints: /transactions, /operators, /activity, /notifications, /charts.
+   * @param {string} [baseUrl]
+   * @param {object} [options]
+   * @returns {Promise<object>}
+   */
+  function connect(baseUrl, options) {
+    options = options || {};
+
+    if (!window.Sector.api) {
+      return Promise.reject(new Error("Sector.api is not loaded"));
+    }
+
+    window.Sector.api.configure({
+      baseUrl: baseUrl || options.baseUrl || "",
+      token: options.token,
+      timeout: options.timeout,
+      retries: options.retries,
+      onUnauthorized: options.onUnauthorized
+    });
+
+    var query = options.query || { page: 1, pageSize: 100 };
+    dataState.status = "loading";
+    dataState.source = "connect";
+    document.dispatchEvent(new CustomEvent("sector:data-loading", {
+      detail: { source: "connect" }
+    }));
+
+    var apiClient = window.Sector.api;
+
+    return Promise.all([
+      apiClient.get("transactions", query),
+      apiClient.get("operators", options.operatorsQuery || {}),
+      apiClient.get("activity", query),
+      apiClient.get("notifications", query),
+      apiClient.get("charts")
+    ]).then(function (results) {
+      var payload = {
+        transactions: results[0].data,
+        operators: results[1].data,
+        activity: results[2].data,
+        notifications: results[3].data,
+        charts: results[4].data
+      };
+
+      applyPayload(payload);
+      dataState.status = "ready";
+      dataState.error = null;
+      dataState.meta = {
+        transactions: results[0].meta,
+        activity: results[2].meta,
+        notifications: results[3].meta
+      };
+
+      document.dispatchEvent(new CustomEvent("sector:data-loaded", {
+        detail: {
+          meta: dataState.meta,
+          requestId: results[0].requestId,
+          source: "connect"
+        }
+      }));
+
+      return window.SectorData;
+    }).catch(function (error) {
+      return failData(error, "connect");
+    });
   }
 
   loadReadState();
@@ -477,6 +639,16 @@
     charts: charts,
     renderAll: renderAll,
     load: load,
+    connect: connect,
+    applyPayload: applyPayload,
+    state: function () {
+      return {
+        status: dataState.status,
+        source: dataState.source,
+        error: dataState.error,
+        meta: dataState.meta
+      };
+    },
     removeTransactions: removeTransactions,
     restoreTransactions: restoreTransactions,
     unreadNotifications: unreadNotifications,

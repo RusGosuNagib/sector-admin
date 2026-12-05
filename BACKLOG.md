@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 144 Playwright-теста, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 151 Playwright-тест, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 33 / 58 · **В работе:** — · **Следующий:** 34
+**Готово:** 34 / 58 · **В работе:** — · **Следующий:** 35
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -442,7 +442,7 @@
 
 Новая очередь после визуального и UX-бэклога. Цель — превратить Sector UI из сильного zero-build шаблона в production-ready админ-каркас, который можно ставить на реальный backend и использовать как замену AdminLTE.
 
-### [ ] 34 · API-01. Версионированный контракт API и адаптеры данных
+### [x] 34 · API-01. Версионированный контракт API и адаптеры данных
 **Файлы:** `assets/js/api.js` (new), `assets/js/data.js`, `docs/api.md` (new), `examples/`.
 
 - Описать JSON-контракт: ресурсы, поля, типы, nullability, pagination/sort/filter envelope, error envelope, request id.
@@ -452,6 +452,8 @@
 - Единые состояния `loading / empty / error / forbidden` для всех data-блоков.
 
 **AC:** страницу можно переключить с демо-данных на API через конфиг; 401/403/422/500 показывают понятное состояние без console errors.
+
+**Сделано:** `assets/js/api.js` с envelope `{data,meta,requestId}`, `ApiError`, retry/backoff, timeout/abort, auth-token, 401/403/429 событиями; `SectorData.load/connect/applyPayload/state`; `examples/api` fixtures; `docs/api.md`; forbidden-state toast и a11y перерисовка activity. 7 contract-тестов, всего 151.
 
 ### [ ] 35 · AUTH-01. Аутентификация, сессии и RBAC
 **Файлы:** `assets/js/auth.js` (new), `login.html`, `assets/js/shell.js`, `app.js`, все страницы.
@@ -836,6 +838,7 @@
 | 31 | EXP-03. Anchor Positioning | DONE | 2026-12-05 | — (uncommitted) |
 | 32 | EXP-04. Web Components | DONE | 2026-12-05 | — (uncommitted) |
 | 33 | EXP-05. Тема через color input | DONE | 2026-12-05 | — (uncommitted) |
+| 34 | API-01. Контракт API и адаптеры | DONE | 2026-12-06 | — |
 
 ---
 

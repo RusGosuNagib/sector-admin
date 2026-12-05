@@ -1,0 +1,9 @@
+{
+  "data": [
+    { "id": "TRX-8432", "operator": "N. HAYASHI", "sector": "ORBITAL RELAY", "amount": 32100, "status": "complete", "date": "2026-12-05T15:02" },
+    { "id": "TRX-8431", "operator": "S. VOLKOV", "sector": "RED ZONE", "amount": 8450, "status": "pending", "date": "2026-12-05T14:47" },
+    { "id": "TRX-8430", "operator": "D. RIOS", "sector": "NEON DISTRICT", "amount": 19980, "status": "complete", "date": "2026-12-05T14:21" }
+  ],
+  "meta": { "page": 1, "pageSize": 25, "total": 1284, "totalPages": 52 },
+  "requestId": "fixture-transactions"
+}

@@ -1,0 +1,8 @@
+{
+  "data": [
+    { "id": "NTF-01", "icon": "alert-triangle", "tone": "warn", "title": "Relay offline", "text": "Sector 04 uplink lost. Failover engaged.", "at": "2026-12-05T20:58:00Z", "read": false },
+    { "id": "NTF-02", "icon": "shield", "tone": "", "title": "Access request", "text": "Operator N-77 requests level 4 clearance.", "at": "2026-12-05T20:42:00Z", "read": false }
+  ],
+  "meta": { "page": 1, "pageSize": 25, "total": 2, "totalPages": 1 },
+  "requestId": "fixture-notifications"
+}

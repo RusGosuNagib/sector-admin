@@ -1130,8 +1130,10 @@
       if (exportBtn) exportBtn.addEventListener("click", exportCsv);
 
       document.addEventListener("sector:data-loading", function () { setLoading(true); });
-      document.addEventListener("sector:data-error", function () {
+      document.addEventListener("sector:data-error", function (event) {
         setLoading(false);
+        var status = event.detail && event.detail.status;
+        if (status === 403) return;
         toast("Data error", "The dataset could not be loaded.", "danger");
       });
       document.addEventListener("sector:data-rendered", function () {
@@ -2000,6 +2002,10 @@
           toast("Copy", text, "accent");
         }
       }
+    });
+
+    document.addEventListener("sector:data-forbidden", function () {
+      toast("Access denied", "Your role cannot load this dataset.", "danger");
     });
 
     document.addEventListener("keydown", function (event) {

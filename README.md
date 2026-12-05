@@ -54,6 +54,10 @@
 ├── THIRD_PARTY_NOTICES.md
 ├── BACKLOG.md
 ├── CHANGELOG.md
+├── docs/
+│   └── api.md
+├── examples/
+│   └── api/
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.js
@@ -69,6 +73,7 @@
 │   ├── shell.spec.js
 │   ├── data.spec.js
 │   ├── api.spec.js
+│   ├── api-client.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -112,7 +117,8 @@
     │   ├── prefs.js        # раннее применение темы (без мигания)
     │   ├── icons.js        # инлайн SVG-иконки
     │   ├── dom.js          # DOM/focus/scroll-утилиты
-    │   ├── config.js       # валюта и локаль проекта
+    │   ├── config.js       # валюта, локаль и API-настройки
+    │   ├── api.js          # fetch-клиент, envelope, retry/abort
     │   ├── i18n.js         # Intl-форматирование и словарь EN/RU
     │   ├── data.js         # демо-данные и рендер
     │   ├── shell.js        # общий app shell
@@ -154,7 +160,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 144 Playwright-теста
+npm test           # 151 Playwright-тест
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -176,6 +182,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Шрифты**: 5 локальных WOFF2-сабсетов (~47 KB), `font-display: swap`, preload регулярных начертаний, OFL-лицензии; Google Fonts не используется.
 - **Навигация**: сворачиваемый desktop-sidebar (icon rail), compact density, command palette (`⌘K`) с операторами и транзакциями.
 - **Страницы**: settings, activity и notifications с локальным сохранением, CSV и общим состоянием badge.
+- **API-слой**: `Sector.api` с envelope `{data,meta,requestId}`, retry/backoff, timeout/abort, auth-token и событиями 401/403/429; `SectorData.connect()` для ресурсных endpoint’ов.
 - **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.
 - **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt и sitemap.xml.
 - **Эксперименты**: view transitions, container queries, optional data Web Components и кастомный accent с проверкой контраста.
@@ -263,6 +270,9 @@ Sector.i18n.locale / currency
 Sector.i18n.t("key", vars)
 Sector.i18n.formatMoney / formatDate / formatClock / formatRelativeTime
 Sector.i18n.apply(root?)                // применить data-i18n
+Sector.api.get/post/patch/configure        // API-клиент
+SectorData.connect("/api")               // ресурсная загрузка
+SectorData.load("/api/dashboard")        // единый payload/envelope
 Sector.live.tick / start / stop         // demo telemetry
 Sector.components                      // <sector-chart> / <sector-table>
 ```

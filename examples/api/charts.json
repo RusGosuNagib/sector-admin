@@ -1,0 +1,14 @@
+{
+  "data": {
+    "throughput-24h": {
+      "type": "line",
+      "unit": "TB/S",
+      "labels": ["00", "04", "08", "12", "16", "20"],
+      "series": [
+        { "name": "INBOUND", "color": "accent", "fill": true, "data": [42, 38, 62, 88, 84, 52] },
+        { "name": "OUTBOUND", "color": "muted", "fill": false, "dash": true, "data": [28, 25, 44, 67, 66, 39] }
+      ]
+    }
+  },
+  "requestId": "fixture-charts"
+}

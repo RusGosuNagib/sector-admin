@@ -405,6 +405,7 @@
       });
     }
 
+    document.addEventListener("sector:data-loaded", render);
     render();
   }
 
@@ -568,6 +569,7 @@
     });
 
     document.addEventListener("sector:notifications", render);
+    document.addEventListener("sector:data-loaded", render);
     render();
   }
 

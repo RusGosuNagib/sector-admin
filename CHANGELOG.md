@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Live dashboard telemetry with pause/resume and reduced-motion support.
 - Print stylesheet, Open Graph/Twitter metadata, web manifest, icons, robots.txt and sitemap.xml.
 - Cross-document view transitions, container queries and optional `<sector-chart>` / `<sector-table>` prototypes.
+- Versioned API client with envelope unwrapping, retries, abort/timeout, auth and error events; `SectorData.connect()` and contract fixtures.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.
