@@ -1,0 +1,342 @@
+# Sector UI — Sector Admin
+
+Индустриальный киберпанк-шаблон админки на чистом HTML / CSS / JS. Вдохновлён классическими admin-шаблонами, но с собственной визуальной системой: жёлтый сигнальный акцент на почти чёрном фоне, срезанные углы, hazard-полосы, сетка, сканлайны, HUD-элементы и моноширинные подписи.
+
+**Zero-build рантайм.** Шаблон не требует сборки; `devDependencies` используются только для тестов и линтеров. Внешних запросов нет: шрифты и иконки лежат в репозитории, страницы работают офлайн.
+
+## Нейминг
+
+- UI-kit — **Sector UI**
+- Шаблон — **Sector Admin**
+- npm-пакет — `sector-ui`
+- CSS-префикс — `sector-` или `sc-`
+- Слоган — *Industrial cyberpunk admin interface*
+
+---
+
+## Страницы
+
+| Файл | Назначение |
+| --- | --- |
+| `index.html` | Dashboard: KPI, throughput-график, сектора, питание, матрица узлов, лента инцидентов |
+| `tables.html` | Реестр данных: поиск, фильтр, сортировка, пагинация, массовый выбор |
+| `charts.html` | Графики: line, bar, donut, gauges, sparklines, heatmap |
+| `forms.html` | Формы: валидация по blur, маски, dropzone, счётчик bio, async-submit |
+| `components.html` | UI-kit: кнопки, чипы, алерты, прогресс, табы, аккордеон, модалки, тосты |
+| `elements.html` | Visual Kit: 20 систем — HUD, брутализм, alert, глифы, баннеры, news/palette/brand/platform/welcome-модули, control deck и campaign |
+| `profile.html` | Профиль оператора: таймлайн, скиллы, сессии, danger zone |
+| `settings.html` | Настройки: профиль, безопасность, API-токены, уведомления, тема и язык |
+| `activity.html` | Журнал аудита: фильтры, таблица, timeline и CSV |
+| `notifications.html` | Центр уведомлений: группы, unread/read фильтры, mark-all и удаление |
+| `login.html` | Экран авторизации (демо-вход → dashboard) |
+| `404.html` | Страница ошибки с glitch-эффектом |
+
+## Структура
+
+```
+.
+├── index.html
+├── tables.html
+├── charts.html
+├── forms.html
+├── components.html
+├── elements.html
+├── profile.html
+├── settings.html
+├── activity.html
+├── notifications.html
+├── login.html
+├── 404.html
+├── manifest.webmanifest
+├── robots.txt
+├── sitemap.xml
+├── LICENSE
+├── THIRD_PARTY_NOTICES.md
+├── BACKLOG.md
+├── CHANGELOG.md
+├── package.json
+├── package-lock.json
+├── playwright.config.js
+├── eslint.config.js
+├── stylelint.config.js
+├── .htmlvalidate.json
+├── jsconfig.json
+├── .editorconfig
+├── .nvmrc
+├── tests/
+│   ├── smoke.spec.js
+│   ├── interactions.spec.js
+│   ├── shell.spec.js
+│   ├── data.spec.js
+│   ├── api.spec.js
+│   ├── table.spec.js
+│   ├── forms.spec.js
+│   ├── charts.spec.js
+│   ├── search.spec.js
+│   ├── i18n.spec.js
+│   ├── perf.spec.js
+│   ├── security.spec.js
+│   ├── content.spec.js
+│   ├── sidebar.spec.js
+│   ├── density.spec.js
+│   ├── settings.spec.js
+│   ├── activity.spec.js
+│   ├── notifications.spec.js
+│   ├── live.spec.js
+│   ├── print.spec.js
+│   ├── pwa.spec.js
+│   ├── theme.spec.js
+│   ├── components.spec.js
+│   ├── modern-css.spec.js
+│   ├── integrity.spec.js
+│   └── a11y.spec.js
+├── scripts/
+│   ├── serve.mjs
+│   └── check-content.mjs
+├── .github/workflows/ci.yml
+└── assets/
+    ├── css/
+    │   ├── base.css        # токены, reset, утилиты, z-index
+    │   ├── layout.css      # каркас: sidebar, topbar, settings, auth, 404
+    │   ├── buttons.css     # кнопки, чипы, алерты, аватары, статы
+    │   ├── data-display.css# панели, прогресс, табы, timeline, terminal
+    │   ├── tables.css      # таблицы, тулбары, пагинация
+    │   ├── forms.css       # поля, селекты, switch, dropzone
+    │   ├── overlays.css    # модалки, тосты, tooltips
+    │   ├── pages.css       # стили конкретных страниц
+    │   ├── print.css       # печать и @page
+    │   ├── visual.css      # Visual Kit foundations
+    │   ├── visual-modules.css # Visual Kit batch 02–03
+    │   └── visual-hardware.css # Visual Kit batch 04
+    ├── js/
+    │   ├── prefs.js        # раннее применение темы (без мигания)
+    │   ├── icons.js        # инлайн SVG-иконки
+    │   ├── dom.js          # DOM/focus/scroll-утилиты
+    │   ├── config.js       # валюта и локаль проекта
+    │   ├── i18n.js         # Intl-форматирование и словарь EN/RU
+    │   ├── data.js         # демо-данные и рендер
+    │   ├── shell.js        # общий app shell
+    │   ├── app.js          # поведение интерфейса
+    │   ├── pages.js        # settings / activity / notifications
+    │   ├── components.js   # optional <sector-chart> / <sector-table>
+    │   ├── visual.js       # replay-анимации на странице Visual Kit
+    │   └── charts.js       # canvas-графики без библиотек
+    ├── img/
+    │   ├── favicon.svg
+    │   ├── og-cover.png
+    │   ├── icon-192.png
+    │   ├── icon-512.png
+    │   ├── icon-maskable-512.png
+    │   └── apple-touch-icon.png
+    └── fonts/
+        ├── chakra-petch-400.woff2
+        ├── chakra-petch-500.woff2
+        ├── chakra-petch-600.woff2
+        ├── chakra-petch-700.woff2
+        ├── share-tech-mono-400.woff2
+        ├── OFL-ChakraPetch.txt
+        └── OFL-ShareTechMono.txt
+```
+
+## Быстрый старт
+
+Просто откройте `index.html` в браузере. Всё работает по `file://` без интернета. Для стабильной загрузки WOFF2 рекомендуется локальный сервер.
+
+Либо запустите локальный сервер:
+
+```bash
+python3 -m http.server 8080
+# http://localhost:8080
+```
+
+## Разработка и тесты
+
+```bash
+npm install
+npm run serve      # http://127.0.0.1:4173
+npm test           # 144 Playwright-теста
+npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
+npm run lint       # HTML + CSS + JS + content-lint
+```
+
+CI находится в `.github/workflows/ci.yml`: install → lint → Playwright Chromium → tests. Dev-сервер отдаёт gzip и security headers; Lighthouse на dashboard/login: Performance 98/99, Accessibility 100.
+
+## Что уже работает
+
+- **Адаптивность**: off-canvas sidebar до 1180px, мобильные сетки и тулбары.
+- **Появление**: 4 акцента (жёлтый / циан / красный / зелёный), сканлайны, фоновая сетка, отключение анимаций. Настройки сохраняются в `localStorage` (`sector.prefs`).
+- **Данные**: единый `assets/js/data.js` для реестра, dashboard-лент, сессий и графиков; есть `load(url)`-адаптер для будущего API.
+- **Таблицы**: URL/localStorage-состояние, debounce-поиск, сортировка мышью и клавиатурой, page size, CSV-экспорт, empty/skeleton и bulk delete с Undo.
+- **Формы**: валидация по blur/submit, маски карты и callsign, dropzone с MIME/размером, счётчик bio, async-submit с Retry и подтверждение Discard.
+- **Оверлеи**: модалки, тосты, dropdown-меню, tooltips, кастомные checkbox / radio / switch.
+- **Графики**: собственный canvas-рендер с tooltip/crosshair, клавиатурой, скрытой data-таблицей, переключением серий из легенды, экспортом PNG/CSV и ленивым рендером через `IntersectionObserver`. Данные — в `assets/js/data.js` (`charts`).
+- **Поиск и уведомления**: командная палитра (`⌘K` / `Ctrl+K`) по страницам и действиям, клавиатурная навигация; непрочитанные уведомления, mark-all/individual read, badge и счётчик с сохранением состояния.
+- **Локализация**: даты, время, числа и валюта через `Intl`; системная локаль, `?lang=ru`, 12/24h и `SECTOR_CONFIG` для валюты/локали.
+- **Доступность**: контраст WCAG AA, видимый focus-visible, `forced-colors`, `prefers-contrast: more`, `prefers-reduced-transparency`; axe проходит с включённым `color-contrast` на основных страницах, Lighthouse Accessibility 100.
+- **Шрифты**: 5 локальных WOFF2-сабсетов (~47 KB), `font-display: swap`, preload регулярных начертаний, OFL-лицензии; Google Fonts не используется.
+- **Навигация**: сворачиваемый desktop-sidebar (icon rail), compact density, command palette (`⌘K`) с операторами и транзакциями.
+- **Страницы**: settings, activity и notifications с локальным сохранением, CSV и общим состоянием badge.
+- **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.
+- **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt и sitemap.xml.
+- **Эксперименты**: view transitions, container queries, optional data Web Components и кастомный accent с проверкой контраста.
+- **Иконки**: SVG-спрайт в `assets/js/icons.js`, без иконочных шрифтов и CDN.
+- **Visual Kit**: `elements.html` — 20 систем: HUD-рамки и шкалы, брутализм, breach-alert, глифы, баннеры, slanted-hero, info/media/platform-модули, news & details, palette, brand split, welcome-терминал, control deck, warning system и start page. Всё на CSS/SVG.
+
+## Кастомизация
+
+### Цвета и токены
+
+Все основные переменные — в начале `assets/css/base.css`:
+
+```css
+:root {
+  --bg: #070809;
+  --panel: #0f1013;
+  --ink: #f2efe3;
+  --accent: #ffc400;
+  --accent-2: #ffe066;
+  --ok: #c6f55a;
+  --info: #59d6ff;
+  --warn: #ff9f0a;
+  --danger: #ff4438;
+}
+```
+
+Пресеты акцента переопределяют `--accent*` через `[data-accent="cyan|red|green"]`. Чтобы добавить свой, продублируйте блок и добавьте кнопку в разметку drawer'а:
+
+```html
+<button class="swatch" style="--sw:#b26bff" data-accent-set="violet"></button>
+```
+
+и CSS:
+
+```css
+[data-accent="violet"] {
+  --accent: #b26bff;
+  --accent-2: #d9b8ff;
+  --accent-soft: rgba(178, 107, 255, .12);
+  --accent-line: rgba(178, 107, 255, .34);
+  --accent-ink: #0a0a0a;
+}
+```
+
+### Бренд
+
+Логотип — инлайн-SVG в `.brand` на каждой странице. Название и подпись:
+
+```html
+<span class="brand__text"><strong>SECTOR</strong><small>ADMIN SYSTEM</small></span>
+```
+
+### Новая страница
+
+Скопируйте любой внутренний файл, замените `<main class="content">…</main>`, обновите `title`, активный пункт меню (`is-active` + `aria-current="page"`) и добавьте ссылку в sidebar на всех страницах.
+
+### Шрифты
+
+Шрифты лежат локально в `assets/fonts/` и подключены через `@font-face` в `base.css`:
+
+- `Chakra Petch` 400/500/600/700 — интерфейс и заголовки;
+- `Share Tech Mono` 400 — метки, цифры, технические подписи.
+
+Используется latin-сабсет, `font-display: swap` и `preload` только для регулярных начертаний. Лицензии OFL лежат рядом со шрифтами.
+
+## JS API
+
+Все модули собраны в единый namespace `window.Sector`:
+
+```js
+Sector.icons.render(root?)              // inline SVG
+Sector.charts.render(canvas, animate?)  // canvas-график; tooltip, таблица и экспорт создаются автоматически
+Sector.data.renderAll()                 // реестр, ленты, сессии
+Sector.data.load("/api/dashboard")      // адаптер данных
+Sector.dom.$ / $$ / on / debounce
+Sector.dom.formatMoney / formatDate
+Sector.dom.lockScroll / trapFocus
+Sector.ui.openModal / closeModal
+Sector.ui.openSettings / closeSettings
+Sector.toast(...)                       // ok | danger | warn | accent
+Sector.prefs.get()
+Sector.shell.nav
+Sector.shell.renderNotifications()    // перерисовать колокольчик и счётчик
+Sector.i18n.locale / currency
+Sector.i18n.t("key", vars)
+Sector.i18n.formatMoney / formatDate / formatClock / formatRelativeTime
+Sector.i18n.apply(root?)                // применить data-i18n
+Sector.live.tick / start / stop         // demo telemetry
+Sector.components                      // <sector-chart> / <sector-table>
+```
+
+Старые алиасы `SectorIcons`, `SectorCharts`, `SectorData` и `sectorToast` сохранены для совместимости.
+
+Разметка графика:
+
+```html
+<canvas data-chart="line" data-set="throughput-24h" aria-label="Throughput chart"></canvas>
+<canvas data-chart="bar"  data-set="load-bar"></canvas>
+<canvas data-chart="donut" data-set="mix"></canvas>
+<canvas data-chart="spark" data-values="10,14,12,18,17,22"></canvas>
+<canvas data-chart="heat"  data-set="heat"></canvas>
+```
+
+## Security headers
+
+Строгий CSP уже применяется dev-сервером и лежит готовым конфигом для хостингов:
+
+- `_headers` — Netlify / Cloudflare Pages;
+- `vercel.json` — Vercel;
+- `scripts/serve.mjs` — локальный preview.
+
+Политика не использует `unsafe-inline`:
+
+```text
+default-src 'self'; script-src 'self'; style-src 'self';
+img-src 'self' data:; font-src 'self'; connect-src 'self';
+manifest-src 'self'; base-uri 'self'; form-action 'self';
+frame-ancestors 'none'; object-src 'none'
+```
+
+Дополнительно отдаются `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `X-Frame-Options: DENY` и `Cross-Origin-Opener-Policy: same-origin`.
+
+Для nginx:
+
+```nginx
+add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "no-referrer" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+add_header X-Frame-Options "DENY" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+```
+
+Инлайновые `style`-атрибуты заменены на `data-var`, значения применяются из `app.js`; инлайновых скриптов и `<style>` нет.
+
+**Формы демонстрационные.** Submit в `forms.html` и `login.html` имитируется таймером в `app.js`; данные никуда не отправляются. Перед подключением к реальному API добавьте серверную валидацию, CSRF-защиту, rate limiting и хранение секретов вне клиента.
+
+## Заметки
+
+- Шаблон не использует фреймворки и сборщики — удобно натягивать на любой бэкенд (Laravel, Django, Rails, Express, статический хостинг).
+- Все данные демонстрационные. Подключение API — `Sector.data.load(url)` и замена данных в `assets/js/data.js`.
+- Демо-названия и локации (Neon District, Corporate Zone, Industrial Zone, Orbital Relay) вымышлены и не связаны с существующими брендами.
+- Иконки — stroke-SVG 24×24, текущий цвет через `currentColor`.
+- Поддерживаются актуальные Chrome / Edge / Firefox / Safari. `:has()` используется для radio-карточек и требует современный браузер.
+
+## Лицензии
+
+- Код шаблона — [MIT](LICENSE).
+- Шрифты — SIL Open Font License 1.1 (Chakra Petch, Share Tech Mono), файлы и OFL-лицензии лежат в `assets/fonts/`.
+- Иконки — визуальный язык Feather (MIT) и Lucide (ISC).
+
+Полные тексты лицензий и copyright-уведомления — в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Планы
+
+Технический бэклог, известный техдолг и порядок работ (строго по нумерации) — в [BACKLOG.md](BACKLOG.md). Production parity — секции P4–P6, пункты 34–58.
+
+## Референсы
+
+Визуальное направление собрано по собственному мудборду (HUD-панели, industrial caution, красный неон, монохромный брутализм). Исходные изображения в шаблон не входят.
+
+---
+
+Лицензия кода — MIT. Шрифты распространяются по лицензии SIL Open Font License.

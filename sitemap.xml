@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sector-ui.example/index.html</loc></url>
+  <url><loc>https://sector-ui.example/tables.html</loc></url>
+  <url><loc>https://sector-ui.example/charts.html</loc></url>
+  <url><loc>https://sector-ui.example/activity.html</loc></url>
+  <url><loc>https://sector-ui.example/forms.html</loc></url>
+  <url><loc>https://sector-ui.example/components.html</loc></url>
+  <url><loc>https://sector-ui.example/elements.html</loc></url>
+  <url><loc>https://sector-ui.example/profile.html</loc></url>
+  <url><loc>https://sector-ui.example/settings.html</loc></url>
+  <url><loc>https://sector-ui.example/notifications.html</loc></url>
+  <url><loc>https://sector-ui.example/login.html</loc></url>
+  <url><loc>https://sector-ui.example/404.html</loc></url>
+</urlset>

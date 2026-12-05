@@ -1,0 +1,49 @@
+{
+  "name": "sector-ui",
+  "version": "1.0.7",
+  "private": true,
+  "description": "Sector UI — industrial cyberpunk admin interface",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "test:a11y": "playwright test tests/a11y.spec.js",
+    "lint": "npm run lint:html && npm run lint:css && npm run lint:js && npm run lint:content",
+    "lint:html": "html-validate \"*.html\"",
+    "lint:css": "stylelint \"assets/css/*.css\"",
+    "lint:js": "eslint \"assets/js/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
+    "lint:content": "node scripts/check-content.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^10.17.1",
+    "stylelint": "^16.26.1"
+  },
+  "author": "Sector UI contributors",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "keywords": [
+    "admin",
+    "dashboard",
+    "cyberpunk",
+    "industrial",
+    "html",
+    "css",
+    "javascript",
+    "ui-kit",
+    "template"
+  ],
+  "files": [
+    "*.html",
+    "assets/**",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}

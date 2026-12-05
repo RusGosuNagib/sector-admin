@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>UI Kit — Sector Admin</title>
+  <meta name="description" content="Sector Admin component library: buttons, chips, alerts, forms, tabs, modals, toasts and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="UI Kit — Sector Admin">
+  <meta property="og:description" content="Sector Admin component library: buttons, chips, alerts, forms, tabs, modals, toasts and more.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/components.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UI Kit — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin component library: buttons, chips, alerts, forms, tabs, modals, toasts and more.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="components">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>INTERFACE</li><li>COMPONENTS</li></ol>
+          <h1 class="page-title glitch" data-text="INTERFACE KIT">INTERFACE KIT</h1>
+          <p class="page-sub">Shared building blocks for the Sector UI control system. Every element follows the active accent signal.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-copy="assets/css/components.css"><span class="ico" data-icon="copy"></span>Copy CSS path</button>
+          <a class="btn btn--primary btn--sm" href="charts.html"><span class="ico" data-icon="chart"></span>View charts</a>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Control elements</h2><span class="eyebrow">01 / INTERACTION</span></div>
+
+      <section class="comp-grid">
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Buttons</h2><span class="mono dim">VARIANTS</span></div>
+          <div class="panel__body">
+            <div class="demo-block">
+              <p class="demo-label">PRIMARY SET</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn--primary">Execute</button>
+                <button type="button" class="btn">Standard</button>
+                <button type="button" class="btn btn--ghost">Ghost</button>
+                <button type="button" class="btn btn--danger">Purge</button>
+                <button type="button" class="btn btn--ok">Approve</button>
+              </div>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label">SIZES &amp; ICONS</p>
+              <div class="btn-row">
+                <button type="button" class="btn btn--primary btn--sm"><span class="ico" data-icon="zap"></span>Small</button>
+                <button type="button" class="btn btn--primary"><span class="ico" data-icon="play"></span>Default</button>
+                <button type="button" class="btn btn--primary btn--lg"><span class="ico" data-icon="power"></span>Large</button>
+                <button type="button" class="btn btn--icon" data-tip="Icon only" aria-label="Refresh"><span class="ico" data-icon="refresh"></span></button>
+                <button type="button" class="btn" data-loading-demo><span class="ico" data-icon="refresh"></span>Run sync</button>
+                <button type="button" class="btn" disabled>Disabled</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Chips &amp; badges</h2><span class="mono dim">STATUS</span></div>
+          <div class="panel__body">
+            <div class="demo-block">
+              <p class="demo-label">STATUS CHIPS</p>
+              <div class="btn-row">
+                <span class="chip chip--ok">ONLINE</span>
+                <span class="chip chip--warn">DEGRADED</span>
+                <span class="chip chip--danger">CRITICAL</span>
+                <span class="chip chip--info">SYNCING</span>
+                <span class="chip chip--accent">NEW</span>
+                <span class="chip chip--muted">ARCHIVED</span>
+              </div>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label">COUNTERS &amp; TAGS</p>
+              <div class="btn-row">
+                <span class="badge">12</span>
+                <span class="badge badge--danger">4</span>
+                <span class="badge badge--muted">0</span>
+                <span class="tag">SECTOR-04</span>
+                <span class="tag">ENCRYPTED</span>
+                <span class="tag">PRIORITY-HIGH</span>
+              </div>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label">STATUS GRID</p>
+              <div class="status-grid">
+                <span class="status-cell"><i class="led"></i>NODE 01 <span class="mono">OK</span></span>
+                <span class="status-cell"><i class="led led--accent"></i>CORE <span class="mono">OK</span></span>
+                <span class="status-cell"><i class="led led--warn"></i>NODE 04 <span class="mono">WARN</span></span>
+                <span class="status-cell"><i class="led led--danger"></i>NODE 10 <span class="mono">CRIT</span></span>
+                <span class="status-cell"><i class="led led--off"></i>NODE 21 <span class="mono">OFF</span></span>
+                <span class="status-cell"><i class="led"></i>UPLINK <span class="mono">OK</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head"><h2>Feedback</h2><span class="eyebrow">02 / SIGNALS</span></div>
+
+      <section class="comp-grid">
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Alerts</h2><span class="mono dim">INLINE</span></div>
+          <div class="panel__body stack gap-10">
+            <div class="alert alert--ok"><span class="ico" data-icon="check"></span><div><strong>BACKUP VERIFIED</strong> — All 12 vaults passed checksum validation.</div></div>
+            <div class="alert alert--warn"><span class="ico" data-icon="alert-triangle"></span><div><strong>DEGRADED NODE</strong> — N-04 is responding above the latency threshold.</div></div>
+            <div class="alert alert--danger"><span class="ico" data-icon="alert-circle"></span><div><strong>BREACH ATTEMPT</strong> — 3 failed authentications from sector 09.</div></div>
+            <div class="alert"><span class="ico" data-icon="info"></span><div><strong>MAINTENANCE</strong> — Core relay reset scheduled at 03:00 UTC.</div><button type="button" class="alert__close" data-dismiss aria-label="Dismiss"><span class="ico" data-icon="close"></span></button></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Progress &amp; meters</h2><span class="mono dim">LOAD</span></div>
+          <div class="panel__body">
+            <div class="demo-block">
+              <p class="demo-label">BAR METERS</p>
+              <div class="health-row"><div class="health-row__top"><span>CPU CLUSTER</span><b>64%</b></div><div class="bar"><i class="bar__fill" data-var="--v:64"></i></div></div>
+              <div class="health-row"><div class="health-row__top"><span>STORAGE</span><b class="warn">81%</b></div><div class="bar bar--warn"><i class="bar__fill" data-var="--v:81"></i></div></div>
+              <div class="health-row"><div class="health-row__top"><span>MEMORY</span><b class="ok">48%</b></div><div class="bar bar--ok"><i class="bar__fill" data-var="--v:48"></i></div></div>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label">SEGMENTED METERS</p>
+              <div class="load-row"><span>REACTOR A</span><b>82%</b><div class="meter"><i class="meter__fill" data-var="--v:82"></i></div></div>
+              <div class="load-row"><span>SHIELD GRID</span><b>47%</b><div class="meter"><i class="meter__fill" data-var="--v:47"></i></div></div>
+            </div>
+            <div class="demo-block">
+              <p class="demo-label">RINGS</p>
+              <div class="ring-row">
+                <div class="ring" data-var="--v:78"><div class="ring__inner"><strong>78%</strong><small>ALPHA</small></div></div>
+                <div class="ring ring--ok" data-var="--v:64"><div class="ring__inner"><strong>64%</strong><small>BETA</small></div></div>
+                <div class="ring ring--danger" data-var="--v:91"><div class="ring__inner"><strong>91%</strong><small>GAMMA</small></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head"><h2>Navigation</h2><span class="eyebrow">03 / FLOW</span></div>
+
+      <section class="comp-grid">
+        <article class="panel" data-tabs-scope>
+          <div class="panel__head"><h2 class="panel__title">Tabs</h2><span class="mono dim">PANELS</span></div>
+          <div class="panel__body">
+            <div class="tabs" data-tabs role="tablist">
+              <button class="tab is-active" type="button" data-tab="tab-overview" role="tab" aria-selected="true">OVERVIEW</button>
+              <button class="tab" type="button" data-tab="tab-specs" role="tab" aria-selected="false">SPECS</button>
+              <button class="tab" type="button" data-tab="tab-logs" role="tab" aria-selected="false">LOGS</button>
+            </div>
+            <div class="tab-panel" data-tab-panel="tab-overview">
+              <p class="muted fs-12">The relay cluster handles 8.42 TB/s of aggregate traffic. All primary routes are encrypted and mirrored across three sectors.</p>
+              <div class="row mt-16"><span class="chip chip--ok">STABLE</span><span class="mono dim fs-9">LAST AUDIT · 05 DEC 2026</span></div>
+            </div>
+            <div class="tab-panel" data-tab-panel="tab-specs" hidden>
+              <ul class="kv">
+                <li><span>THROUGHPUT</span><b>8.42 TB/S</b></li>
+                <li><span>LATENCY</span><b>42 MS</b></li>
+                <li><span>ENCRYPTION</span><b>AES-256</b></li>
+                <li><span>REDUNDANCY</span><b>TRIPLE</b></li>
+              </ul>
+            </div>
+            <div class="tab-panel" data-tab-panel="tab-logs" hidden>
+              <div class="term">
+                <div class="term__line term__dim">[14:02:11] route table synced</div>
+                <div class="term__line term__ok">[14:02:12] 28 nodes acknowledged</div>
+                <div class="term__line term__warn">[14:03:44] n-04 latency 84ms</div>
+                <div class="term__line"><span class="term__prompt">&gt;</span> <span class="term__cursor"></span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Accordion</h2><span class="mono dim">FAQ</span></div>
+          <div class="panel__body">
+            <details class="acc" open>
+              <summary>How is clearance tier assigned?</summary>
+              <div class="acc__body">Clearance is derived from the operator role and requires supervisor approval for level 5 and above. Root access needs a countersigned hardware token.</div>
+            </details>
+            <details class="acc">
+              <summary>Can access modules be revoked?</summary>
+              <div class="acc__body">Yes. Any supervisor can revoke a module instantly from the security console. The change is written to the immutable audit log.</div>
+            </details>
+            <details class="acc">
+              <summary>What happens during a grid resync?</summary>
+              <div class="acc__body">All nodes re-handshake with the control core. Telemetry may pause for up to four seconds while routes are recalculated.</div>
+            </details>
+            <details class="acc">
+              <summary>Where are exports stored?</summary>
+              <div class="acc__body">Exports are written to cold storage vaults and expire after 30 days unless pinned by a supervisor.</div>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head"><h2>Overlays &amp; data</h2><span class="eyebrow">04 / SURFACES</span></div>
+
+      <section class="comp-grid">
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Modals &amp; toasts</h2><span class="mono dim">LAYERS</span></div>
+          <div class="panel__body">
+            <p class="demo-label">DIALOGS</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary" data-modal-open="demoModal"><span class="ico" data-icon="external"></span>Open modal</button>
+              <button type="button" class="btn" data-modal-open="confirmModal"><span class="ico" data-icon="trash"></span>Danger dialog</button>
+            </div>
+            <p class="demo-label mt-18">TOAST SIGNALS</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn--sm btn--ok" data-toast-message="All systems are operating within nominal range." data-toast-title="Status nominal" data-toast-type="ok">Success toast</button>
+              <button type="button" class="btn btn--sm btn--danger" data-toast-message="Uplink to sector 04 was lost." data-toast-title="Connection error" data-toast-type="danger">Error toast</button>
+              <button type="button" class="btn btn--sm" data-toast-message="Node N-04 is responding slowly." data-toast-title="Degraded node" data-toast-type="warn">Warning toast</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Tooltips &amp; avatars</h2><span class="mono dim">SMALL PARTS</span></div>
+          <div class="panel__body">
+            <p class="demo-label">HOVER TOOLTIPS</p>
+            <div class="btn-row">
+              <button type="button" class="icon-btn" data-tip="Inspect record" aria-label="Inspect"><span class="ico" data-icon="eye"></span></button>
+              <button type="button" class="icon-btn" data-tip="Edit record" aria-label="Edit"><span class="ico" data-icon="edit"></span></button>
+              <button type="button" class="icon-btn" data-tip="Purge record" aria-label="Purge"><span class="ico" data-icon="trash"></span></button>
+              <button type="button" class="icon-btn" data-tip="Copy link" aria-label="Copy"><span class="ico" data-icon="link"></span></button>
+            </div>
+            <p class="demo-label mt-18">AVATARS</p>
+            <div class="row">
+              <span class="avatar avatar--sm">KV</span>
+              <span class="avatar">NH</span>
+              <span class="avatar avatar--lg">AW</span>
+              <span class="avatar avatar--lg avatar--round">JD</span>
+              <div class="avatar-group">
+                <span class="avatar avatar--sm">MK</span>
+                <span class="avatar avatar--sm">RT</span>
+                <span class="avatar avatar--sm">LC</span>
+                <span class="avatar avatar--sm">+9</span>
+              </div>
+            </div>
+            <p class="demo-label mt-18">PAGINATION</p>
+            <div class="pager">
+              <a href="#" aria-label="Previous">←</a>
+              <a href="#">1</a>
+              <a href="#" class="is-active">2</a>
+              <a href="#">3</a>
+              <a href="#" class="is-disabled">…</a>
+              <a href="#">12</a>
+              <a href="#" aria-label="Next">→</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Timeline</h2><span class="mono dim">AUDIT</span></div>
+          <div class="panel__body">
+            <div class="timeline">
+              <div class="timeline__item">
+                <span class="timeline__time">14:32 · 05 DEC 2026</span>
+                <strong>Transmission TRX-8432 committed</strong>
+                <p>Signed by operator N. HAYASHI. Checksum verified.</p>
+              </div>
+              <div class="timeline__item timeline__item--ok">
+                <span class="timeline__time">13:58 · 05 DEC 2026</span>
+                <strong>Clearance granted · level 5</strong>
+                <p>Approved by K. VOSS for operator L. CHEN.</p>
+              </div>
+              <div class="timeline__item timeline__item--danger">
+                <span class="timeline__time">13:40 · 05 DEC 2026</span>
+                <strong>Record flagged for review</strong>
+                <p>Anomalous amount detected on TRX-8418.</p>
+              </div>
+              <div class="timeline__item timeline__item--muted">
+                <span class="timeline__time">12:00 · 05 DEC 2026</span>
+                <strong>System backup complete</strong>
+                <p>Cold storage sync across 12 vaults.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Loading states</h2><span class="mono dim">PENDING</span></div>
+          <div class="panel__body">
+            <p class="demo-label">SKELETON</p>
+            <div class="stack gap-8">
+              <div class="skeleton" data-var="--v:70"></div>
+              <div class="skeleton" data-var="--v:100"></div>
+              <div class="skeleton" data-var="--v:86"></div>
+            </div>
+            <p class="demo-label mt-18">EMPTY STATE</p>
+            <div class="empty-state dashed-box">
+              <span class="ico" data-icon="database"></span>
+              <strong>No records found</strong>
+              <p>Adjust the filters or import a new dataset.</p>
+              <button type="button" class="btn btn--sm btn--ghost mt-6"><span class="ico" data-icon="upload"></span>Import</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="section-head"><h2>Foundations</h2><span class="eyebrow">05 / SYSTEM</span></div>
+
+      <section class="comp-grid">
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Typography</h2><span class="mono dim">CHAKRA PETCH</span></div>
+          <div class="panel__body">
+            <div class="typo-scale">
+              <p class="t1">OPERATIONS OVERVIEW</p>
+              <p class="t2">Sector load monitor</p>
+              <p class="t3">Transmission registry</p>
+              <p class="t4">Standard interface copy sits at 13–14 pixels for comfortable reading across dense control surfaces.</p>
+              <p class="t5">MUTED SUPPORTING COPY · 11 PX</p>
+              <p class="mono accent fs-10 ls-16">MONO LABEL · SHARE TECH MONO</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Color tokens</h2><span class="mono dim">SIGNAL PALETTE</span></div>
+          <div class="panel__body">
+            <div class="swatch-row">
+              <div class="color-tile" data-var="--sw:#ffc400"><i></i><span>ACCENT / #FFC400</span></div>
+              <div class="color-tile" data-var="--sw:#f2efe3"><i></i><span>INK / #F2EFE3</span></div>
+              <div class="color-tile" data-var="--sw:#0f1013"><i></i><span>PANEL / #0F1013</span></div>
+              <div class="color-tile" data-var="--sw:#34353b"><i></i><span>LINE / #34353B</span></div>
+              <div class="color-tile" data-var="--sw:#c6f55a"><i></i><span>OK / #C6F55A</span></div>
+              <div class="color-tile" data-var="--sw:#59d6ff"><i></i><span>INFO / #59D6FF</span></div>
+              <div class="color-tile" data-var="--sw:#ff9f0a"><i></i><span>WARN / #FF9F0A</span></div>
+              <div class="color-tile" data-var="--sw:#ff4438"><i></i><span>DANGER / #FF4438</span></div>
+            </div>
+            <p class="form-note mt-14">Change the accent live from the appearance drawer. Yellow, cyan, red and green presets are included.</p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div><h2 id="demoModalTitle">Provision operator</h2><p>Issue a hardware token and activate the profile.</p></div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="modal__body">
+      <div class="field"><label class="field__label" for="mOperator">OPERATOR</label><input class="input" id="mOperator" type="text" data-autofocus value="N. HAYASHI"></div>
+      <div class="field"><label class="field__label" for="mTier">CLEARANCE TIER</label><div class="select-wrap"><select class="select" id="mTier"><option>LEVEL 3 · OPERATOR</option><option>LEVEL 5 · SUPERVISOR</option><option>LEVEL 9 · ROOT</option></select></div></div>
+      <label class="check"><input type="checkbox" checked><span class="check__box"></span>Send activation signal to operator terminal</label>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-modal-close>Cancel</button>
+      <button type="button" class="btn btn--primary" data-modal-confirm="Operator provisioned and token issued." data-confirm-title="Provision complete">Provision</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div><h2 id="confirmTitle">Purge records?</h2><p>This action cannot be undone.</p></div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="modal__body">
+      <div class="alert alert--danger"><span class="ico" data-icon="alert-triangle"></span><div><strong>DESTRUCTIVE COMMAND</strong> — 3 transmission records will be permanently removed from the registry.</div></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-modal-close>Abort</button>
+      <button type="button" class="btn btn--danger" data-modal-confirm="3 records permanently purged." data-confirm-title="Records purged">Purge now</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

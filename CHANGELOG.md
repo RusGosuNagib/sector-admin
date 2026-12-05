@@ -1,0 +1,63 @@
+# Changelog
+
+All notable changes to Sector UI / Sector Admin are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Visual Kit page with 20 original motif systems.
+- Collapsible desktop sidebar and comfortable/compact density modes.
+- Full command palette with pages, actions, operators and transactions.
+- Settings, activity-log and notification-center pages with local persistence.
+- EN/RU shell dictionary, runtime language switch and custom accent color picker.
+- Live dashboard telemetry with pause/resume and reduced-motion support.
+- Print stylesheet, Open Graph/Twitter metadata, web manifest, icons, robots.txt and sitemap.xml.
+- Cross-document view transitions, container queries and optional `<sector-chart>` / `<sector-table>` prototypes.
+- Shared web-component app shell (sidebar, topbar, settings, footer).
+- Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
+- Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.
+- Layered, split CSS architecture with z-index and status-color tokens.
+- Component styles split into buttons, data-display, tables, forms and overlays.
+- Visual Kit styles split into foundations, modules and hardware.
+- JSDoc public API and `jsconfig.json` for editor support.
+- Playwright smoke, interaction, shell, data, table, form, chart, search, i18n, performance, security, print, PWA, component and accessibility tests, including WCAG contrast checks.
+- Table URL state, debounced search, CSV export, page sizes, empty/loading states and undoable bulk delete.
+- Form masks, blur validation, dropzone with MIME/size checks, live bio counter, async submit with retry and discard confirmation.
+- Chart tooltips, keyboard navigation, legend toggles, PNG/CSV export, hidden data tables and viewport-aware rendering.
+- Command-palette search across pages and actions, unread notification model with mark-all/individual read and a live badge/counter.
+- Locale-aware dates, clocks, numbers, currency and relative times with system-locale detection, `?lang=` override and an EN/RU message dictionary.
+- WCAG AA contrast tokens, `forced-colors`, `prefers-contrast: more`, `prefers-reduced-transparency` and unclipped focus-visible outlines.
+- Self-hosted latin WOFF2 subsets for Chakra Petch and Share Tech Mono, removing the Google Fonts dependency and enabling offline use.
+- Strict CSP without inline styles, security hardening headers, Netlify/Vercel configs and nginx documentation.
+- Content lint for third-party brands and non-`.example` demo domains, wired into the lint pipeline and CI.
+- HTML, CSS and JavaScript linting.
+- GitHub Actions CI workflow.
+
+### Changed
+
+- Project branding moved from the working title to **Sector UI / Sector Admin**.
+- Demo names, locations and companies replaced with neutral fictional content.
+- Overlay handling centralized with focus traps, inert background and scroll lock.
+
+### Fixed
+
+- Modal and settings drawer focus management.
+- Toast live regions and error announcements.
+- Form error associations, table `aria-sort` and keyboard tabs.
+- Clipboard copy fallback when the Clipboard API is unavailable.
+
+## [1.0.7] — 2026-12-05
+
+### Added
+
+- Initial static admin template: dashboard, tables, charts, forms, components, profile, login and 404.
+- Canvas charts without external chart libraries.
+- Appearance drawer with four accent presets and visual-effect toggles.
+- Responsive shell with off-canvas sidebar.
+
+### Security
+
+- Removed third-party franchise references from demo content.
+- Added third-party notices for fonts and icon geometry.

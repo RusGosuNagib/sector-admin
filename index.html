@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>Dashboard — Sector Admin</title>
+  <meta name="description" content="Sector Admin — industrial cyberpunk admin dashboard template.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Dashboard — Sector Admin">
+  <meta property="og:description" content="Sector Admin — industrial cyberpunk admin dashboard template.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/index.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dashboard — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin — industrial cyberpunk admin dashboard template.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="dashboard">
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <sector-sidebar></sector-sidebar>
+
+  <!-- ================= MAIN ================= -->
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DASHBOARD</li></ol>
+          <h1 class="page-title glitch" data-text="OPERATIONS OVERVIEW">OPERATIONS OVERVIEW</h1>
+          <p class="page-sub">Live telemetry from sectors 01—07. All primary systems are nominal.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-toast-message="Telemetry snapshot exported." data-toast-title="Export ready" data-toast-type="accent"><span class="ico" data-icon="download"></span>Export</button>
+          <button type="button" class="btn btn--primary btn--sm" data-modal-open="syncModal"><span class="ico" data-icon="refresh"></span>Sync grid</button>
+        </div>
+      </div>
+
+      <div class="alert alert--warn mb-16">
+        <span class="ico" data-icon="alert-triangle"></span>
+        <div><strong>MAINTENANCE WINDOW</strong> — Sector 04 relays go offline at 03:00 UTC for 20 minutes. <a href="#">View schedule</a></div>
+        <button type="button" class="alert__close" data-dismiss aria-label="Dismiss"><span class="ico" data-icon="close"></span></button>
+      </div>
+
+      <!-- KPI -->
+      <section class="kpis" aria-label="Key metrics">
+        <article class="stat stat--solid">
+          <div class="stat__top"><span class="stat__label">GROSS REVENUE</span><span class="stat__icon" data-icon="credit-card"></span></div>
+          <p class="stat__value" data-live-kpi="revenue">$128,430</p>
+          <p class="stat__delta up"><span class="ico" data-icon="arrow-up"></span> 12.4% <span class="stat__cmp">VS LAST CYCLE</span></p>
+          <div class="stat__spark"><canvas data-chart="spark" data-values="12,16,14,20,18,26,24,31,28,36,34,42" data-color="#0a0a0a"></canvas></div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">ACTIVE NODES</span><span class="stat__icon" data-icon="cpu"></span></div>
+          <p class="stat__value" data-live-kpi="nodes">1,284</p>
+          <p class="stat__delta up"><span class="ico" data-icon="arrow-up"></span> 3.1% <span class="stat__cmp">VS LAST CYCLE</span></p>
+          <div class="stat__spark"><canvas data-chart="spark" data-values="18,22,21,26,24,30,28,33,31,36,35,40"></canvas></div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">OPEN INCIDENTS</span><span class="stat__icon" data-icon="alert-triangle"></span></div>
+          <p class="stat__value">07</p>
+          <p class="stat__delta down"><span class="ico" data-icon="arrow-up"></span> 2 NEW <span class="stat__cmp">LAST 24H</span></p>
+          <div class="stat__spark"><canvas data-chart="spark" data-values="8,6,7,5,6,4,5,3,4,6,5,7" data-color="#ff4438"></canvas></div>
+        </article>
+
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">GRID LOAD</span><span class="stat__icon" data-icon="gauge"></span></div>
+          <p class="stat__value" data-live-kpi="load">78<small>%</small></p>
+          <p class="stat__delta"><span class="ico" data-icon="activity"></span> NOMINAL RANGE <span class="stat__cmp">PEAK 91%</span></p>
+          <div class="meter mt-8"><i class="meter__fill" data-var="--v:78"></i></div>
+        </article>
+      </section>
+
+      <!-- THROUGHPUT + SECTOR -->
+      <section class="dash-main">
+        <article class="panel panel--bracket">
+          <div class="panel__head">
+            <h2 class="panel__title">Throughput monitor</h2>
+            <div class="segmented" data-chart-tabs="#throughputChart">
+              <button type="button" data-range="24h" class="is-active">24H</button>
+              <button type="button" data-range="7d">7D</button>
+              <button type="button" data-range="30d">30D</button>
+            </div>
+            <div class="live-status">
+              <span class="led" data-live-led></span>
+              <button type="button" class="live-status__btn" data-live-toggle aria-pressed="true"><span data-live-state>LIVE</span></button>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="chart-meta">
+              <div>
+                <span class="chart-meta__value" data-live-flow>8.42 <small>TB/S</small></span>
+                <span class="chart-meta__label">AGGREGATE FLOW</span>
+              </div>
+              <div class="legend">
+                <span class="legend__item"><i class="legend__dot"></i>INBOUND</span>
+                <span class="legend__item"><i class="legend__dot legend__dot--muted"></i>OUTBOUND</span>
+              </div>
+            </div>
+            <div class="chart-box chart-box--lg">
+              <canvas role="img" id="throughputChart" data-chart="line" data-set="throughput-24h" aria-label="Throughput chart"></canvas>
+            </div>
+          </div>
+        </article>
+
+        <div class="dash-col">
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Sector load</h2><span class="chip chip--ok">STABLE</span></div>
+            <div class="panel__body">
+              <div class="ring-row">
+                <div class="ring" data-var="--v:78"><div class="ring__inner"><strong>78%</strong><small>ALPHA</small></div></div>
+                <div class="ring ring--info" data-var="--v:42"><div class="ring__inner"><strong>42%</strong><small>BETA</small></div></div>
+                <div class="ring ring--warn" data-var="--v:91"><div class="ring__inner"><strong>91%</strong><small>GAMMA</small></div></div>
+              </div>
+            </div>
+            <div class="panel__foot"><span>AVG LOAD 70.3%</span><span class="ok">WITHIN LIMITS</span></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Power distribution</h2><span class="mono dim">KW</span></div>
+            <div class="panel__body">
+              <div class="load-row"><span>REACTOR A</span><b>82%</b><div class="meter"><i class="meter__fill" data-var="--v:82"></i></div></div>
+              <div class="load-row"><span>COOLANT LOOP</span><b>64%</b><div class="meter"><i class="meter__fill" data-var="--v:64"></i></div></div>
+              <div class="load-row"><span>SHIELD GRID</span><b>47%</b><div class="meter"><i class="meter__fill" data-var="--v:47"></i></div></div>
+              <div class="load-row"><span>AUX CORE</span><b>91%</b><div class="meter"><i class="meter__fill" data-var="--v:91"></i></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- RECENT + INCIDENTS -->
+      <section class="dash-grid">
+        <article class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Recent transmissions</h2>
+            <a class="panel__link" href="tables.html">ALL RECORDS</a>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>ID</th><th>Operator</th><th>Sector</th><th>Amount</th><th>Status</th><th>Time</th></tr>
+              </thead>
+              <tbody data-recent-transmissions></tbody>
+            </table>
+          </div>
+          <div class="panel__foot"><span>5 OF 1,284 RECORDS</span><span class="mono">SYNCED 00:04 AGO</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Incident log</h2><span class="chip chip--danger">3 OPEN</span></div>
+          <div class="panel__body">
+            <ul class="feed" data-incident-feed></ul>
+          </div>
+          <div class="panel__foot"><a class="panel__link" href="tables.html">OPEN FULL LOG</a><span>EVT-0091</span></div>
+        </article>
+      </section>
+
+      <!-- MATRIX + HEALTH -->
+      <section class="dash-grid">
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Node matrix</h2><span class="mono dim">28 UNITS</span></div>
+          <div class="panel__body">
+            <div class="node-grid">
+              <span class="node node--ok" title="N-01 · online">N01</span>
+              <span class="node node--ok" title="N-02 · online">N02</span>
+              <span class="node node--ok" title="N-03 · online">N03</span>
+              <span class="node node--warn" title="N-04 · degraded">N04</span>
+              <span class="node node--ok" title="N-05 · online">N05</span>
+              <span class="node node--off" title="N-06 · offline">N06</span>
+              <span class="node node--ok" title="N-07 · online">N07</span>
+              <span class="node node--ok" title="N-08 · online">N08</span>
+              <span class="node node--ok" title="N-09 · online">N09</span>
+              <span class="node node--danger" title="N-10 · critical">N10</span>
+              <span class="node node--ok" title="N-11 · online">N11</span>
+              <span class="node node--ok" title="N-12 · online">N12</span>
+              <span class="node node--ok" title="N-13 · online">N13</span>
+              <span class="node node--ok" title="N-14 · online">N14</span>
+              <span class="node node--warn" title="N-15 · degraded">N15</span>
+              <span class="node node--ok" title="N-16 · online">N16</span>
+              <span class="node node--ok" title="N-17 · online">N17</span>
+              <span class="node node--ok" title="N-18 · online">N18</span>
+              <span class="node node--ok" title="N-19 · online">N19</span>
+              <span class="node node--ok" title="N-20 · online">N20</span>
+              <span class="node node--off" title="N-21 · offline">N21</span>
+              <span class="node node--ok" title="N-22 · online">N22</span>
+              <span class="node node--ok" title="N-23 · online">N23</span>
+              <span class="node node--ok" title="N-24 · online">N24</span>
+              <span class="node node--danger" title="N-25 · critical">N25</span>
+              <span class="node node--ok" title="N-26 · online">N26</span>
+              <span class="node node--ok" title="N-27 · online">N27</span>
+              <span class="node node--ok" title="N-28 · online">N28</span>
+            </div>
+            <div class="node-legend">
+              <span><i></i>ONLINE 23</span>
+              <span><i class="warn"></i>DEGRADED 2</span>
+              <span><i class="danger"></i>CRITICAL 2</span>
+              <span><i class="off"></i>OFFLINE 1</span>
+            </div>
+            <div class="matrix-foot"><span>GRID RESYNC 00:12</span><span class="ok">94.2% AVAILABILITY</span></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">System health</h2><span class="led"></span></div>
+          <div class="panel__body">
+            <div class="health-row">
+              <div class="health-row__top"><span>CPU CLUSTER</span><b>64%</b></div>
+              <div class="bar"><i class="bar__fill" data-var="--v:64"></i></div>
+            </div>
+            <div class="health-row">
+              <div class="health-row__top"><span>MEMORY</span><b>48%</b></div>
+              <div class="bar bar--info"><i class="bar__fill" data-var="--v:48"></i></div>
+            </div>
+            <div class="health-row">
+              <div class="health-row__top"><span>STORAGE</span><b class="warn">81%</b></div>
+              <div class="bar bar--warn"><i class="bar__fill" data-var="--v:81"></i></div>
+            </div>
+            <div class="health-row">
+              <div class="health-row__top"><span>THERMAL</span><b class="ok">37%</b></div>
+              <div class="bar bar--ok"><i class="bar__fill" data-var="--v:37"></i></div>
+            </div>
+            <div class="term mt-16">
+              <div class="term__line term__dim">[02:14:08] diagnostics start</div>
+              <div class="term__line"><span class="term__prompt">&gt;</span> scan --all --quiet</div>
+              <div class="term__line term__ok">[OK] 28 nodes responding</div>
+              <div class="term__line term__warn">[WARN] N-04 latency 84ms</div>
+              <div class="term__line term__ok">[OK] core integrity 100%</div>
+              <div class="term__line"><span class="term__prompt">&gt;</span> <span class="term__cursor"></span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<!-- ================= SETTINGS ================= -->
+<sector-settings></sector-settings>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div><h2 id="syncTitle">Sync grid</h2><p>Broadcast a resync command to all registered nodes.</p></div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="modal__body">
+      <p class="muted">28 nodes will re-handshake with the control core. Expect a brief telemetry gap of up to 4 seconds.</p>
+      <div class="alert alert--warn mt-14"><span class="ico" data-icon="alert-triangle"></span><div>Nodes N-04, N-10 and N-25 are in a degraded state and may not respond.</div></div>
+      <label class="check mt-16"><input type="checkbox" checked><span class="check__box"></span>Force resync on degraded nodes</label>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-modal-close>Cancel</button>
+      <button type="button" class="btn btn--primary" data-modal-confirm="Resync command broadcast to 28 nodes." data-confirm-title="Grid synced">Confirm sync</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

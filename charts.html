@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>Signal Analytics — Sector Admin</title>
+  <meta name="description" content="Sector Admin charts: line, bar, donut, gauges, sparklines and activity heatmap.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Signal Analytics — Sector Admin">
+  <meta property="og:description" content="Sector Admin charts: line, bar, donut, gauges, sparklines and activity heatmap.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/charts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Signal Analytics — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin charts: line, bar, donut, gauges, sparklines and activity heatmap.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="charts">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DATA</li><li>CHARTS</li></ol>
+          <h1 class="page-title glitch" data-text="SIGNAL ANALYTICS">SIGNAL ANALYTICS</h1>
+          <p class="page-sub">Canvas-rendered telemetry with no external chart library. Palette follows the active accent signal.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-toast-message="Analytics report queued for download." data-toast-title="Report ready" data-toast-type="accent"><span class="ico" data-icon="download"></span>Export report</button>
+          <button type="button" class="btn btn--primary btn--sm" data-loading-demo><span class="ico" data-icon="refresh"></span>Refresh feed</button>
+        </div>
+      </div>
+
+      <section class="chart-gallery">
+
+        <article class="panel span-2">
+          <div class="panel__head">
+            <h2 class="panel__title">Throughput · 30 days</h2>
+            <span class="chip chip--accent">8.42 TB/S AVG</span>
+            <span class="mono dim hide-sm fs-8">UPDATED 00:04 AGO</span>
+          </div>
+          <div class="panel__body">
+            <div class="chart-meta">
+              <div><span class="chart-meta__value">8.42 <small>TB/S</small></span><span class="chart-meta__label">AGGREGATE FLOW</span></div>
+              <div class="legend">
+                <span class="legend__item"><i class="legend__dot"></i>INBOUND</span>
+                <span class="legend__item"><i class="legend__dot legend__dot--muted"></i>OUTBOUND</span>
+              </div>
+            </div>
+            <div class="chart-box chart-box--lg"><canvas role="img" data-chart="line" data-set="throughput-30d" aria-label="30 day throughput"></canvas></div>
+          </div>
+          <div class="panel__foot"><span>PEAK 9.87 TB/S · 18 DEC</span><span class="ok">NO ANOMALIES</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Revenue trend</h2><span class="chip chip--ok">+12.4%</span></div>
+          <div class="panel__body">
+            <div class="chart-meta">
+              <div><span class="chart-meta__value">$128,430</span><span class="chart-meta__label">GROSS / CURRENT CYCLE</span></div>
+            </div>
+            <div class="chart-box chart-box--sm"><canvas role="img" data-chart="line" data-set="revenue-line" aria-label="Revenue trend"></canvas></div>
+          </div>
+          <div class="panel__foot"><span>FY 2026</span><span class="ok">ON TARGET</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Node load distribution</h2><span class="mono dim">%</span></div>
+          <div class="panel__body">
+            <div class="chart-box chart-box--sm"><canvas role="img" data-chart="bar" data-set="load-bar" aria-label="Node load distribution"></canvas></div>
+          </div>
+          <div class="panel__foot"><span>7 CLUSTERS</span><span class="warn">GAMMA ABOVE THRESHOLD</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Traffic mix</h2><span class="mono dim">24H</span></div>
+          <div class="panel__body">
+            <div class="donut-wrap">
+              <canvas role="img" data-chart="donut" data-set="mix" aria-label="Traffic mix"></canvas>
+              <div class="donut-center"><strong>46%</strong><small>DATAFEED</small></div>
+            </div>
+            <ul class="kv mt-12">
+              <li><span>DATAFEED</span><b class="accent">46%</b></li>
+              <li><span>TELEMETRY</span><b class="ok">26%</b></li>
+              <li><span>SECURE CHANNEL</span><b class="info">18%</b></li>
+              <li><span>IDLE</span><b class="danger">10%</b></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Traffic by shift</h2><span class="legend"><span class="legend__item"><i class="legend__dot"></i>PRIMARY</span><span class="legend__item"><i class="legend__dot legend__dot--muted"></i>MIRROR</span></span></div>
+          <div class="panel__body">
+            <div class="chart-box chart-box--sm"><canvas role="img" data-chart="bar" data-set="traffic-bar" aria-label="Traffic by shift"></canvas></div>
+          </div>
+          <div class="panel__foot"><span>6 WINDOWS</span><span class="ok">MIRROR SYNCED</span></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Capacity gauges</h2><span class="chip chip--warn">1 AT RISK</span></div>
+          <div class="panel__body">
+            <div class="gauge-board">
+              <div class="gauge-cell"><div class="ring" data-var="--v:64"><div class="ring__inner"><strong>64%</strong><small>CPU</small></div></div><strong>CPU CLUSTER</strong></div>
+              <div class="gauge-cell"><div class="ring ring--info" data-var="--v:48"><div class="ring__inner"><strong>48%</strong><small>MEM</small></div></div><strong>MEMORY</strong></div>
+              <div class="gauge-cell"><div class="ring ring--warn" data-var="--v:81"><div class="ring__inner"><strong>81%</strong><small>DSK</small></div></div><strong>STORAGE</strong></div>
+              <div class="gauge-cell"><div class="ring ring--ok" data-var="--v:37"><div class="ring__inner"><strong>37%</strong><small>THM</small></div></div><strong>THERMAL</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__head"><h2 class="panel__title">Spark matrix</h2><span class="mono dim">LAST 10 CYCLES</span></div>
+          <div class="panel__body">
+            <div class="spark-grid">
+              <div class="spark-cell">
+                <div class="spark-cell__head"><span>INGRESS</span><b>8.4</b></div>
+                <div class="spark-cell__chart"><canvas data-chart="spark" data-values="12,18,16,22,20,27,25,31,29,35"></canvas></div>
+              </div>
+              <div class="spark-cell">
+                <div class="spark-cell__head"><span>EGRESS</span><b>6.1</b></div>
+                <div class="spark-cell__chart"><canvas data-chart="spark" data-values="10,11,9,14,13,17,16,19,18,22"></canvas></div>
+              </div>
+              <div class="spark-cell">
+                <div class="spark-cell__head"><span>ERRORS</span><b class="danger">0.04</b></div>
+                <div class="spark-cell__chart"><canvas data-chart="spark" data-values="8,7,9,6,7,5,6,4,5,3" data-color="#ff4438"></canvas></div>
+              </div>
+              <div class="spark-cell">
+                <div class="spark-cell__head"><span>POWER</span><b>82</b></div>
+                <div class="spark-cell__chart"><canvas data-chart="spark" data-values="30,34,32,38,36,41,39,44,42,46"></canvas></div>
+              </div>
+              <div class="spark-cell">
+                <div class="spark-cell__head"><span>LATENCY</span><b>42ms</b></div>
+                <div class="spark-cell__chart"><canvas data-chart="spark" data-values="22,20,24,19,21,17,18,15,16,13" data-color="#59d6ff"></canvas></div>
+              </div>
+              <div class="spark-cell">
+                <div class="spark-cell__head"><span>UPTIME</span><b>99.9</b></div>
+                <div class="spark-cell__chart"><canvas data-chart="spark" data-values="34,35,34,36,35,37,36,37,38,39"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel span-2">
+          <div class="panel__head"><h2 class="panel__title">Activity heatmap</h2><span class="mono dim">NODE EVENTS / 2H WINDOW</span><span class="chip chip--ok">7 DAYS</span></div>
+          <div class="panel__body">
+            <div class="chart-box chart-box--heat"><canvas role="img" data-chart="heat" data-set="heat" aria-label="Activity heatmap"></canvas></div>
+            <div class="legend legend--end"><span class="legend__item">LOW</span><i class="legend__dot opacity-15"></i><i class="legend__dot opacity-40"></i><i class="legend__dot opacity-70"></i><i class="legend__dot"></i><span class="legend__item">HIGH</span></div>
+          </div>
+          <div class="panel__foot"><span>PEAK THU 12:00 — 18:00</span><span class="mono">84 CELLS</span></div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

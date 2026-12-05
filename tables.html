@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>Data Registry — Sector Admin</title>
+  <meta name="description" content="Sector Admin data registry table with sorting, filtering, search and bulk selection.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Data Registry — Sector Admin">
+  <meta property="og:description" content="Sector Admin data registry table with sorting, filtering, search and bulk selection.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/tables.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data Registry — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin data registry table with sorting, filtering, search and bulk selection.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="tables">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DATA</li><li>TABLES</li></ol>
+          <h1 class="page-title glitch" data-text="DATA REGISTRY">DATA REGISTRY</h1>
+          <p class="page-sub">Every transmission logged by the control core. Sort columns, filter by status or run a full-text scan.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-table-export><span class="ico" data-icon="download"></span>Export CSV</button>
+          <button type="button" class="btn btn--primary btn--sm" data-modal-open="newRecord"><span class="ico" data-icon="plus"></span>New record</button>
+        </div>
+      </div>
+
+      <section class="registry-stats" aria-label="Registry summary">
+        <div class="mini-stat"><span class="ico" data-icon="database"></span><span class="mini-stat__meta"><span>TOTAL RECORDS</span><b>1,284</b></span></div>
+        <div class="mini-stat"><span class="ico" data-icon="clock"></span><span class="mini-stat__meta"><span>PENDING REVIEW</span><b>42</b></span></div>
+        <div class="mini-stat"><span class="ico" data-icon="alert-triangle"></span><span class="mini-stat__meta"><span>FLAGGED</span><b>7</b></span></div>
+        <div class="mini-stat"><span class="ico" data-icon="credit-card"></span><span class="mini-stat__meta"><span>TOTAL VOLUME</span><b>$2.41M</b></span></div>
+      </section>
+
+      <section class="panel" data-table-wrap>
+        <div class="panel__head">
+          <h2 class="panel__title">Transmission records</h2>
+          <span class="chip chip--accent">LIVE FEED</span>
+          <button type="button" class="icon-btn icon-btn--sm" data-tip="Refresh" aria-label="Refresh" data-loading-demo><span class="ico" data-icon="refresh"></span></button>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="search">
+            <span class="ico" data-icon="search"></span>
+            <input type="search" placeholder="SEARCH ID, OPERATOR, SECTOR…" data-table-search aria-label="Search records">
+          </div>
+          <div class="select-wrap">
+            <select class="select" data-table-filter aria-label="Filter by status">
+              <option value="all">ALL STATUS</option>
+              <option value="complete">COMPLETE</option>
+              <option value="pending">PENDING</option>
+              <option value="failed">FAILED</option>
+              <option value="flagged">FLAGGED</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select class="select" data-table-size aria-label="Rows per page">
+              <option value="8">8 / PAGE</option>
+              <option value="25">25 / PAGE</option>
+              <option value="50">50 / PAGE</option>
+            </select>
+          </div>
+          <span class="table-toolbar__count" data-table-count>SHOWING <b>0</b> OF <b>0</b></span>
+        </div>
+
+        <div class="bulkbar" data-bulk>
+          <span class="ico" data-icon="layers"></span>
+          <span><b data-bulk-count>0</b> RECORD(S) SELECTED</span>
+          <div class="bulkbar__actions">
+            <button type="button" class="btn btn--sm btn--ghost" data-bulk-clear>Clear</button>
+            <button type="button" class="btn btn--sm btn--danger" data-bulk-delete>Purge</button>
+          </div>
+        </div>
+
+        <div class="table-skeleton" data-table-loading hidden aria-hidden="true">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+
+        <div class="table-wrap" tabindex="0">
+          <table class="table" id="registryTable" data-table data-page-size="8">
+            <thead>
+              <tr>
+                <th class="cell-check"><label class="check"><input type="checkbox" data-check-all aria-label="Select all rows"><span class="check__box"></span></label></th>
+                <th data-sort="id">ID</th>
+                <th data-sort="operator">Operator</th>
+                <th data-sort="sector">Sector</th>
+                <th data-sort="amount">Amount</th>
+                <th data-sort="status">Status</th>
+                <th data-sort="date">Timestamp</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody data-transactions-body></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state table-empty" data-table-empty hidden>
+          <span class="ico" data-icon="search"></span>
+          <strong>No records found</strong>
+          <p>Adjust the search or filters and try again.</p>
+        </div>
+
+        <div class="table-foot">
+          <span class="mono dim" data-table-count>SHOWING <b>0</b> OF <b>0</b></span>
+          <div class="pager" data-table-pager></div>
+        </div>
+      </section>
+
+      <div class="alert alert--info mt-16">
+        <span class="ico" data-icon="info"></span>
+        <div><strong>DEMO DATASET</strong> — All records are generated for template preview. Sorting, filtering, pagination and bulk selection are fully functional on the client side.</div>
+      </div>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="modal" id="newRecord" role="dialog" aria-modal="true" aria-labelledby="newRecordTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div><h2 id="newRecordTitle">New record</h2><p>Register a new transmission in the registry.</p></div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="modal__body">
+      <div class="field-row">
+        <div class="field"><label class="field__label" for="nrOperator">OPERATOR <span class="req">*</span></label><input class="input" id="nrOperator" type="text" data-autofocus placeholder="e.g. V. SABLE"></div>
+        <div class="field"><label class="field__label" for="nrSector">SECTOR</label><div class="select-wrap"><select class="select" id="nrSector"><option>NEON DISTRICT</option><option>CORPORATE ZONE</option><option>SECTOR 07</option><option>INDUSTRIAL ZONE</option><option>OUTLANDS</option></select></div></div>
+      </div>
+      <div class="field"><label class="field__label" for="nrAmount">AMOUNT (CREDITS)</label><div class="input-group"><span class="input-group__addon">$</span><input class="input" id="nrAmount" type="number" value="12500"></div></div>
+      <div class="field"><label class="field__label" for="nrNote">NOTE</label><textarea class="textarea" id="nrNote" placeholder="Optional transmission note…"></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-modal-close>Cancel</button>
+      <button type="button" class="btn btn--primary" data-modal-confirm="Transmission record created." data-confirm-title="Record queued">Create record</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

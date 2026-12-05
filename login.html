@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>Authentication — Sector Admin</title>
+  <meta name="description" content="Sector Admin secure authentication screen.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Authentication — Sector Admin">
+  <meta property="og:description" content="Sector Admin secure authentication screen.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/login.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Authentication — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin secure authentication screen.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body>
+
+<main class="auth">
+  <section class="auth__visual" aria-label="Sector UI control system">
+    <a class="auth-brand" href="index.html">
+      <span class="brand__mark">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke-width="1.4"/>
+          <path d="M27 14H16v6h8v6H14" stroke-width="2.8" stroke-linejoin="miter" stroke-linecap="square"/>
+          <path d="M20 8v4M20 28v4" stroke-width="1" opacity=".35"/>
+        </svg>
+      </span>
+      <span><strong>SECTOR</strong><small>ADMIN SYSTEM // V1.0.7</small></span>
+    </a>
+
+    <div class="auth-visual__body">
+      <p class="auth-visual__kicker">RESTRICTED NETWORK · SECTOR 01</p>
+      <div class="auth-display">Access<em>Control</em></div>
+      <p class="auth-visual__copy">The grid never sleeps. Authenticate to monitor nodes, sign transmissions and keep the Neon District relay running.</p>
+
+      <div class="auth-visual__stats">
+        <div class="auth-stat"><span>ACTIVE NODES</span><b>1,284</b></div>
+        <div class="auth-stat"><span>GRID LOAD</span><b>78%</b></div>
+        <div class="auth-stat"><span>UPTIME</span><b>99.98%</b></div>
+        <div class="auth-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="auth-term" aria-hidden="true">
+      <div class="auth-term__head"><i></i><i></i><i></i><span>SECURE SHELL // TTY-01</span></div>
+      <div>&gt; boot --secure --silent</div>
+      <div class="ok">[OK] encryption layer engaged · aes-256</div>
+      <div class="ok">[OK] node handshake complete · 28 / 28</div>
+      <div>[--] awaiting operator credentials <span class="auth-term__cursor"></span></div>
+    </div>
+
+    <div class="auth-visual__foot">
+      <span>AUTH NODE 01 // 32.54.16.7</span>
+      <span>NO UNAUTHORIZED ACCESS</span>
+    </div>
+  </section>
+
+  <section class="auth__form">
+    <a class="auth-mobile-brand" href="index.html">
+      <span class="brand__mark">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke-width="1.4"/>
+          <path d="M27 14H16v6h8v6H14" stroke-width="2.8" stroke-linejoin="miter" stroke-linecap="square"/>
+          <path d="M20 8v4M20 28v4" stroke-width="1" opacity=".35"/>
+        </svg>
+      </span>
+      <span><strong>SECTOR</strong><small>ADMIN SYSTEM</small></span>
+    </a>
+
+    <div class="auth-card">
+      <div class="auth-card__head">
+        <p class="eyebrow eyebrow--accent">AUTHENTICATION REQUIRED</p>
+        <h1>Enter the grid</h1>
+        <p>Present your operator credentials to open a secure control session.</p>
+      </div>
+
+      <form data-demo-login novalidate>
+        <div class="field">
+          <label class="field__label" for="loginId">OPERATOR ID</label>
+          <div class="input-group">
+            <span class="input-group__addon"><span class="ico ico--sm" data-icon="user"></span></span>
+            <input class="input" id="loginId" name="operator" type="text" value="OP-0001" autocomplete="username" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="loginPass">PASSPHRASE</label>
+          <div class="input-group">
+            <span class="input-group__addon"><span class="ico ico--sm" data-icon="key"></span></span>
+            <input class="input" id="loginPass" name="passphrase" type="password" value="sector05" autocomplete="current-password" required>
+            <button class="icon-btn" type="button" data-password-toggle="loginPass" data-tip="Reveal" aria-label="Show passphrase"><span class="ico" data-icon="eye"></span></button>
+          </div>
+        </div>
+
+        <div class="auth-links">
+          <label class="check"><input type="checkbox" checked><span class="check__box"></span>Remember this terminal</label>
+          <a href="#">Recover access</a>
+        </div>
+
+        <button class="btn btn--primary btn--block btn--lg mt-18" type="submit"><span class="ico" data-icon="power"></span>Authenticate</button>
+
+        <div class="auth-hint">DEMO MODE — ANY PASSPHRASE WILL OPEN THE CONTROL SESSION.<br>OPERATOR ID <b>OP-0001</b> · BUILD <b>1.0.7</b></div>
+
+        <div class="auth-secure"><span class="ico" data-icon="shield"></span>END-TO-END ENCRYPTED · SESSION LOGGED</div>
+      </form>
+
+      <div class="auth-card__foot">
+        <span>SECTOR UI // BUILD 1.0.7</span>
+        <a href="index.html">← BACK TO DASHBOARD</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+</body>
+</html>

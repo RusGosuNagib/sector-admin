@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>Activity — Sector Admin</title>
+  <meta name="description" content="Sector Admin audit trail with filters, timeline and CSV export.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Activity — Sector Admin">
+  <meta property="og:description" content="Sector Admin audit trail with filters, timeline and CSV export.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/activity.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Activity — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin audit trail with filters, timeline and CSV export.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="activity">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content">
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DATA</li><li>ACTIVITY</li></ol>
+          <h1 class="page-title glitch" data-text="ACTIVITY LOG">ACTIVITY LOG</h1>
+          <p class="page-sub">Every privileged action recorded by the control core. Filter by type, operator or free text.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-activity-export><span class="ico" data-icon="download"></span>Export CSV</button>
+          <button type="button" class="btn btn--primary btn--sm" data-toast-title="Stream refreshed" data-toast-message="Activity feed is up to date." data-toast-type="ok"><span class="ico" data-icon="refresh"></span>Refresh</button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="Activity filters">
+        <div class="panel__body activity-filters">
+          <div class="field mb-0">
+            <label class="field__label" for="activitySearch">SEARCH</label>
+            <div class="input-group">
+              <span class="input-group__addon"><span class="ico ico--sm" data-icon="search"></span></span>
+              <input class="input" id="activitySearch" type="search" placeholder="Event, operator, IP…" data-activity-search>
+            </div>
+          </div>
+          <div class="field mb-0">
+            <label class="field__label" for="activityType">TYPE</label>
+            <div class="select-wrap">
+              <select class="select" id="activityType" data-activity-type>
+                <option value="all">ALL TYPES</option>
+                <option value="AUTH">AUTH</option>
+                <option value="RECORD">RECORD</option>
+                <option value="ACCESS">ACCESS</option>
+                <option value="SYSTEM">SYSTEM</option>
+                <option value="EXPORT">EXPORT</option>
+              </select>
+            </div>
+          </div>
+          <div class="field mb-0">
+            <label class="field__label" for="activityOperator">OPERATOR</label>
+            <div class="select-wrap">
+              <select class="select" id="activityOperator" data-activity-operator>
+                <option value="all">ALL OPERATORS</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn--ghost" data-activity-reset><span class="ico" data-icon="refresh"></span>Reset</button>
+        </div>
+      </section>
+
+      <div class="form-layout mt-16">
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Audit trail</h2>
+            <span class="mono dim" data-activity-count>0 EVENTS</span>
+          </div>
+          <div class="panel__body panel__body--tight">
+            <div class="table-wrap" tabindex="0">
+              <table class="table" aria-label="Activity log">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Operator</th>
+                    <th>Event</th>
+                    <th>Source IP</th>
+                  </tr>
+                </thead>
+                <tbody data-activity-body></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="empty-state" data-activity-empty hidden>
+            <span class="ico" data-icon="search"></span>
+            <strong>No events found</strong>
+            <p>Adjust the filters and try again.</p>
+          </div>
+        </section>
+
+        <aside class="form-side">
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Live timeline</h2><span class="chip chip--accent">REALTIME</span></div>
+            <div class="panel__body">
+              <ol class="timeline" data-activity-timeline></ol>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Summary</h2></div>
+            <div class="panel__body">
+              <ul class="kv">
+                <li><span>AUTH EVENTS</span><b data-activity-auth>0</b></li>
+                <li><span>RECORD CHANGES</span><b data-activity-record>0</b></li>
+                <li><span>FAILURES / ALERTS</span><b class="danger" data-activity-danger>0</b></li>
+              </ul>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+</body>
+</html>
