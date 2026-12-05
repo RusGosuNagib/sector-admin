@@ -30,7 +30,7 @@ test.describe("social preview and install metadata", () => {
     expect(response.headers()["content-type"]).toContain("application/manifest+json");
 
     const manifest = await response.json();
-    expect(manifest.name).toContain("Sector");
+    expect(manifest.name.toLowerCase()).toContain("sector");
     expect(manifest.start_url).toBe("index.html");
     expect(manifest.icons).toEqual(expect.arrayContaining([
       expect.objectContaining({ sizes: "192x192", purpose: "any" }),

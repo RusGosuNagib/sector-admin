@@ -22,6 +22,9 @@ test.describe("accessibility audit", () => {
 
 test.describe("accessibility modes", () => {
   test("prefers-contrast: more strengthens readable tokens", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("sector.prefs", JSON.stringify({ theme: "dark" }));
+    });
     await page.goto("/index.html", { waitUntil: "networkidle" });
     await page.emulateMedia({ contrast: "more" });
 
@@ -39,6 +42,9 @@ test.describe("accessibility modes", () => {
   });
 
   test("forced-colors mode swaps custom colors for system colors", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("sector.prefs", JSON.stringify({ theme: "dark" }));
+    });
     await page.goto("/index.html", { waitUntil: "networkidle" });
     await page.emulateMedia({ forcedColors: "active" });
 

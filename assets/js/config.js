@@ -4,6 +4,14 @@
    ============================================================ */
 
 window.SECTOR_CONFIG = Object.assign({
+  brand: {
+    name: "SECTOR",
+    subtitle: "ADMIN SYSTEM",
+    version: "1.0.7",
+    startUrl: "index.html",
+    logo: "", // optional image URL; empty = built-in SVG mark
+    favicon: "" // optional favicon URL
+  },
   currency: "USD",
   locale: null, // null = navigator.language, e.g. "en-GB" or "ru-RU"
   timezone: null, // e.g. "Europe/Berlin"; null = browser timezone

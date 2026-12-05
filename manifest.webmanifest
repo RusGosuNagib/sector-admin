@@ -1,7 +1,7 @@
 {
-  "name": "Sector UI — Sector Admin",
-  "short_name": "Sector Admin",
-  "description": "Industrial cyberpunk admin interface template built with plain HTML, CSS and JavaScript.",
+  "name": "SECTOR — ADMIN SYSTEM",
+  "short_name": "SECTOR",
+  "description": "SECTOR industrial admin interface.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",

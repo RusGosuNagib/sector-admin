@@ -12,7 +12,7 @@
   var $$ = dom.$$;
 
   var PREF_KEY = "sector.prefs";
-  var prefs = { accent: "yellow", scan: true, grid: true, motion: true, sidebar: "expanded", density: "comfortable", locale: "" };
+  var prefs = { accent: "yellow", scan: true, grid: true, motion: true, sidebar: "expanded", density: "comfortable", locale: "", theme: "system" };
   var ACCENT_PRESETS = { yellow: "#ffc400", cyan: "#28e0ff", red: "#ff2e46", green: "#a8ff3e" };
 
   /**
@@ -51,6 +51,7 @@
         if (saved.sidebar === "collapsed" || saved.sidebar === "expanded") prefs.sidebar = saved.sidebar;
         if (saved.density === "comfortable" || saved.density === "compact") prefs.density = saved.density;
         if (typeof saved.locale === "string") prefs.locale = saved.locale;
+        if (["system", "dark", "light"].indexOf(saved.theme) !== -1) prefs.theme = saved.theme;
       }
     } catch { /* storage unavailable */ }
   }
@@ -133,9 +134,17 @@
     html.classList.toggle("fx-motion-off", !prefs.motion);
     html.setAttribute("data-sidebar", prefs.sidebar);
     html.setAttribute("data-density", prefs.density);
+    var resolvedTheme = prefs.theme === "system"
+      ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+      : prefs.theme;
+    html.setAttribute("data-theme", resolvedTheme === "light" ? "light" : "dark");
 
     $$("[data-density-set]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-density-set") === prefs.density);
+    });
+
+    $$("[data-theme-set]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-theme-set") === prefs.theme);
     });
 
     $$("[data-locale-set]").forEach(function (btn) {
@@ -650,6 +659,14 @@
       });
     });
 
+    $$("[data-theme-set]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        prefs.theme = btn.getAttribute("data-theme-set");
+        applyPrefs();
+        savePrefs();
+      });
+    });
+
     $$("[data-locale-set]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         prefs.locale = btn.getAttribute("data-locale-set");
@@ -681,7 +698,8 @@
           motion: true,
           sidebar: "expanded",
           density: "comfortable",
-          locale: ""
+          locale: "",
+          theme: "system"
         };
         applyPrefs();
         savePrefs();
@@ -2726,9 +2744,20 @@
     return scope;
   }
 
+  function applyBrand() {
+    var brand = (window.SECTOR_CONFIG && window.SECTOR_CONFIG.brand) || {};
+
+    if (brand.favicon) {
+      $$('link[rel="icon"]').forEach(function (link) { link.setAttribute("href", brand.favicon); });
+    }
+
+    if (window.Sector && window.Sector.shell) window.Sector.shell.brand = brand;
+  }
+
   function init() {
     loadPrefs();
     applyCssVars(document);
+    applyBrand();
     applyPrefs();
 
     if (window.SectorData) window.SectorData.renderAll();
@@ -2747,6 +2776,15 @@
     initForms();
     initSearch();
     initNotifications();
+    if (window.matchMedia) {
+      var scheme = window.matchMedia("(prefers-color-scheme: light)");
+      if (scheme.addEventListener) {
+        scheme.addEventListener("change", function () {
+          if (prefs.theme === "system") applyPrefs();
+        });
+      }
+    }
+
     initLiveTelemetry();
     initErrorReporting();
     initMisc();

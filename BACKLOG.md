@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 170 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 173 Playwright-теста, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 39 / 58 · **В работе:** — · **Следующий:** 40
+**Готово:** 40 / 58 · **В работе:** — · **Следующий:** 41
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -520,7 +520,7 @@
 
 **Сделано:** полный EN/RU для shell, settings, activity, notifications и auto-phrase слой для demo-страниц; `plural` через Intl.PluralRules, timezone в Intl, RTL-заготовка, `data-i18n`/`data-i18n-attr`/`data-i18n-auto`, language switch в prefs; `docs/i18n.md`; audit-тест ключей и 3 сценария перевода.
 
-### [ ] 40 · THEME-02. White-label, light theme и token API
+### [x] 40 · THEME-02. White-label, light theme и token API
 **Файлы:** `assets/css/base.css`, `assets/js/app.js`, `settings.html`, `docs/theming.md` (new).
 
 - Публичный token API: surfaces, text, statuses, accent, spacing, radius, shadows.
@@ -531,6 +531,8 @@
 - Устранение flash of wrong theme.
 
 **AC:** бренд меняется только конфигом; light/dark и custom accent проходят контраст; нет вспышки темы.
+
+**Сделано:** token API, `assets/css/themes.css`, режимы system/dark/light с ранним применением, white-label `brand.json` + runtime `SECTOR_CONFIG.brand`, генератор `scripts/brand.mjs` для manifest/favicon/OG/иконок, light-контраст audit; `docs/theming.md`; 3 теста.
 
 ### [ ] 41 · SEARCH-02. Серверный поиск и saved views
 **Файлы:** `assets/js/app.js`, `assets/js/api.js`, `docs/search.md` (new).
@@ -854,6 +856,7 @@
 | 37 | FORM-02. Production-формы | DONE | 2026-12-06 | — |
 | 38 | COMP-02. Lifecycle и mount API | DONE | 2026-12-06 | — |
 | 39 | I18N-02. Полная локализация EN/RU | DONE | 2026-12-06 | — |
+| 40 | THEME-02. White-label и light theme | DONE | 2026-12-06 | — |
 
 ---
 

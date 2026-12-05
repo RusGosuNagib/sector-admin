@@ -16,5 +16,10 @@
     if (prefs.sidebar === "collapsed") html.setAttribute("data-sidebar", "collapsed");
     if (prefs.density === "compact") html.setAttribute("data-density", "compact");
     if (prefs.locale) html.setAttribute("lang", prefs.locale);
+    var theme = prefs.theme || "system";
+    var resolved = theme === "system"
+      ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+      : theme;
+    html.setAttribute("data-theme", resolved === "light" ? "light" : "dark");
   } catch { /* storage unavailable */ }
 })();

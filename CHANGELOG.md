@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Production form pipeline with JSON/multipart submit, idempotency, 422 mapping, upload progress and autosaved drafts.
 - Public mount/unmount lifecycle for dynamic tables, forms and charts, with idempotent initialization.
 - Complete EN/RU admin translations, plural rules, timezone support and translation audit.
+- Light theme, white-label brand config and a Playwright-based brand asset generator.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

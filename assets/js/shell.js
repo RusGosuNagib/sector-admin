@@ -91,18 +91,25 @@
   }
 
   function sidebarHTML(page) {
+    var brand = (window.SECTOR_CONFIG && window.SECTOR_CONFIG.brand) || {};
+    var name = brand.name || "SECTOR";
+    var subtitle = brand.subtitle || "ADMIN SYSTEM";
+    var version = brand.version || VERSION;
+    var start = brand.startUrl || "index.html";
+    var mark = brand.logo
+      ? '<img class="brand__img" src="' + brand.logo + '" alt="">'
+      : '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">' +
+          '<path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke-width="1.4"/>' +
+          '<path d="M27 14H16v6h8v6H14" stroke-width="2.8" stroke-linejoin="miter" stroke-linecap="square"/>' +
+          '<path d="M20 8v4M20 28v4" stroke-width="1" opacity=".35"/>' +
+        "</svg>";
+
     return (
       '<aside class="sidebar" id="sidebar" aria-label="Primary sidebar">' +
-        '<a class="brand" href="index.html">' +
-          '<span class="brand__mark">' +
-            '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">' +
-              '<path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke-width="1.4"/>' +
-              '<path d="M27 14H16v6h8v6H14" stroke-width="2.8" stroke-linejoin="miter" stroke-linecap="square"/>' +
-              '<path d="M20 8v4M20 28v4" stroke-width="1" opacity=".35"/>' +
-            "</svg>" +
-          "</span>" +
-          '<span class="brand__text"><strong>SECTOR</strong><small>ADMIN SYSTEM</small></span>' +
-          '<span class="brand__ver">V1.0</span>' +
+        '<a class="brand" href="' + start + '">' +
+          '<span class="brand__mark">' + mark + "</span>" +
+          '<span class="brand__text"><strong>' + name + "</strong><small>" + subtitle + "</small></span>" +
+          '<span class="brand__ver">V' + version + "</span>" +
         "</a>" +
         '<div class="sidebar__scroll"><nav class="nav" aria-label="Main navigation">' + navHTML(page) + "</nav></div>" +
         '<div class="sidebar__foot">' +
@@ -239,6 +246,14 @@
             "</div>" +
           "</div>" +
           '<div class="settings__group">' +
+            '<p class="field__label" data-i18n="settings.theme">THEME</p>' +
+            '<div class="segmented segmented--full">' +
+              '<button type="button" data-theme-set="system">SYSTEM</button>' +
+              '<button type="button" data-theme-set="dark">DARK</button>' +
+              '<button type="button" data-theme-set="light">LIGHT</button>' +
+            "</div>" +
+          "</div>" +
+          '<div class="settings__group">' +
             '<p class="field__label" data-i18n="settings.language">LANGUAGE</p>' +
             '<div class="segmented segmented--full">' +
               '<button type="button" data-locale-set="en">EN</button>' +
@@ -286,6 +301,7 @@
     version: VERSION,
     nav: NAV,
     components: ["sector-sidebar", "sector-topbar", "sector-settings", "sector-footer"],
+    brand: (window.SECTOR_CONFIG && window.SECTOR_CONFIG.brand) || {},
     renderNotifications: renderNotifications
   };
 

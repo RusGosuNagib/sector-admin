@@ -60,7 +60,8 @@
 │   ├── tables.md
 │   ├── forms.md
 │   ├── lifecycle.md
-│   └── i18n.md
+│   ├── i18n.md
+│   └── theming.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -84,6 +85,7 @@
 │   ├── forms-server.spec.js
 │   ├── lifecycle.spec.js
 │   ├── i18n-audit.spec.js
+│   ├── theme-light.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -107,7 +109,8 @@
 │   └── a11y.spec.js
 ├── scripts/
 │   ├── serve.mjs
-│   └── check-content.mjs
+│   ├── check-content.mjs
+│   └── brand.mjs
 ├── .github/workflows/ci.yml
 └── assets/
     ├── css/
@@ -119,6 +122,7 @@
     │   ├── forms.css       # поля, селекты, switch, dropzone
     │   ├── overlays.css    # модалки, тосты, tooltips
     │   ├── pages.css       # стили конкретных страниц
+    │   ├── themes.css      # light theme и white-label surfaces
     │   ├── print.css       # печать и @page
     │   ├── visual.css      # Visual Kit foundations
     │   ├── visual-modules.css # Visual Kit batch 02–03
@@ -171,7 +175,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 170 Playwright-тестов
+npm test           # 173 Playwright-теста
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -197,6 +201,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Auth/RBAC**: опциональные сессии, роли admin/supervisor/operator/viewer, page guard, скрытие действий, CSRF и session expiry; по умолчанию выключено для демо.
 - **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.
 - **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt и sitemap.xml.
+- **Темы**: system/dark/light, white-label `brand.json`, token API, генерация OG/иконок/manifest и проверка light-контраста.
 - **Эксперименты**: view transitions, container queries, optional data Web Components и кастомный accent с проверкой контраста.
 - **Иконки**: SVG-спрайт в `assets/js/icons.js`, без иконочных шрифтов и CDN.
 - **Visual Kit**: `elements.html` — 20 систем: HUD-рамки и шкалы, брутализм, breach-alert, глифы, баннеры, slanted-hero, info/media/platform-модули, news & details, palette, brand split, welcome-терминал, control deck, warning system и start page. Всё на CSS/SVG.

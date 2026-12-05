@@ -7,6 +7,8 @@
   "type": "module",
   "scripts": {
     "serve": "node scripts/serve.mjs",
+    "brand": "node scripts/brand.mjs",
+    "brand:check": "node scripts/brand.mjs --check",
     "test": "playwright test",
     "test:a11y": "playwright test tests/a11y.spec.js",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js && npm run lint:content",
