@@ -8,6 +8,8 @@ export const pages = [
   "components.html",
   "elements.html",
   "profile.html",
+  "users.html",
+  "user.html?id=USR-0001",
   "settings.html",
   "login.html",
   "404.html"

@@ -2192,6 +2192,7 @@
     { group: "Pages", title: "Components", meta: "UI kit · buttons, inputs, tabs and overlays", icon: "components", url: "components.html", keywords: "components ui buttons inputs tabs design system" },
     { group: "Pages", title: "Visual Kit", meta: "Elements · 20 motif systems and effects", icon: "scan", url: "elements.html", keywords: "visual kit elements styles motifs effects" },
     { group: "Pages", title: "Operator Profile", meta: "Account · sessions, activity and clearance", icon: "user", url: "profile.html", keywords: "profile account operator sessions clearance" },
+    { group: "Pages", title: "Users & Roles", meta: "Account · access, invitations and permissions", icon: "users", url: "users.html", keywords: "users roles access permissions team invite" },
     { group: "Pages", title: "Settings", meta: "Account · profile, security, tokens and theme", icon: "settings", url: "settings.html", keywords: "settings account security api tokens theme preferences" },
     { group: "Pages", title: "Notification Center", meta: "Account · unread, groups and history", icon: "bell", url: "notifications.html", keywords: "notifications alerts inbox unread history" },
     { group: "Pages", title: "Session Login", meta: "Utility · authenticate and lock screen", icon: "lock", url: "login.html", keywords: "login auth session lock sign in" },

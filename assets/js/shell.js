@@ -39,6 +39,7 @@
       num: "04",
       items: [
         { page: "profile", href: "profile.html", icon: "user", label: "Profile" },
+        { page: "users", href: "users.html", icon: "users", label: "Users" },
         { page: "settings", href: "settings.html", icon: "settings", label: "Settings" },
         { page: "notifications", href: "notifications.html", icon: "bell", label: "Notifications" }
       ]

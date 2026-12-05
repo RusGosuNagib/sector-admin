@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Complete EN/RU admin translations, plural rules, timezone support and translation audit.
 - Light theme, white-label brand config and a Playwright-based brand asset generator.
 - Server-side command palette with abortable search, RBAC filtering, recent/pinned queries and offline fallback.
+- User directory and detail pages with invitations, role editing, deactivation and last-admin protection.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

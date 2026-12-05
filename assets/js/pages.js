@@ -584,6 +584,294 @@
   }
 
   /* ----------------------------------------------------------
+     users and roles
+     ---------------------------------------------------------- */
+
+  var ROLE_LABELS = { admin: "ADMIN", supervisor: "SUPERVISOR", operator: "OPERATOR", viewer: "VIEWER" };
+  var ROLE_CHIPS = { admin: "chip--accent", supervisor: "chip--info", operator: "chip--ok", viewer: "chip--muted" };
+
+  function userInitials(name) {
+    return String(name || "OP").split(/\s+/).map(function (part) { return part.charAt(0); }).join("").slice(0, 2).toUpperCase();
+  }
+
+  function userRelative(value) {
+    return Sector.i18n ? Sector.i18n.formatRelativeTime(value) : "";
+  }
+
+  function initUsersPage() {
+    var body = $("[data-users-body]");
+    if (!body) return;
+
+    var search = $("[data-user-search]");
+    var roleFilter = $("[data-user-role-filter]");
+    var statusFilter = $("[data-user-status-filter]");
+    var count = $("[data-user-count]");
+    var empty = $("[data-users-empty]");
+    var modal = $("#inviteModal");
+    var form = $("[data-invite-form]");
+    var inviteOpen = $("[data-invite-open]");
+
+    function users() {
+      return (window.SectorData && window.SectorData.users) || [];
+    }
+
+    function filtered() {
+      var query = search ? search.value.trim().toLowerCase() : "";
+      var role = roleFilter ? roleFilter.value : "all";
+      var status = statusFilter ? statusFilter.value : "all";
+
+      return users().filter(function (user) {
+        if (role !== "all" && user.role !== role) return false;
+        if (status !== "all" && user.status !== status) return false;
+        if (!query) return true;
+        return [user.id, user.name, user.email, user.role, user.status].join(" ").toLowerCase().indexOf(query) !== -1;
+      });
+    }
+
+    function render() {
+      var list = filtered();
+      body.textContent = "";
+
+      list.forEach(function (user) {
+        var tr = document.createElement("tr");
+        tr.setAttribute("data-user-id", user.id);
+
+        var operator = document.createElement("td");
+        var rowUser = document.createElement("span");
+        rowUser.className = "row-user";
+        var avatar = document.createElement("span");
+        avatar.className = "avatar avatar--sm";
+        avatar.textContent = user.initials || userInitials(user.name);
+        var meta = document.createElement("span");
+        meta.className = "row-user__meta";
+        var strong = document.createElement("strong");
+        strong.textContent = user.name;
+        var small = document.createElement("small");
+        small.textContent = user.id;
+        meta.appendChild(strong);
+        meta.appendChild(small);
+        rowUser.appendChild(avatar);
+        rowUser.appendChild(meta);
+        operator.appendChild(rowUser);
+
+        var email = cell("td", user.email, "cell-dim");
+        var role = document.createElement("td");
+        var roleChip = cell("span", ROLE_LABELS[user.role] || user.role, "chip " + (ROLE_CHIPS[user.role] || "chip--muted"));
+        role.appendChild(roleChip);
+        var status = document.createElement("td");
+        status.appendChild(cell("span", user.status.toUpperCase(), "chip " + (user.status === "active" ? "chip--ok" : "chip--danger")));
+        var sessions = cell("td", String(user.sessions || 0), "cell-dim mono");
+        var last = cell("td", userRelative(user.at), "cell-dim");
+        var actions = document.createElement("td");
+        var actionsWrap = document.createElement("div");
+        actionsWrap.className = "cell-actions";
+        var view = document.createElement("a");
+        view.className = "icon-btn icon-btn--sm";
+        view.href = "user.html?id=" + encodeURIComponent(user.id);
+        view.setAttribute("aria-label", "Open " + user.name);
+        view.innerHTML = '<span class="ico" data-icon="eye"></span>';
+        actionsWrap.appendChild(view);
+        if (user.status === "active") {
+          var deactivate = document.createElement("button");
+          deactivate.type = "button";
+          deactivate.className = "icon-btn icon-btn--sm";
+          deactivate.setAttribute("data-user-deactivate", user.id);
+          deactivate.setAttribute("aria-label", "Deactivate " + user.name);
+          deactivate.innerHTML = '<span class="ico" data-icon="lock"></span>';
+          actionsWrap.appendChild(deactivate);
+        }
+        actions.appendChild(actionsWrap);
+
+        tr.appendChild(operator);
+        tr.appendChild(email);
+        tr.appendChild(role);
+        tr.appendChild(status);
+        tr.appendChild(sessions);
+        tr.appendChild(last);
+        tr.appendChild(actions);
+        body.appendChild(tr);
+      });
+
+      if (count) count.textContent = list.length + " USER" + (list.length === 1 ? "" : "S");
+      if (empty) empty.hidden = list.length !== 0;
+      if (window.SectorIcons) window.SectorIcons.render(body);
+    }
+
+    if (search) search.addEventListener("input", render);
+    if (roleFilter) roleFilter.addEventListener("change", render);
+    if (statusFilter) statusFilter.addEventListener("change", render);
+
+    body.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-user-deactivate]");
+      if (!button) return;
+      var id = button.getAttribute("data-user-deactivate");
+      if (!window.confirm("Deactivate this account?")) return;
+      try {
+        window.SectorData.deactivateUser(id);
+        toast("Account deactivated", "The operator can no longer sign in.", "warn");
+        render();
+      } catch (error) {
+        toast("Cannot deactivate", error.message, "danger");
+      }
+    });
+
+    if (inviteOpen && modal) {
+      inviteOpen.addEventListener("click", function () {
+        if (window.Sector.ui) window.Sector.ui.openModal(modal, inviteOpen);
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        try {
+          var user = window.SectorData.inviteUser({
+            name: $("#inviteName").value,
+            email: $("#inviteEmail").value,
+            role: $("#inviteRole").value
+          });
+          form.reset();
+          if (window.Sector.ui) window.Sector.ui.closeModal(modal, false);
+          render();
+          toast("Invitation sent", user.name + " was added to the team.", "ok");
+        } catch (error) {
+          toast("Invite failed", error.message, "danger");
+        }
+      });
+    }
+
+    var exportBtn = $("[data-users-export]");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        var rows = [["ID", "Name", "Email", "Role", "Status", "Sessions", "Last active"]];
+        filtered().forEach(function (user) {
+          rows.push([user.id, user.name, user.email, user.role, user.status, user.sessions || 0, new Date(user.at).toISOString()]);
+        });
+        downloadCsv(rows, "sector-users-" + new Date().toISOString().slice(0, 10) + ".csv");
+        toast("Export ready", filtered().length + " user(s) exported as CSV.", "ok");
+      });
+    }
+
+    document.addEventListener("sector:users", render);
+    render();
+  }
+
+  function initUserPage() {
+    var nameEl = $("[data-user-title]");
+    if (!nameEl) return;
+
+    var id = new URLSearchParams(window.location.search).get("id");
+    var users = (window.SectorData && window.SectorData.users) || [];
+    var user = users.filter(function (item) { return item.id === id; })[0];
+
+    if (!user) {
+      window.location.replace("users.html");
+      return;
+    }
+
+    function render() {
+      user = (window.SectorData.users || []).filter(function (item) { return item.id === id; })[0];
+      if (!user) return;
+
+      var heading = $("[data-user-name]");
+      heading.textContent = user.name;
+      heading.setAttribute("data-text", user.name);
+      $("[data-user-title]").textContent = user.name;
+      $("[data-user-email]").textContent = user.email;
+      $("[data-user-initials]").textContent = user.initials || userInitials(user.name);
+      $("[data-user-id]").textContent = user.id;
+      $("[data-user-last]").textContent = userRelative(user.at);
+      $("[data-user-sessions]").textContent = String(user.sessions || 0);
+
+      var role = $("[data-user-role]");
+      role.textContent = ROLE_LABELS[user.role] || user.role;
+      role.className = "chip " + (ROLE_CHIPS[user.role] || "chip--muted");
+
+      var status = $("[data-user-status]");
+      status.textContent = user.status.toUpperCase();
+      status.className = "chip " + (user.status === "active" ? "chip--ok" : "chip--danger");
+
+      var radios = $$('input[name="userRole"]');
+      radios.forEach(function (radio) { radio.checked = radio.value === user.role; });
+
+      var sessionList = $("[data-user-sessions-list]");
+      if (sessionList) {
+        sessionList.textContent = "";
+        var count = Number(user.sessions) || 0;
+        if (!count) {
+          sessionList.appendChild(cell("p", "No active sessions.", "token-empty"));
+        } else {
+          for (var i = 0; i < count; i += 1) {
+            var row = document.createElement("div");
+            row.className = "settings-session";
+            row.appendChild(cell("span", user.name + " · SESSION " + (i + 1), "settings-session__meta"));
+            row.appendChild(cell("span", "ACTIVE", "chip chip--ok"));
+            sessionList.appendChild(row);
+          }
+        }
+      }
+      var sessionsLabel = $("[data-user-sessions-label]");
+      if (sessionsLabel) sessionsLabel.textContent = (user.sessions || 0) + " ACTIVE";
+
+      var timeline = $("[data-user-activity]");
+      if (timeline) {
+        timeline.textContent = "";
+        var activity = ((window.SectorData && window.SectorData.activity) || []).filter(function (item) {
+          return item.operator === user.name || item.operator === user.name.replace(/\s+/g, " ");
+        }).slice(0, 5);
+        if (!activity.length) activity = ((window.SectorData.activity) || []).slice(0, 4);
+
+        activity.forEach(function (item) {
+          var li = document.createElement("li");
+          li.className = "timeline__item timeline__item--" + (item.severity || "info");
+          li.appendChild(cell("span", "", "timeline__dot"));
+          var content = document.createElement("div");
+          content.appendChild(cell("strong", item.text));
+          content.appendChild(cell("small", userRelative(item.at) + " · " + item.operator));
+          li.appendChild(content);
+          timeline.appendChild(li);
+        });
+      }
+
+      $$("[data-user-deactivate]").forEach(function (button) {
+        button.disabled = user.status !== "active";
+      });
+    }
+
+    var save = $("[data-user-save-role]");
+    if (save) {
+      save.addEventListener("click", function () {
+        var checked = $('input[name="userRole"]:checked');
+        if (!checked) return;
+        try {
+          window.SectorData.updateUser(id, { role: checked.value });
+          toast("Role updated", "Access role saved and written to the audit log.", "ok");
+          render();
+        } catch (error) {
+          toast("Cannot change role", error.message, "danger");
+        }
+      });
+    }
+
+    $$("[data-user-deactivate]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (!window.confirm("Deactivate this account?")) return;
+        try {
+          window.SectorData.deactivateUser(id);
+          toast("Account deactivated", "The operator can no longer sign in.", "warn");
+          render();
+        } catch (error) {
+          toast("Cannot deactivate", error.message, "danger");
+        }
+      });
+    });
+
+    document.addEventListener("sector:users", render);
+    render();
+  }
+
+  /* ----------------------------------------------------------
      boot
      ---------------------------------------------------------- */
 
@@ -591,6 +879,8 @@
     initSettingsPage();
     initActivityPage();
     initNotificationsPage();
+    initUsersPage();
+    initUserPage();
     if (window.SectorPages) window.SectorPages.ready = true;
   }
 

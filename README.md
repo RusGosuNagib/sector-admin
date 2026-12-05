@@ -25,6 +25,8 @@
 | `components.html` | UI-kit: кнопки, чипы, алерты, прогресс, табы, аккордеон, модалки, тосты |
 | `elements.html` | Visual Kit: 20 систем — HUD, брутализм, alert, глифы, баннеры, news/palette/brand/platform/welcome-модули, control deck и campaign |
 | `profile.html` | Профиль оператора: таймлайн, скиллы, сессии, danger zone |
+| `users.html` | Пользователи: поиск, роли, статусы, приглашения |
+| `user.html` | Карточка пользователя: роль, сессии, активность, деактивация |
 | `settings.html` | Настройки: профиль, безопасность, API-токены, уведомления, тема и язык |
 | `activity.html` | Журнал аудита: фильтры, таблица, timeline и CSV |
 | `notifications.html` | Центр уведомлений: группы, unread/read фильтры, mark-all и удаление |
@@ -62,7 +64,8 @@
 │   ├── lifecycle.md
 │   ├── i18n.md
 │   ├── theming.md
-│   └── search.md
+│   ├── search.md
+│   └── users.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -88,6 +91,7 @@
 │   ├── i18n-audit.spec.js
 │   ├── theme-light.spec.js
 │   ├── search-server.spec.js
+│   ├── users.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -177,7 +181,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 177 Playwright-тестов
+npm test           # 185 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -198,7 +202,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Доступность**: контраст WCAG AA, видимый focus-visible, `forced-colors`, `prefers-contrast: more`, `prefers-reduced-transparency`; axe проходит с включённым `color-contrast` на основных страницах, Lighthouse Accessibility 100.
 - **Шрифты**: 5 локальных WOFF2-сабсетов (~47 KB), `font-display: swap`, preload регулярных начертаний, OFL-лицензии; Google Fonts не используется.
 - **Навигация**: сворачиваемый desktop-sidebar (icon rail), compact density, command palette (`⌘K`) с операторами и транзакциями.
-- **Страницы**: settings, activity и notifications с локальным сохранением, CSV и общим состоянием badge.
+- **Страницы**: settings, activity, notifications, users и user detail с локальным сохранением, CSV и общим состоянием badge.
 - **API-слой**: `Sector.api` с envelope `{data,meta,requestId}`, retry/backoff, timeout/abort, auth-token и событиями 401/403/429; `SectorData.connect()` для ресурсных endpoint’ов.
 - **Auth/RBAC**: опциональные сессии, роли admin/supervisor/operator/viewer, page guard, скрытие действий, CSRF и session expiry; по умолчанию выключено для демо.
 - **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.

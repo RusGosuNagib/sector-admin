@@ -56,6 +56,17 @@
     { icon: "monitor", tone: "dim", device: "REMOTE LAPTOP", meta: "UNVERIFIED", location: "OUTLANDS", ip: "172.16.8.44", at: minutesAgo(4320), status: "STALE", statusTone: "warn" }
   ];
 
+  var users = [
+    { id: "USR-0001", name: "K. VOSS", initials: "KV", email: "k.voss@sector-ui.example", role: "admin", status: "active", at: minutesAgo(1), sessions: 1 },
+    { id: "USR-0002", name: "N. HAYASHI", initials: "NH", email: "n.hayashi@sector-ui.example", role: "supervisor", status: "active", at: minutesAgo(18), sessions: 2 },
+    { id: "USR-0003", name: "S. VOLKOV", initials: "SV", email: "s.volkov@sector-ui.example", role: "operator", status: "active", at: minutesAgo(44), sessions: 1 },
+    { id: "USR-0004", name: "D. RIOS", initials: "DR", email: "d.rios@sector-ui.example", role: "operator", status: "active", at: minutesAgo(90), sessions: 1 },
+    { id: "USR-0005", name: "L. CHEN", initials: "LC", email: "l.chen@sector-ui.example", role: "viewer", status: "active", at: minutesAgo(180), sessions: 0 },
+    { id: "USR-0006", name: "B. HALE", initials: "BH", email: "b.hale@sector-ui.example", role: "supervisor", status: "active", at: minutesAgo(320), sessions: 1 },
+    { id: "USR-0007", name: "E. NOVA", initials: "EN", email: "e.nova@sector-ui.example", role: "operator", status: "inactive", at: minutesAgo(2880), sessions: 0 },
+    { id: "USR-0008", name: "A. WRAITH", initials: "AW", email: "a.wraith@sector-ui.example", role: "viewer", status: "active", at: minutesAgo(4320), sessions: 0 }
+  ];
+
   var activity = [
     { id: "ACT-1042", at: minutesAgo(1), type: "AUTH", operator: "K. VOSS", text: "Signed in from control terminal", severity: "ok", ip: "10.77.4.201" },
     { id: "ACT-1041", at: minutesAgo(6), type: "RECORD", operator: "N. HAYASHI", text: "Updated transaction TRX-8432", severity: "info", ip: "10.77.8.114" },
@@ -84,6 +95,19 @@
     { id: "NTF-07", icon: "database", tone: "ok", title: "Archive rotation", text: "Cold storage tier rotated 12 vaults.", at: minutesAgo(4320), read: true },
     { id: "NTF-08", icon: "shield", tone: "", title: "Policy update", text: "Password policy v4.2 is now in effect.", at: minutesAgo(10080), read: true }
   ];
+
+  var USERS_KEY = "sector.users";
+
+  function persistUsers() {
+    try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch { /* ignore */ }
+  }
+
+  function loadUsersState() {
+    try {
+      var stored = JSON.parse(localStorage.getItem(USERS_KEY) || "null");
+      if (Array.isArray(stored) && stored.length) users = stored;
+    } catch { /* ignore */ }
+  }
 
   var NOTIFICATION_TOTAL = 128;
   var READ_KEY = "sector.notifications.read";
@@ -340,6 +364,58 @@
     } catch {
       /* storage unavailable */
     }
+  }
+
+  function activeAdmins() {
+    return users.filter(function (user) { return user.role === "admin" && user.status === "active"; });
+  }
+
+  function updateUser(id, patch) {
+    var user = users.filter(function (item) { return item.id === id; })[0];
+    if (!user) return null;
+
+    var nextRole = patch.role || user.role;
+    var nextStatus = patch.status || user.status;
+    if (user.role === "admin" && (nextRole !== "admin" || nextStatus !== "active") && activeAdmins().length <= 1) {
+      throw new Error("The last active administrator cannot be demoted or deactivated.");
+    }
+
+    Object.keys(patch).forEach(function (key) { user[key] = patch[key]; });
+    persistUsers();
+    window.SectorData.users = users;
+    document.dispatchEvent(new CustomEvent("sector:users"));
+    return user;
+  }
+
+  function inviteUser(input) {
+    var name = String(input.name || "").trim();
+    var email = String(input.email || "").trim();
+    var role = ["admin", "supervisor", "operator", "viewer"].indexOf(input.role) !== -1 ? input.role : "viewer";
+    if (!name || !email) throw new Error("Name and email are required.");
+    if (users.some(function (user) { return user.email.toLowerCase() === email.toLowerCase(); })) {
+      throw new Error("A user with this email already exists.");
+    }
+
+    var initials = name.split(/\s+/).map(function (part) { return part.charAt(0); }).join("").slice(0, 2).toUpperCase();
+    var user = {
+      id: "USR-" + String(Date.now()).slice(-4),
+      name: name.toUpperCase(),
+      initials: initials || "OP",
+      email: email,
+      role: role,
+      status: "active",
+      at: new Date().toISOString(),
+      sessions: 0
+    };
+    users.unshift(user);
+    persistUsers();
+    window.SectorData.users = users;
+    document.dispatchEvent(new CustomEvent("sector:users"));
+    return user;
+  }
+
+  function deactivateUser(id) {
+    return updateUser(id, { status: "inactive" });
   }
 
   function deleteNotification(id) {
@@ -629,12 +705,14 @@
 
   loadReadState();
   loadDeletedState();
+  loadUsersState();
 
   var api = {
     operators: operators,
     transactions: transactions,
     incidents: incidents,
     sessions: sessions,
+    users: users,
     activity: activity,
     notifications: notifications,
     charts: charts,
@@ -658,7 +736,10 @@
     markAllNotificationsRead: markAllNotificationsRead,
     markNotificationRead: markNotificationRead,
     markNotificationUnread: markNotificationUnread,
-    deleteNotification: deleteNotification
+    deleteNotification: deleteNotification,
+    updateUser: updateUser,
+    inviteUser: inviteUser,
+    deactivateUser: deactivateUser
   };
 
   Sector.data = api;

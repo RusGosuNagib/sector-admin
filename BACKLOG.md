@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 177 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 185 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 41 / 58 · **В работе:** — · **Следующий:** 42
+**Готово:** 42 / 58 · **В работе:** — · **Следующий:** 43
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -549,7 +549,7 @@
 
 ## P5 — AdminLTE parity pages
 
-### [ ] 42 · USERS-01. Управление пользователями и ролями
+### [x] 42 · USERS-01. Управление пользователями и ролями
 **Файлы:** `users.html` (new), `user.html` (new), `assets/js/api.js`, `tables.css`, `forms.css`.
 
 - Список пользователей: поиск, фильтры, роли, статусы, пагинация.
@@ -559,6 +559,8 @@
 - Экспорт и аудит изменений.
 
 **AC:** CRUD и роли работают через API; изменения попадают в activity; нельзя снять последнего admin.
+
+**Сделано:** `users.html` и `user.html`, поиск/фильтры, invite modal, смена ролей, деактивация, sessions/activity, CSV, localStorage-персистентность демо и защита последнего admin; `docs/users.md`; 4 теста. API-контракт описан для следующего backend-шага.
 
 ### [ ] 43 · BILLING-01. Счета и биллинг
 **Файлы:** `invoices.html` (new), `invoice.html` (new), `assets/js/api.js`, `docs/billing.md` (new).
@@ -860,6 +862,7 @@
 | 39 | I18N-02. Полная локализация EN/RU | DONE | 2026-12-06 | — |
 | 40 | THEME-02. White-label и light theme | DONE | 2026-12-06 | — |
 | 41 | SEARCH-02. Серверный поиск | DONE | 2026-12-06 | — |
+| 42 | USERS-01. Пользователи и роли | DONE | 2026-12-06 | — |
 
 ---
 
