@@ -22,7 +22,8 @@
       items: [
         { page: "tables", href: "tables.html", icon: "table", label: "Tables" },
         { page: "charts", href: "charts.html", icon: "chart", label: "Charts" },
-        { page: "activity", href: "activity.html", icon: "activity", label: "Activity" }
+        { page: "activity", href: "activity.html", icon: "activity", label: "Activity" },
+        { page: "billing", href: "invoices.html", icon: "credit-card", label: "Billing" }
       ]
     },
     {

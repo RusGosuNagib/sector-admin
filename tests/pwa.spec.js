@@ -68,7 +68,7 @@ test.describe("social preview and install metadata", () => {
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const urls = sitemap.match(/<loc>/g) || [];
-    expect(urls).toHaveLength(14);
+    expect(urls).toHaveLength(16);
     expect(sitemap).toContain("https://sector-ui.example/settings.html");
     expect(sitemap).toContain("https://sector-ui.example/notifications.html");
   });

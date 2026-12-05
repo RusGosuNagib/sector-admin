@@ -872,6 +872,203 @@
   }
 
   /* ----------------------------------------------------------
+     billing / invoices
+     ---------------------------------------------------------- */
+
+  var INVOICE_CHIPS = { draft: "chip--muted", pending: "chip--warn", paid: "chip--ok", overdue: "chip--danger" };
+
+  function invoiceMoney(value) {
+    return Sector.i18n ? Sector.i18n.formatMoney(value) : "$" + Number(value).toLocaleString("en-US");
+  }
+
+  function invoiceTotal(invoice) {
+    return (invoice.items || []).reduce(function (sum, item) { return sum + Number(item.qty || 0) * Number(item.unit || 0); }, 0);
+  }
+
+  function initInvoicesPage() {
+    var body = $("[data-invoices-body]");
+    if (!body) return;
+
+    var search = $("[data-invoice-search]");
+    var status = $("[data-invoice-status-filter]");
+    var count = $("[data-invoice-count]");
+    var empty = $("[data-invoices-empty]");
+
+    function invoices() {
+      return (window.SectorData && window.SectorData.invoices) || [];
+    }
+
+    function filtered() {
+      var query = search ? search.value.trim().toLowerCase() : "";
+      var value = status ? status.value : "all";
+      return invoices().filter(function (invoice) {
+        if (value !== "all" && invoice.status !== value) return false;
+        if (!query) return true;
+        return [invoice.id, invoice.client, invoice.email, invoice.status].join(" ").toLowerCase().indexOf(query) !== -1;
+      });
+    }
+
+    function summary() {
+      var totals = { outstanding: 0, paid: 0, overdue: 0 };
+      invoices().forEach(function (invoice) {
+        var total = invoiceTotal(invoice);
+        if (invoice.status === "paid") totals.paid += total;
+        else if (invoice.status === "overdue") totals.overdue += total;
+        else if (invoice.status === "pending") totals.outstanding += total;
+      });
+      var out = $("[data-billing-outstanding]");
+      var paid = $("[data-billing-paid]");
+      var overdue = $("[data-billing-overdue]");
+      if (out) out.textContent = invoiceMoney(totals.outstanding);
+      if (paid) paid.textContent = invoiceMoney(totals.paid);
+      if (overdue) overdue.textContent = invoiceMoney(totals.overdue);
+    }
+
+    function render() {
+      var list = filtered();
+      body.textContent = "";
+
+      list.forEach(function (invoice) {
+        var tr = document.createElement("tr");
+        tr.setAttribute("data-invoice-id", invoice.id);
+        tr.appendChild(cell("td", invoice.id, "cell-id"));
+        var client = document.createElement("td");
+        client.appendChild(cell("strong", invoice.client, "cell-strong"));
+        client.appendChild(cell("small", invoice.email, "cell-dim"));
+        tr.appendChild(client);
+        tr.appendChild(cell("td", userRelative(invoice.issuedAt), "cell-dim"));
+        tr.appendChild(cell("td", userRelative(invoice.dueAt), "cell-dim"));
+        tr.appendChild(cell("td", invoiceMoney(invoiceTotal(invoice)), "amount"));
+        var chipCell = document.createElement("td");
+        chipCell.appendChild(cell("span", invoice.status.toUpperCase(), "chip " + (INVOICE_CHIPS[invoice.status] || "chip--muted")));
+        tr.appendChild(chipCell);
+        var actions = document.createElement("td");
+        var link = document.createElement("a");
+        link.className = "icon-btn icon-btn--sm";
+        link.href = "invoice.html?id=" + encodeURIComponent(invoice.id);
+        link.setAttribute("aria-label", "Open " + invoice.id);
+        link.innerHTML = '<span class="ico" data-icon="eye"></span>';
+        actions.appendChild(link);
+        tr.appendChild(actions);
+        body.appendChild(tr);
+      });
+
+      if (count) count.textContent = list.length + " INVOICE" + (list.length === 1 ? "" : "S");
+      if (empty) empty.hidden = list.length !== 0;
+      if (window.SectorIcons) window.SectorIcons.render(body);
+      summary();
+    }
+
+    if (search) search.addEventListener("input", render);
+    if (status) status.addEventListener("change", render);
+
+    var exportBtn = $("[data-invoices-export]");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        var rows = [["ID", "Client", "Email", "Issued", "Due", "Amount", "Status"]];
+        filtered().forEach(function (invoice) {
+          rows.push([invoice.id, invoice.client, invoice.email, new Date(invoice.issuedAt).toISOString(), new Date(invoice.dueAt).toISOString(), invoiceTotal(invoice), invoice.status]);
+        });
+        downloadCsv(rows, "sector-invoices-" + new Date().toISOString().slice(0, 10) + ".csv");
+        toast("Export ready", filtered().length + " invoice(s) exported as CSV.", "ok");
+      });
+    }
+
+    var create = $("[data-invoice-new]");
+    if (create) {
+      create.addEventListener("click", function () {
+        var client = window.prompt("Client name");
+        if (!client) return;
+        var invoice = {
+          id: "INV-" + String(Date.now()).slice(-4),
+          client: client.toUpperCase(),
+          email: "billing@" + client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".example",
+          status: "draft",
+          issuedAt: new Date().toISOString(),
+          dueAt: new Date(Date.now() + 7 * 86400000).toISOString(),
+          currency: "USD",
+          items: []
+        };
+        window.SectorData.addInvoice(invoice);
+        window.location.href = "invoice.html?id=" + encodeURIComponent(invoice.id);
+      });
+    }
+
+    document.addEventListener("sector:invoices", render);
+    render();
+  }
+
+  function initInvoicePage() {
+    var title = $("[data-invoice-title]");
+    if (!title) return;
+
+    var id = new URLSearchParams(window.location.search).get("id");
+    var invoice = ((window.SectorData && window.SectorData.invoices) || []).filter(function (item) { return item.id === id; })[0];
+    if (!invoice) {
+      window.location.replace("invoices.html");
+      return;
+    }
+
+    function render() {
+      invoice = (window.SectorData.invoices || []).filter(function (item) { return item.id === id; })[0];
+      if (!invoice) return;
+
+      title.textContent = invoice.id;
+      title.setAttribute("data-text", invoice.id);
+      $("[data-invoice-id]").textContent = invoice.id;
+      $("[data-invoice-issued]").textContent = "ISSUED " + userRelative(invoice.issuedAt);
+      $("[data-invoice-client]").textContent = invoice.client;
+      $("[data-invoice-email]").textContent = invoice.email;
+      $("[data-invoice-due]").textContent = userRelative(invoice.dueAt);
+
+      var chip = $("[data-invoice-status-chip]");
+      chip.textContent = invoice.status.toUpperCase();
+      chip.className = "chip " + (INVOICE_CHIPS[invoice.status] || "chip--muted");
+
+      var total = invoiceTotal(invoice);
+      $$("[data-invoice-total]").forEach(function (el) { el.textContent = invoiceMoney(total); });
+      var subtotal = $("[data-invoice-subtotal]");
+      if (subtotal) subtotal.textContent = invoiceMoney(total);
+
+      var select = $("[data-invoice-status]");
+      if (select) select.value = invoice.status;
+
+      var lines = $("[data-invoice-lines]");
+      if (lines) {
+        lines.textContent = "";
+        (invoice.items || []).forEach(function (item) {
+          var tr = document.createElement("tr");
+          tr.appendChild(cell("td", item.description));
+          tr.appendChild(cell("td", String(item.qty), "cell-dim"));
+          tr.appendChild(cell("td", invoiceMoney(item.unit), "cell-dim"));
+          tr.appendChild(cell("td", invoiceMoney(item.qty * item.unit), "amount"));
+          lines.appendChild(tr);
+        });
+      }
+    }
+
+    var save = $("[data-invoice-save-status]");
+    if (save) {
+      save.addEventListener("click", function () {
+        var status = $("[data-invoice-status]").value;
+        try {
+          window.SectorData.updateInvoiceStatus(id, status);
+          render();
+          toast("Invoice updated", "Payment status is now " + status + ".", "ok");
+        } catch (error) {
+          toast("Update failed", error.message, "danger");
+        }
+      });
+    }
+
+    var print = $("[data-invoice-print]");
+    if (print) print.addEventListener("click", function () { window.print(); });
+
+    document.addEventListener("sector:invoices", render);
+    render();
+  }
+
+  /* ----------------------------------------------------------
      boot
      ---------------------------------------------------------- */
 
@@ -881,6 +1078,8 @@
     initNotificationsPage();
     initUsersPage();
     initUserPage();
+    initInvoicesPage();
+    initInvoicePage();
     if (window.SectorPages) window.SectorPages.ready = true;
   }
 

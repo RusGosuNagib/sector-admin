@@ -2188,6 +2188,7 @@
     { group: "Pages", title: "Data Registry", meta: "Tables · transactions, filters, CSV export", icon: "table", url: "tables.html", keywords: "tables registry transactions records data csv" },
     { group: "Pages", title: "Signal Analytics", meta: "Charts · line, bar, donut and heatmap", icon: "chart", url: "charts.html", keywords: "charts analytics graphs telemetry reports" },
     { group: "Pages", title: "Activity Log", meta: "Data · audit trail, filters and CSV export", icon: "activity", url: "activity.html", keywords: "activity audit log events history" },
+    { group: "Pages", title: "Billing & Invoices", meta: "Data · invoices, statuses and printable documents", icon: "credit-card", url: "invoices.html", keywords: "billing invoices payments finance" },
     { group: "Pages", title: "Operator Intake", meta: "Forms · validation, masks and dropzone", icon: "form", url: "forms.html", keywords: "forms operator create validation dropzone" },
     { group: "Pages", title: "Components", meta: "UI kit · buttons, inputs, tabs and overlays", icon: "components", url: "components.html", keywords: "components ui buttons inputs tabs design system" },
     { group: "Pages", title: "Visual Kit", meta: "Elements · 20 motif systems and effects", icon: "scan", url: "elements.html", keywords: "visual kit elements styles motifs effects" },

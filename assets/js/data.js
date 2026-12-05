@@ -56,6 +56,23 @@
     { icon: "monitor", tone: "dim", device: "REMOTE LAPTOP", meta: "UNVERIFIED", location: "OUTLANDS", ip: "172.16.8.44", at: minutesAgo(4320), status: "STALE", statusTone: "warn" }
   ];
 
+  var invoices = [
+    { id: "INV-2401", client: "ORBITAL RELAY", email: "billing@orbital-relay.example", status: "paid", issuedAt: minutesAgo(1440), dueAt: minutesAgo(-8640), currency: "USD", items: [
+      { description: "Grid access — December", qty: 1, unit: 8400 },
+      { description: "Priority relay bandwidth", qty: 3, unit: 950 }
+    ] },
+    { id: "INV-2402", client: "NEON DISTRICT", email: "accounts@neon-district.example", status: "pending", issuedAt: minutesAgo(2880), dueAt: minutesAgo(-4320), currency: "USD", items: [
+      { description: "Telemetry archive", qty: 1, unit: 5200 },
+      { description: "Operator provisioning", qty: 4, unit: 600 }
+    ] },
+    { id: "INV-2403", client: "DOCKSIDE FREIGHT", email: "finance@dockside.example", status: "overdue", issuedAt: minutesAgo(10080), dueAt: minutesAgo(1440), currency: "USD", items: [
+      { description: "Cold storage vault", qty: 2, unit: 3100 }
+    ] },
+    { id: "INV-2404", client: "OUTLANDS CO-OP", email: "ops@outlands-coop.example", status: "draft", issuedAt: minutesAgo(120), dueAt: minutesAgo(-12960), currency: "USD", items: [
+      { description: "Field rig licence", qty: 6, unit: 420 }
+    ] }
+  ];
+
   var users = [
     { id: "USR-0001", name: "K. VOSS", initials: "KV", email: "k.voss@sector-ui.example", role: "admin", status: "active", at: minutesAgo(1), sessions: 1 },
     { id: "USR-0002", name: "N. HAYASHI", initials: "NH", email: "n.hayashi@sector-ui.example", role: "supervisor", status: "active", at: minutesAgo(18), sessions: 2 },
@@ -97,6 +114,41 @@
   ];
 
   var USERS_KEY = "sector.users";
+  var INVOICES_KEY = "sector.invoices";
+
+  function persistInvoices() {
+    try { localStorage.setItem(INVOICES_KEY, JSON.stringify(invoices)); } catch { /* ignore */ }
+  }
+
+  function loadInvoicesState() {
+    try {
+      var stored = JSON.parse(localStorage.getItem(INVOICES_KEY) || "null");
+      if (Array.isArray(stored) && stored.length) invoices = stored;
+    } catch { /* ignore */ }
+  }
+
+  function addInvoice(invoice) {
+    invoices.unshift(invoice);
+    persistInvoices();
+    window.SectorData.invoices = invoices;
+    document.dispatchEvent(new CustomEvent("sector:invoices"));
+    return invoice;
+  }
+
+  function invoiceTotal(invoice) {
+    return (invoice.items || []).reduce(function (sum, item) { return sum + Number(item.qty || 0) * Number(item.unit || 0); }, 0);
+  }
+
+  function updateInvoiceStatus(id, status) {
+    var invoice = invoices.filter(function (item) { return item.id === id; })[0];
+    if (!invoice) return null;
+    if (["draft", "pending", "paid", "overdue"].indexOf(status) === -1) return null;
+    invoice.status = status;
+    persistInvoices();
+    window.SectorData.invoices = invoices;
+    document.dispatchEvent(new CustomEvent("sector:invoices"));
+    return invoice;
+  }
 
   function persistUsers() {
     try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch { /* ignore */ }
@@ -706,6 +758,7 @@
   loadReadState();
   loadDeletedState();
   loadUsersState();
+  loadInvoicesState();
 
   var api = {
     operators: operators,
@@ -713,6 +766,7 @@
     incidents: incidents,
     sessions: sessions,
     users: users,
+    invoices: invoices,
     activity: activity,
     notifications: notifications,
     charts: charts,
@@ -739,7 +793,10 @@
     deleteNotification: deleteNotification,
     updateUser: updateUser,
     inviteUser: inviteUser,
-    deactivateUser: deactivateUser
+    deactivateUser: deactivateUser,
+    invoiceTotal: invoiceTotal,
+    updateInvoiceStatus: updateInvoiceStatus,
+    addInvoice: addInvoice
   };
 
   Sector.data = api;
