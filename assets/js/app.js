@@ -14,6 +14,7 @@
   var PREF_KEY = "sector.prefs";
   var prefs = { accent: "yellow", scan: true, grid: true, motion: true, sidebar: "expanded", density: "comfortable", locale: "", theme: "system" };
   var ACCENT_PRESETS = { yellow: "#ffc400", cyan: "#28e0ff", red: "#ff2e46", green: "#a8ff3e" };
+  var SEARCH_CONFIG = (window.SECTOR_CONFIG && window.SECTOR_CONFIG.search) || {};
 
   /**
    * Apply custom properties declared as data-var="--name:value; --other:value".
@@ -2305,8 +2306,22 @@
     return items;
   }
 
-  function searchItems() {
-    return SEARCH_PAGES.concat(searchActions(), entityItems());
+  function searchItems(includeEntities) {
+    var items = SEARCH_PAGES.concat(searchActions());
+    return includeEntities === false ? items : items.concat(entityItems());
+  }
+
+  function searchStorage(key, fallback) {
+    try {
+      var value = JSON.parse(localStorage.getItem(key) || "null");
+      return value == null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveSearchStorage(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
   }
 
   function initSearch() {
@@ -2319,6 +2334,14 @@
 
     var options = [];
     var active = -1;
+    var remoteSequence = 0;
+    var remoteController = null;
+    var remoteItems = [];
+    var remoteError = "";
+    var endpoint = SEARCH_CONFIG.endpoint || "/api/search";
+    var limit = Number(SEARCH_CONFIG.limit) || 8;
+    var minLength = Number(SEARCH_CONFIG.minLength) || 2;
+    var remoteEnabled = !!SEARCH_CONFIG.enabled && !!window.Sector.api;
 
     function close() {
       panel.hidden = true;
@@ -2327,6 +2350,142 @@
       input.removeAttribute("aria-activedescendant");
       options = [];
       active = -1;
+      remoteError = "";
+    }
+
+    function tr(key) {
+      return window.Sector.i18n ? window.Sector.i18n.t(key) : key;
+    }
+
+    function searchWords(query) {
+      return String(query || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+    }
+
+    function saveRecent(query) {
+      var value = String(query || "").trim();
+      if (value.length < 2) return;
+      var list = searchStorage("sector.search.recent", []);
+      if (!Array.isArray(list)) list = [];
+      list = list.filter(function (item) { return item !== value; });
+      list.unshift(value);
+      saveSearchStorage("sector.search.recent", list.slice(0, 5));
+    }
+
+    function saveRecentPage(item) {
+      if (!item || item.group !== "Pages") return;
+      var list = searchStorage("sector.search.pages", []);
+      if (!Array.isArray(list)) list = [];
+      list = list.filter(function (entry) { return entry.url !== item.url; });
+      list.unshift({ title: item.title, meta: item.meta, url: item.url, icon: item.icon || "file" });
+      saveSearchStorage("sector.search.pages", list.slice(0, 5));
+    }
+
+    function pin(query) {
+      var value = String(query || "").trim();
+      if (value.length < 2) return false;
+      var list = searchStorage("sector.search.pinned", []);
+      if (!Array.isArray(list)) list = [];
+      if (list.indexOf(value) === -1) {
+        list.unshift(value);
+        saveSearchStorage("sector.search.pinned", list.slice(0, 8));
+      }
+      return true;
+    }
+
+    function localItems(query, includeEntities) {
+      var terms = searchWords(query);
+      if (!terms.length) return [];
+
+      return searchItems(includeEntities).filter(function (item) {
+        var haystack = [item.group, item.title, item.meta, item.keywords].join(" ").toLowerCase();
+        return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
+      });
+    }
+
+    function contextItems() {
+      var items = [];
+      var pinned = searchStorage("sector.search.pinned", []);
+      var pages = searchStorage("sector.search.pages", []);
+      var recent = searchStorage("sector.search.recent", []);
+
+      if (Array.isArray(pinned)) {
+        pinned.forEach(function (query) {
+          items.push({
+            group: "Pinned searches", groupKey: "pinned", title: query,
+            meta: tr("search.pinnedMeta"), icon: "pin", query: query
+          });
+        });
+      }
+
+      if (Array.isArray(pages)) {
+        pages.forEach(function (page) {
+          items.push({
+            group: "Recent pages", groupKey: "recentPages", title: page.title,
+            meta: page.meta, icon: page.icon || "file", url: page.url
+          });
+        });
+      }
+
+      if (Array.isArray(recent)) {
+        recent.forEach(function (query) {
+          items.push({
+            group: "Recent searches", groupKey: "recent", title: query,
+            meta: tr("search.recentMeta"), icon: "clock", query: query
+          });
+        });
+      }
+
+      return items;
+    }
+
+    function mapRemote(data) {
+      var items = [];
+      var categories = [
+        ["pages", "Pages", "pages", "grid"],
+        ["operators", "Operators", "operators", "user"],
+        ["transactions", "Transactions", "transactions", "table"]
+      ];
+
+      function push(group, groupKey, icon, list) {
+        if (!Array.isArray(list)) return;
+        if (group !== "Pages" && window.Sector.auth && !window.Sector.auth.can("records:read")) return;
+
+        list.slice(0, limit).forEach(function (raw) {
+          var item = typeof raw === "string" ? { title: raw } : raw;
+          var url = item.url;
+          if (group === "Pages") {
+            var page = String(item.page || url || item.title || "").replace(/\.html.*$/, "");
+            if (page === "index") page = "dashboard";
+            if (window.Sector.auth && !window.Sector.auth.canPage(page)) return;
+            if (!url) url = String(item.page || item.title || "").toLowerCase().replace(/\s+/g, "-") + ".html";
+          } else if (group === "Operators" && !url) {
+            url = "tables.html?q=" + encodeURIComponent(item.name || item.title || "");
+          } else if (group === "Transactions" && !url) {
+            url = "tables.html?q=" + encodeURIComponent(item.id || item.title || "");
+          }
+          items.push({
+            group: group,
+            groupKey: groupKey,
+            title: item.title || item.name || item.id || "Result",
+            meta: item.meta || item.sector || "",
+            icon: item.icon || icon,
+            url: url,
+            keywords: item.keywords || ""
+          });
+        });
+      }
+
+      if (Array.isArray(data)) {
+        data.forEach(function (item) {
+          var type = String(item.type || item.group || "pages").toLowerCase();
+          var match = categories.filter(function (entry) { return entry[0].indexOf(type) !== -1 || entry[1].toLowerCase().indexOf(type) !== -1; })[0];
+          if (match) push(match[1], match[2], match[3], [item]);
+        });
+      } else if (data && typeof data === "object") {
+        categories.forEach(function (entry) { push(entry[1], entry[2], entry[3], data[entry[0]]); });
+      }
+
+      return items;
     }
 
     function setActive(index, scroll) {
@@ -2348,40 +2507,84 @@
     }
 
     function run(item) {
+      if (item.confirm && !window.confirm(item.confirm)) return;
+
+      var query = input.value.trim();
+      if (query) saveRecent(query);
+
+      if (item.query) {
+        input.value = item.query;
+        input.focus();
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return;
+      }
+
       close();
       input.value = "";
       input.blur();
 
-      if (item.run) {
-        item.run();
+      if (item.url) {
+        saveRecentPage(item);
+        window.location.href = item.url;
         return;
       }
 
-      if (item.url) window.location.href = item.url;
+      if (item.run) item.run();
     }
 
-    function matches(query) {
-      var terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-      if (!terms.length) return searchItems();
+    function resultButton(item, index) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-result";
+      btn.id = "search-option-" + index;
+      btn.tabIndex = -1;
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", "false");
 
-      return searchItems().filter(function (item) {
-        var haystack = [item.group, item.title, item.meta, item.keywords].join(" ").toLowerCase();
-        return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
-      });
+      var iconBox = document.createElement("span");
+      iconBox.className = "search-result__icon";
+      iconBox.innerHTML = '<span class="ico" data-icon="' + item.icon + '"></span>';
+
+      var meta = document.createElement("span");
+      meta.className = "search-result__meta";
+      var title = document.createElement("strong");
+      title.textContent = item.title;
+      var sub = document.createElement("small");
+      sub.textContent = item.meta;
+      meta.appendChild(title);
+      meta.appendChild(sub);
+
+      var hint = document.createElement("span");
+      hint.className = "search-result__hint";
+      hint.textContent = item.query
+        ? tr("search.open")
+        : (item.run ? tr("search.run") : tr("search.open"));
+
+      btn.appendChild(iconBox);
+      btn.appendChild(meta);
+      btn.appendChild(hint);
+      if (window.SectorIcons) window.SectorIcons.render(btn);
+
+      btn.addEventListener("mousedown", function (event) { event.preventDefault(); });
+      btn.addEventListener("click", function () { run(item); });
+      btn.addEventListener("mouseenter", function () { setActive(options.indexOf(btn.__entry), false); });
+      return btn;
     }
 
-    function render(query) {
-      var items = matches(query);
+    function render(query, remote, error) {
+      var text = String(query || "").trim();
+      var items = text
+        ? localItems(text, !remoteEnabled).concat(remote || [])
+        : contextItems().concat(searchItems(!remoteEnabled));
+
       panel.textContent = "";
       options = [];
       active = -1;
 
-      if (!items.length) {
+      if (!items.length && !error) {
         var empty = document.createElement("p");
         empty.className = "search-empty";
-        empty.textContent = window.Sector.i18n
-          ? window.Sector.i18n.t("search.empty")
-          : "No matches. Try “forms”, “theme” or “notifications”.";
+        empty.textContent = tr("search.empty");
         panel.appendChild(empty);
         panel.hidden = false;
         input.setAttribute("aria-expanded", "true");
@@ -2398,65 +2601,79 @@
           var heading = document.createElement("div");
           heading.className = "search-group";
           heading.setAttribute("role", "presentation");
-          heading.textContent = window.Sector.i18n
-            ? window.Sector.i18n.t("search.group." + group.toLowerCase())
-            : group;
+          heading.textContent = tr("search.group." + (item.groupKey || group.toLowerCase()));
           panel.appendChild(heading);
         }
 
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "search-result";
-        btn.id = "search-option-" + index;
-        btn.tabIndex = -1;
-        btn.setAttribute("role", "option");
-        btn.setAttribute("aria-selected", "false");
-
-        var iconBox = document.createElement("span");
-        iconBox.className = "search-result__icon";
-        iconBox.innerHTML = '<span class="ico" data-icon="' + item.icon + '"></span>';
-
-        var meta = document.createElement("span");
-        meta.className = "search-result__meta";
-        var title = document.createElement("strong");
-        title.textContent = item.title;
-        var sub = document.createElement("small");
-        sub.textContent = item.meta;
-        meta.appendChild(title);
-        meta.appendChild(sub);
-
-        var hint = document.createElement("span");
-        hint.className = "search-result__hint";
-        hint.textContent = window.Sector.i18n
-          ? window.Sector.i18n.t(item.run ? "search.run" : "search.open")
-          : (item.run ? "RUN" : "↵");
-
-        btn.appendChild(iconBox);
-        btn.appendChild(meta);
-        btn.appendChild(hint);
+        var btn = resultButton(item, index);
         panel.appendChild(btn);
-
-        if (window.SectorIcons) window.SectorIcons.render(btn);
-
         var entry = { btn: btn, item: item };
+        btn.__entry = entry;
         options.push(entry);
-
-        btn.addEventListener("mousedown", function (event) { event.preventDefault(); });
-        btn.addEventListener("click", function () { run(entry.item); });
-        btn.addEventListener("mouseenter", function () {
-          setActive(options.indexOf(entry), false);
-        });
-
         index += 1;
       });
 
+      if (error) {
+        var errorNode = document.createElement("p");
+        errorNode.className = "search-error";
+        errorNode.textContent = tr(error === "offline" ? "search.offline" : "search.error");
+        panel.appendChild(errorNode);
+      }
+
       panel.hidden = false;
       input.setAttribute("aria-expanded", "true");
-      setActive(0);
+      if (options.length) setActive(0);
+      else input.removeAttribute("aria-activedescendant");
     }
 
-    input.addEventListener("input", function () { render(input.value); });
-    input.addEventListener("focus", function () { render(input.value); });
+    function fetchRemote(query) {
+      if (!remoteEnabled || !window.navigator.onLine) {
+        remoteItems = [];
+        remoteError = window.navigator.onLine ? "" : "offline";
+        return Promise.resolve();
+      }
+
+      if (remoteController) remoteController.abort();
+      remoteController = new AbortController();
+      var sequence = ++remoteSequence;
+
+      return window.Sector.api.get(endpoint, {
+        q: query,
+        limit: limit
+      }, { signal: remoteController.signal }).then(function (result) {
+        if (sequence !== remoteSequence) return;
+        remoteItems = mapRemote(result.data);
+        remoteError = "";
+      }).catch(function (error) {
+        if (remoteController.signal.aborted) return;
+        remoteItems = [];
+        remoteError = error && error.status === 0 ? "offline" : "error";
+      });
+    }
+
+    var scheduleRemote = window.Sector.dom.debounce(function () {
+      var query = input.value.trim();
+      if (query.length < minLength) {
+        remoteItems = [];
+        remoteError = "";
+        render(input.value, [], "");
+        return;
+      }
+
+      fetchRemote(query).then(function () {
+        if (input.value.trim() === query) render(query, remoteItems, remoteError);
+      });
+    }, Number(SEARCH_CONFIG.debounce) || 180);
+
+    input.addEventListener("input", function () {
+      render(input.value, remoteItems, remoteError);
+      scheduleRemote();
+    });
+
+    input.addEventListener("focus", function () {
+      render(input.value, remoteItems, remoteError);
+    });
+
     input.addEventListener("blur", function () {
       window.setTimeout(function () {
         if (!wrapper.contains(document.activeElement)) close();
@@ -2464,13 +2681,22 @@
     });
 
     input.addEventListener("keydown", function (event) {
+      if (event.altKey && event.key === "Enter") {
+        event.preventDefault();
+        if (pin(input.value.trim())) {
+          toast("Search pinned", "“" + input.value.trim() + "” is saved for later.", "ok");
+          render(input.value, remoteItems, remoteError);
+        }
+        return;
+      }
+
       if (event.key === "ArrowDown") {
         event.preventDefault();
-        if (panel.hidden) render(input.value);
+        if (panel.hidden) render(input.value, remoteItems, remoteError);
         else setActive(active + 1);
       } else if (event.key === "ArrowUp") {
         event.preventDefault();
-        if (panel.hidden) render(input.value);
+        if (panel.hidden) render(input.value, remoteItems, remoteError);
         else setActive(active - 1);
       } else if (event.key === "Home" && !panel.hidden) {
         event.preventDefault();

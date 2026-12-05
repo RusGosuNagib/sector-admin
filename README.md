@@ -61,7 +61,8 @@
 │   ├── forms.md
 │   ├── lifecycle.md
 │   ├── i18n.md
-│   └── theming.md
+│   ├── theming.md
+│   └── search.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -86,6 +87,7 @@
 │   ├── lifecycle.spec.js
 │   ├── i18n-audit.spec.js
 │   ├── theme-light.spec.js
+│   ├── search-server.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -175,7 +177,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 173 Playwright-теста
+npm test           # 177 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -191,7 +193,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Формы**: валидация, маски, dropzone, autosave-черновики, ID/key, 422-маппинг, multipart upload с progress/cancel и Retry.
 - **Оверлеи**: модалки, тосты, dropdown-меню, tooltips, кастомные checkbox / radio / switch.
 - **Графики**: собственный canvas-рендер с tooltip/crosshair, клавиатурой, скрытой data-таблицей, переключением серий из легенды, экспортом PNG/CSV и ленивым рендером через `IntersectionObserver`. Данные — в `assets/js/data.js` (`charts`).
-- **Поиск и уведомления**: командная палитра (`⌘K` / `Ctrl+K`) по страницам и действиям, клавиатурная навигация; непрочитанные уведомления, mark-all/individual read, badge и счётчик с сохранением состояния.
+- **Поиск и уведомления**: локальный + серверный поиск с debounce/abort, recent/pinned, RBAC-фильтрацией, error/offline fallback; непрочитанные уведомления с badge и counter.
 - **Локализация**: EN/RU словари, `data-i18n`/`data-i18n-auto`, plurals, timezone, RTL-заготовка и переключатель в настройках.
 - **Доступность**: контраст WCAG AA, видимый focus-visible, `forced-colors`, `prefers-contrast: more`, `prefers-reduced-transparency`; axe проходит с включённым `color-contrast` на основных страницах, Lighthouse Accessibility 100.
 - **Шрифты**: 5 локальных WOFF2-сабсетов (~47 KB), `font-display: swap`, preload регулярных начертаний, OFL-лицензии; Google Fonts не используется.

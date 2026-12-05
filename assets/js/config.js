@@ -18,6 +18,13 @@ window.SECTOR_CONFIG = Object.assign({
   apiBase: "", // same-origin by default; update CSP connect-src for a remote API
   apiTimeout: 15000,
   apiRetries: 2,
+  search: {
+    enabled: false, // set true after wiring the endpoint
+    endpoint: "/api/search",
+    debounce: 180,
+    minLength: 2,
+    limit: 8
+  },
   auth: {
     enabled: false, // enable after wiring loginUrl/refreshUrl or the demo adapter
     loginUrl: "",
