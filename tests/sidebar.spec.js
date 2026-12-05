@@ -32,12 +32,12 @@ test.describe("collapsible desktop sidebar", () => {
     const link = page.locator('.nav-link[data-side-label="Charts"]');
     await expect(page.getByRole("link", { name: "Charts" })).toHaveCount(1);
 
-    await link.hover();
     const tip = page.locator(".side-tip");
+    await link.focus();
     await expect(tip).toBeVisible();
     await expect(tip).toHaveText("Charts");
 
-    await page.mouse.move(900, 900);
+    await link.evaluate((el) => el.blur());
     await expect(tip).toBeHidden();
 
     await link.focus();

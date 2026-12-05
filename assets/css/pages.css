@@ -1487,7 +1487,8 @@ html[data-density="compact"] .topbar { padding: 0 16px; }
 .calendar-day:hover { background: var(--accent-faint); }
 .calendar-day.is-selected { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-faint); }
 .calendar-day.is-today .calendar-day__num { color: var(--accent); }
-.calendar-day.is-outside { opacity: .35; }
+.calendar-day.is-outside { background: var(--bg-2); }
+.calendar-day.is-outside .calendar-day__num { color: var(--dim); }
 
 .calendar-day__num {
   display: block;

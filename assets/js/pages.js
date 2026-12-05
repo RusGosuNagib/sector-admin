@@ -1142,13 +1142,14 @@
       button.type = "button";
       button.className = "calendar-day" + (outside ? " is-outside" : "") + (key === selected ? " is-selected" : "") + (key === ymd(today) ? " is-today" : "");
       button.setAttribute("data-calendar-day", key);
-      button.setAttribute("aria-label", key + " · " + eventsFor(key).length + " events");
+      var dayEvents = eventsFor(key);
+      button.setAttribute("title", String(date.getDate()) + " · " + key + " · " + dayEvents.length + " events");
       var num = document.createElement("span");
       num.className = "calendar-day__num";
       num.textContent = String(date.getDate());
       button.appendChild(num);
 
-      eventsFor(key).forEach(function (event) {
+      dayEvents.forEach(function (event) {
         var chip = document.createElement("span");
         chip.className = "calendar-event calendar-event--" + event.type;
         chip.textContent = event.time + " " + event.title;
