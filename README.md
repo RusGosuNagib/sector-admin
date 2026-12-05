@@ -57,7 +57,9 @@
 ├── docs/
 │   ├── api.md
 │   ├── auth.md
-│   └── tables.md
+│   ├── tables.md
+│   ├── forms.md
+│   └── lifecycle.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -78,6 +80,8 @@
 │   ├── api-client.spec.js
 │   ├── auth.spec.js
 │   ├── server-table.spec.js
+│   ├── forms-server.spec.js
+│   ├── lifecycle.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -165,7 +169,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 160 Playwright-тестов
+npm test           # 166 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -178,7 +182,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Появление**: 4 акцента (жёлтый / циан / красный / зелёный), сканлайны, фоновая сетка, отключение анимаций. Настройки сохраняются в `localStorage` (`sector.prefs`).
 - **Данные**: единый `assets/js/data.js` для реестра, dashboard-лент, сессий и графиков; есть `load(url)`-адаптер для будущего API.
 - **Таблицы**: client и server mode, URL/localStorage-состояние, debounce+abort, сортировка, page size, saved views, column visibility, CSV, empty/skeleton, bulk delete и undo.
-- **Формы**: валидация по blur/submit, маски карты и callsign, dropzone с MIME/размером, счётчик bio, async-submit с Retry и подтверждение Discard.
+- **Формы**: валидация, маски, dropzone, autosave-черновики, ID/key, 422-маппинг, multipart upload с progress/cancel и Retry.
 - **Оверлеи**: модалки, тосты, dropdown-меню, tooltips, кастомные checkbox / radio / switch.
 - **Графики**: собственный canvas-рендер с tooltip/crosshair, клавиатурой, скрытой data-таблицей, переключением серий из легенды, экспортом PNG/CSV и ленивым рендером через `IntersectionObserver`. Данные — в `assets/js/data.js` (`charts`).
 - **Поиск и уведомления**: командная палитра (`⌘K` / `Ctrl+K`) по страницам и действиям, клавиатурная навигация; непрочитанные уведомления, mark-all/individual read, badge и счётчик с сохранением состояния.
@@ -278,6 +282,8 @@ Sector.i18n.formatMoney / formatDate / formatClock / formatRelativeTime
 Sector.i18n.apply(root?)                // применить data-i18n
 Sector.api.get/post/patch/configure        // API-клиент
 Sector.auth.login / logout / can / guard  // сессии и RBAC
+Sector.mount / unmount                    // динамические блоки
+Sector.charts.init / destroy              // графики
 SectorData.connect("/api")               // ресурсная загрузка
 SectorData.load("/api/dashboard")        // единый payload/envelope
 Sector.live.tick / start / stop         // demo telemetry

@@ -18,6 +18,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Versioned API client with envelope unwrapping, retries, abort/timeout, auth and error events; `SectorData.connect()` and contract fixtures.
 - Optional auth/RBAC layer with session expiry, page guards, role-based visibility and CSRF support.
 - Server-mode table with API pagination/sort/filter, abortable searches, saved views, column visibility and bulk delete.
+- Production form pipeline with JSON/multipart submit, idempotency, 422 mapping, upload progress and autosaved drafts.
+- Public mount/unmount lifecycle for dynamic tables, forms and charts, with idempotent initialization.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

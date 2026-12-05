@@ -55,7 +55,7 @@
         </div>
       </div>
 
-      <form class="form-layout" id="operatorForm" data-validate novalidate>
+      <form class="form-layout" id="operatorForm" data-validate data-draft="true" novalidate>
         <div class="stack gap-16">
 
           <section class="panel">
@@ -188,6 +188,11 @@
                     <button type="button" class="icon-btn icon-btn--sm" data-dropzone-remove aria-label="Remove file"><span class="ico" data-icon="close"></span></button>
                   </div>
                   <p class="dropzone__error" data-dropzone-error></p>
+                </div>
+                <div class="upload-progress" data-upload-progress hidden>
+                  <div class="upload-progress__bar"><i></i></div>
+                  <span data-upload-percent>0%</span>
+                  <button type="button" class="btn btn--ghost btn--sm" data-upload-cancel>Cancel</button>
                 </div>
               </div>
               <label class="check"><input type="checkbox" checked><span class="check__box"></span>I confirm the operator has signed the corporate loyalty agreement.</label>

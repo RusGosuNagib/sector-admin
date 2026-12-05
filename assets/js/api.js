@@ -203,6 +203,86 @@
     }
   }
 
+  /**
+   * Upload FormData with progress/cancel support (uses XMLHttpRequest).
+   * @param {string} path
+   * @param {FormData} formData
+   * @param {object} [options]
+   * @returns {Promise<{data:*, meta:object|null, requestId:string, raw:*}>}
+   */
+  function upload(path, formData, options) {
+    options = options || {};
+    var requestId = options.requestId || uid();
+    var url = buildUrl(path, options.query);
+
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open(options.method || "POST", url, true);
+      xhr.withCredentials = state.credentials === "include";
+
+      var headers = Object.assign({}, state.headers, options.headers || {});
+      if (state.token) headers.Authorization = "Bearer " + state.token;
+      headers["X-Request-Id"] = requestId;
+      headers["Idempotency-Key"] = options.idempotencyKey || requestId;
+      var csrf = window.Sector.auth && window.Sector.auth.csrfToken ? window.Sector.auth.csrfToken() : "";
+      if (csrf) headers["X-CSRF-Token"] = csrf;
+
+      Object.keys(headers).forEach(function (key) { xhr.setRequestHeader(key, headers[key]); });
+
+      if (xhr.upload && typeof options.onProgress === "function") {
+        xhr.upload.onprogress = function (event) {
+          if (!event.lengthComputable) return;
+          options.onProgress({
+            loaded: event.loaded,
+            total: event.total,
+            percent: Math.round((event.loaded / event.total) * 100)
+          });
+        };
+      }
+
+      function fail(status, payload) {
+        var body = payload && payload.error ? payload.error : {};
+        var error = new ApiError(body.message || ("Upload failed with " + status), {
+          status: status,
+          code: body.code || "HTTP_" + status,
+          details: body.details || null,
+          requestId: xhr.getResponseHeader("x-request-id") || body.requestId || requestId,
+          cause: payload
+        });
+        if (status === 401) emit("sector:api-unauthorized", { error: error });
+        else if (status === 403) emit("sector:api-forbidden", { error: error });
+        reject(error);
+      }
+
+      xhr.onload = function () {
+        var payload = null;
+        try { payload = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch { payload = xhr.responseText; }
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(envelope(payload, xhr.getResponseHeader("x-request-id") || requestId));
+        } else {
+          fail(xhr.status, payload);
+        }
+      };
+      xhr.onerror = function () {
+        fail(0, null);
+      };
+      xhr.onabort = function () {
+        var error = new ApiError("Upload cancelled", { status: 0, code: "ABORTED", requestId: requestId });
+        reject(error);
+      };
+
+      if (options.signal) {
+        if (options.signal.aborted) {
+          xhr.abort();
+          return;
+        }
+        options.signal.addEventListener("abort", function () { xhr.abort(); }, { once: true });
+      }
+
+      xhr.send(formData);
+    });
+  }
+
   function get(path, query, options) {
     return request(path, Object.assign({}, options, { method: "GET", query: query }));
   }
@@ -232,6 +312,7 @@
 
   var api = {
     request: request,
+    upload: upload,
     get: get,
     post: send("POST"),
     put: send("PUT"),

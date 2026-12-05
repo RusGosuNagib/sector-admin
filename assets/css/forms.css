@@ -513,3 +513,35 @@
   .field-row--3 { grid-template-columns: 1fr; }
 }
 }
+
+.upload-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.upload-progress__bar {
+  flex: 1;
+  height: 6px;
+  background: var(--panel-3);
+  border: 1px solid var(--line);
+}
+
+.upload-progress__bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width .2s ease;
+}
+
+.upload-progress span {
+  min-width: 38px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent);
+}
+
+.upload-progress.is-error span { color: var(--danger); }
+.upload-progress.is-error .upload-progress__bar i { background: var(--danger); }

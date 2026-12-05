@@ -1276,10 +1276,31 @@
     }, { threshold: .08 });
   }
 
-  function initCharts() {
+  function destroy(canvas) {
+    if (!canvas) return;
+    stopAnimation(canvas);
+    if (canvas.__cpRO) canvas.__cpRO.disconnect();
+    if (observer) observer.unobserve(canvas);
+    visible.delete(canvas);
+
+    [canvas.__cpTip, canvas.__cpTable, canvas.__cpTools, canvas.__cpStatus].forEach(function (node) {
+      if (node && node.parentNode) node.parentNode.removeChild(node);
+    });
+
+    canvas.__cpTip = null;
+    canvas.__cpTable = null;
+    canvas.__cpTools = null;
+    canvas.__cpStatus = null;
+    canvas.__cpSetKey = null;
+    canvas.__cpInit = false;
+    canvas.__cpVisible = false;
+    canvas.__cpDrawn = false;
+  }
+
+  function initCharts(root) {
     setupObserver();
 
-    document.querySelectorAll("canvas[data-chart]").forEach(function (canvas) {
+    (root || document).querySelectorAll("canvas[data-chart]").forEach(function (canvas) {
       if (canvas.__cpInit) return;
       canvas.__cpInit = true;
       registry.set(canvas, true);
@@ -1347,12 +1368,12 @@
   });
 
   var Sector = window.Sector = window.Sector || {};
-  var api = { render: render, sets: SETS };
+  var api = { render: render, destroy: destroy, init: initCharts, sets: SETS };
   Sector.charts = api;
   window.SectorCharts = api;
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initCharts);
+    document.addEventListener("DOMContentLoaded", function () { initCharts(); });
   } else {
     initCharts();
   }

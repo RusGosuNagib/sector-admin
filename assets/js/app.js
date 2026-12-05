@@ -1643,53 +1643,252 @@
   function resetForm(form) {
     form.reset();
     form.dataset.dirty = "false";
-    $$(".field.is-invalid", form).forEach(function (field) {
-      field.classList.remove("is-invalid");
-    });
-    $$("[aria-invalid='true']", form).forEach(function (input) {
-      input.removeAttribute("aria-invalid");
-    });
+    form.__idempotencyKey = null;
+    clearDraft(form);
+    clearFieldErrors(form);
+    var progress = $("[data-upload-progress]", form);
+    if (progress) progress.hidden = true;
     form.dispatchEvent(new CustomEvent("sector:form-reset", { bubbles: true }));
+  }
+
+  var DRAFT_PREFIX = "sector.formDraft.";
+
+  function formKey(form) {
+    return DRAFT_PREFIX + (form.id || "form");
+  }
+
+  function formFieldName(field) {
+    return field.name || field.id;
+  }
+
+  function saveDraft(form) {
+    if (form.getAttribute("data-draft") !== "true") return;
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (field) {
+      var name = formFieldName(field);
+      if (!name || field.disabled) return;
+      if (field.type === "file" || field.type === "password") return;
+      if (field.type === "checkbox") data[name] = field.checked;
+      else if (field.type === "radio") {
+        if (field.checked) data[name] = field.value;
+      } else data[name] = field.value;
+    });
+    try { localStorage.setItem(formKey(form), JSON.stringify(data)); } catch { /* ignore */ }
+  }
+
+  function restoreDraft(form) {
+    if (form.getAttribute("data-draft") !== "true") return false;
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(formKey(form)) || "null"); } catch { data = null; }
+    if (!data) return false;
+
+    Object.keys(data).forEach(function (name) {
+      var field = form.elements[name];
+      if (!field) return;
+      if (field.type === "checkbox") field.checked = !!data[name];
+      else if (field.type === "radio") {
+        var radio = form.querySelector('input[name="' + name + '"][value="' + data[name] + '"]');
+        if (radio) radio.checked = true;
+      } else field.value = data[name];
+    });
+    form.dataset.dirty = "true";
+    return true;
+  }
+
+  function clearDraft(form) {
+    try { localStorage.removeItem(formKey(form)); } catch { /* ignore */ }
+  }
+
+  function setFieldError(input, message) {
+    var field = input.closest(".field");
+    if (!field) return false;
+
+    var error = $(".field__error", field);
+    if (!error) {
+      error = document.createElement("span");
+      error.className = "field__error";
+      field.appendChild(error);
+    }
+    if (!error.id) {
+      if (!input.id) input.id = "field-" + Math.random().toString(36).slice(2, 8);
+      error.id = input.id + "-error";
+    }
+    error.textContent = message;
+    field.classList.add("is-invalid");
+    input.setAttribute("aria-invalid", "true");
+    linkFieldError(input);
+    return true;
+  }
+
+  function clearFieldErrors(form) {
+    $$(".field.is-invalid", form).forEach(function (field) { field.classList.remove("is-invalid"); });
+    $$("[aria-invalid='true']", form).forEach(function (input) { input.removeAttribute("aria-invalid"); });
+    $$(".field__error", form).forEach(function (error) { error.textContent = ""; });
+  }
+
+  function formPayload(form) {
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (field) {
+      var name = formFieldName(field);
+      if (!name || field.disabled || field.type === "file" || field.type === "submit") return;
+      if (field.type === "checkbox") data[name] = field.checked;
+      else if (field.type === "radio") {
+        if (field.checked) data[name] = field.value;
+      } else data[name] = field.value;
+    });
+    return data;
+  }
+
+  function formMultipart(form) {
+    var data = new FormData();
+    Array.prototype.forEach.call(form.elements, function (field) {
+      var name = formFieldName(field);
+      if (!name || field.disabled || field.type === "submit") return;
+      if (field.type === "file") {
+        if (field.files && field.files[0]) data.append(name, field.files[0], field.files[0].name);
+        return;
+      }
+      if (field.type === "checkbox") data.append(name, field.checked ? "true" : "false");
+      else if (field.type === "radio") {
+        if (field.checked) data.append(name, field.value);
+      } else data.append(name, field.value);
+    });
+    return data;
+  }
+
+  function requestKey(form) {
+    if (!form.__idempotencyKey) {
+      form.__idempotencyKey = window.crypto && window.crypto.randomUUID
+        ? window.crypto.randomUUID()
+        : "form-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+    }
+    return form.__idempotencyKey;
+  }
+
+  function uploadUI(form) {
+    var progress = $("[data-upload-progress]", form);
+    var percent = $("[data-upload-percent]", form);
+    return {
+      set: function (value) {
+        if (!progress) return;
+        progress.hidden = false;
+        progress.classList.toggle("is-error", value < 0);
+        if (percent) percent.textContent = value < 0 ? "CANCELLED" : value + "%";
+        var bar = progress.querySelector("i");
+        if (bar) bar.style.width = Math.max(0, value) + "%";
+      },
+      hide: function () {
+        if (progress) progress.hidden = true;
+      }
+    };
+  }
+
+  function finishSubmit(form, ok, error) {
+    var btn = form.querySelector('[type="submit"]');
+    form.dataset.submitting = "false";
+    form.removeAttribute("aria-busy");
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove("btn--loading");
+    }
+
+    if (ok) {
+      form.dataset.dirty = "false";
+      form.__idempotencyKey = null;
+      clearDraft(form);
+      clearFieldErrors(form);
+      toast("Record stored", "Operator profile saved to the registry.", "ok");
+      form.dispatchEvent(new CustomEvent("sector:saved", { bubbles: true }));
+      return;
+    }
+
+    if (!error) return;
+    if (error.code === "ABORTED") {
+      toast("Upload cancelled", "The request was cancelled.", "warn");
+      return;
+    }
+
+    if (error.status === 422 && error.details) {
+      var first = null;
+      Object.keys(error.details).forEach(function (key) {
+        var field = form.elements[key] || form.querySelector("#" + key);
+        if (!field) return;
+        var message = Array.isArray(error.details[key]) ? error.details[key][0] : String(error.details[key]);
+        if (setFieldError(field, message) && !first) first = field;
+      });
+      if (first) first.focus();
+      toast("Validation failed", "The server rejected some fields.", "danger");
+      return;
+    }
+
+    toast("Save failed", error.message || "The request failed. Retry the request.", "danger", {
+      actionLabel: "Retry",
+      duration: 7000,
+      onAction: function () { submitForm(form); }
+    });
   }
 
   function submitForm(form) {
     if (form.dataset.submitting === "true") return;
 
     var btn = form.querySelector('[type="submit"]');
+    var endpoint = form.getAttribute("data-endpoint");
     var shouldFail = form.getAttribute("data-demo-fail") === "true";
 
     form.dataset.submitting = "true";
     form.setAttribute("aria-busy", "true");
-
     if (btn) {
       btn.disabled = true;
       btn.classList.add("btn--loading");
     }
 
-    window.setTimeout(function () {
-      form.dataset.submitting = "false";
-      form.removeAttribute("aria-busy");
+    if (!endpoint || !window.Sector.api) {
+      window.setTimeout(function () {
+        if (shouldFail) {
+          form.removeAttribute("data-demo-fail");
+          finishSubmit(form, false, { message: "The server rejected the record." });
+        } else {
+          finishSubmit(form, true);
+        }
+      }, 900);
+      return;
+    }
 
-      if (btn) {
-        btn.disabled = false;
-        btn.classList.remove("btn--loading");
-      }
+    var controller = new AbortController();
+    form.__submitAbort = controller;
+    var progress = uploadUI(form);
+    var file = form.querySelector('input[type="file"]');
+    var hasFile = file && file.files && file.files.length;
+    var request;
 
-      if (shouldFail) {
-        form.removeAttribute("data-demo-fail");
-        toast("Save failed", "The server rejected the record. Retry the request.", "danger", {
-          actionLabel: "Retry",
-          duration: 7000,
-          onAction: function () { submitForm(form); }
-        });
-        return;
-      }
+    progress.hide();
 
-      form.dataset.dirty = "false";
-      toast("Record stored", "Operator profile saved to the registry.", "ok");
-      form.dispatchEvent(new CustomEvent("sector:saved", { bubbles: true }));
-    }, 900);
+    if (hasFile) {
+      request = window.Sector.api.upload(endpoint, formMultipart(form), {
+        signal: controller.signal,
+        idempotencyKey: requestKey(form),
+        onProgress: function (event) { progress.set(event.percent); }
+      });
+    } else {
+      request = window.Sector.api.request(endpoint, {
+        method: form.getAttribute("data-method") || "POST",
+        body: formPayload(form),
+        signal: controller.signal,
+        headers: { "Idempotency-Key": requestKey(form) }
+      });
+    }
+
+    request.then(function () {
+      progress.hide();
+      finishSubmit(form, true);
+    }).catch(function (error) {
+      progress.set(-1);
+      finishSubmit(form, false, error);
+    }).finally(function () {
+      if (form.__submitAbort === controller) form.__submitAbort = null;
+    });
   }
+
 
   function initMasks() {
     var card = $("#fCard");
@@ -1844,7 +2043,14 @@
 
   function initForms() {
     $$("form[data-validate]").forEach(function (form) {
+      if (form.__cpFormsInit) return;
+      form.__cpFormsInit = true;
       form.dataset.dirty = "false";
+      var autosave = window.Sector.dom.debounce(function () { saveDraft(form); }, 800);
+
+      if (restoreDraft(form)) {
+        toast("Draft restored", "Unsaved changes were restored from this browser.", "accent");
+      }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -1857,8 +2063,14 @@
         submitForm(form);
       });
 
-      form.addEventListener("input", function () { form.dataset.dirty = "true"; });
-      form.addEventListener("change", function () { form.dataset.dirty = "true"; });
+      form.addEventListener("input", function () {
+        form.dataset.dirty = "true";
+        autosave();
+      });
+      form.addEventListener("change", function () {
+        form.dataset.dirty = "true";
+        autosave();
+      });
 
       $$(".input, .textarea, .select", form).forEach(function (input) {
         linkFieldError(input);
@@ -1876,13 +2088,16 @@
 
       form.addEventListener("reset", function () {
         form.dataset.dirty = "false";
-        $$(".field.is-invalid", form).forEach(function (field) {
-          field.classList.remove("is-invalid");
-        });
-        $$("[aria-invalid='true']", form).forEach(function (input) {
-          input.removeAttribute("aria-invalid");
-        });
+        clearDraft(form);
+        clearFieldErrors(form);
       });
+
+      var cancelUpload = $("[data-upload-cancel]", form);
+      if (cancelUpload) {
+        cancelUpload.addEventListener("click", function () {
+          if (form.__submitAbort) form.__submitAbort.abort();
+        });
+      }
 
       var discard = form.querySelector("[data-discard-form]");
       if (discard) {
@@ -1904,6 +2119,15 @@
         var form = $("form[data-validate]");
         if (form) resetForm(form);
       });
+    });
+
+    window.addEventListener("beforeunload", function (event) {
+      var dirty = $$("form[data-validate]").some(function (form) {
+        return form.dataset.dirty === "true" && form.dataset.submitting !== "true";
+      });
+      if (!dirty) return;
+      event.preventDefault();
+      event.returnValue = "";
     });
 
     initMasks();
@@ -2473,6 +2697,35 @@
     });
   }
 
+  function mount(root) {
+    var scope = root || document;
+    applyCssVars(scope);
+    if (window.SectorIcons) window.SectorIcons.render(scope);
+    initTables();
+    initForms();
+    if (window.Sector.charts && typeof window.Sector.charts.init === "function") {
+      window.Sector.charts.init(scope);
+    }
+    if (window.Sector.i18n) window.Sector.i18n.apply(scope);
+    if (window.Sector.auth) window.Sector.auth.applyVisibility(scope);
+    scope.dispatchEvent(new CustomEvent("sector:mounted", { bubbles: true, detail: { root: scope } }));
+    return scope;
+  }
+
+  function unmount(root) {
+    var scope = root || document;
+    $$("table[data-table]", scope).forEach(function (table) { table.__cpInit = false; });
+    $$("form[data-validate]", scope).forEach(function (form) { form.__cpFormsInit = false; });
+    $$("canvas[data-chart]", scope).forEach(function (canvas) {
+      if (window.Sector.charts && typeof window.Sector.charts.destroy === "function") {
+        window.Sector.charts.destroy(canvas);
+      }
+      canvas.__cpInit = false;
+    });
+    scope.dispatchEvent(new CustomEvent("sector:destroyed", { bubbles: true, detail: { root: scope } }));
+    return scope;
+  }
+
   function init() {
     loadPrefs();
     applyCssVars(document);
@@ -2509,8 +2762,12 @@
     setAccent: setAccent,
     applyPrefs: applyPrefs,
     applyCssVars: applyCssVars,
-    initTables: initTables
+    initTables: initTables,
+    mount: mount,
+    unmount: unmount
   };
+  Sector.mount = mount;
+  Sector.unmount = unmount;
   Sector.toast = toast;
   Sector.prefs = Sector.prefs || {};
   Sector.prefs.key = PREF_KEY;
