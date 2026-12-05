@@ -112,8 +112,8 @@
           "</button>" +
           '<div class="side-user">' +
             '<span class="avatar">KV</span>' +
-            '<span class="side-user__meta"><strong>K. VOSS</strong><small>OPERATOR · LVL 05</small></span>' +
-            '<a href="login.html" class="icon-btn icon-btn--sm" data-tip="Terminate session" aria-label="Log out">' + icon("logout") + "</a>" +
+            '<span class="side-user__meta"><strong data-auth-name>K. VOSS</strong><small data-auth-role>OPERATOR · LVL 05</small></span>' +
+            '<a href="login.html" class="icon-btn icon-btn--sm" data-tip="Terminate session" aria-label="Log out" data-logout>' + icon("logout") + "</a>" +
           "</div>" +
           '<p class="sidebar__meta"><span>BUILD ' + VERSION + "</span><span>SECURE</span></p>" +
         "</div>" +
@@ -189,7 +189,7 @@
         '<div class="dropdown dropdown--user" data-dropdown>' +
           '<button type="button" class="user-chip" data-dropdown-toggle aria-haspopup="true" aria-expanded="false">' +
             '<span class="avatar avatar--sm">KV</span>' +
-            '<span class="user-chip__meta"><strong>K. VOSS</strong><small>ADMIN</small></span>' +
+            '<span class="user-chip__meta"><strong data-auth-name>K. VOSS</strong><small data-auth-role>ADMIN</small></span>' +
             icon("chevron-down") +
           "</button>" +
           '<div class="dropdown__panel dropdown__panel--sm">' +
@@ -197,7 +197,7 @@
             '<a class="dropdown__item" href="forms.html">' + icon("settings") + "Preferences</a>" +
             '<a class="dropdown__item" href="login.html">' + icon("lock") + "Lock screen</a>" +
             '<div class="dropdown__sep"></div>' +
-            '<a class="dropdown__item dropdown__item--danger" href="login.html">' + icon("logout") + "Log out</a>" +
+            '<a class="dropdown__item dropdown__item--danger" href="login.html" data-logout>' + icon("logout") + "Log out</a>" +
           "</div>" +
         "</div>" +
       "</header>"
@@ -291,5 +291,6 @@
 
   document.addEventListener("sector:notifications", renderNotifications);
   if (window.Sector.i18n) window.Sector.i18n.apply(document);
+  if (window.Sector.auth) window.Sector.auth.applyVisibility(document);
   renderNotifications();
 })();

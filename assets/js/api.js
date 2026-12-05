@@ -127,6 +127,13 @@
         if (state.token) headers.Authorization = "Bearer " + state.token;
         headers["X-Request-Id"] = requestId;
 
+        var csrf = window.Sector.auth && window.Sector.auth.csrfToken
+          ? window.Sector.auth.csrfToken()
+          : "";
+        if (csrf && method !== "GET" && method !== "HEAD" && !headers["X-CSRF-Token"]) {
+          headers["X-CSRF-Token"] = csrf;
+        }
+
         var body = options.body;
         if (body != null && typeof body !== "string" && !(body instanceof FormData) && !(body instanceof Blob)) {
           headers["Content-Type"] = "application/json";

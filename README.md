@@ -55,7 +55,8 @@
 ├── BACKLOG.md
 ├── CHANGELOG.md
 ├── docs/
-│   └── api.md
+│   ├── api.md
+│   └── auth.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -74,6 +75,7 @@
 │   ├── data.spec.js
 │   ├── api.spec.js
 │   ├── api-client.spec.js
+│   ├── auth.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -119,6 +121,7 @@
     │   ├── dom.js          # DOM/focus/scroll-утилиты
     │   ├── config.js       # валюта, локаль и API-настройки
     │   ├── api.js          # fetch-клиент, envelope, retry/abort
+    │   ├── auth.js         # сессии, роли, guard, CSRF
     │   ├── i18n.js         # Intl-форматирование и словарь EN/RU
     │   ├── data.js         # демо-данные и рендер
     │   ├── shell.js        # общий app shell
@@ -160,7 +163,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 151 Playwright-тест
+npm test           # 157 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -183,6 +186,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Навигация**: сворачиваемый desktop-sidebar (icon rail), compact density, command palette (`⌘K`) с операторами и транзакциями.
 - **Страницы**: settings, activity и notifications с локальным сохранением, CSV и общим состоянием badge.
 - **API-слой**: `Sector.api` с envelope `{data,meta,requestId}`, retry/backoff, timeout/abort, auth-token и событиями 401/403/429; `SectorData.connect()` для ресурсных endpoint’ов.
+- **Auth/RBAC**: опциональные сессии, роли admin/supervisor/operator/viewer, page guard, скрытие действий, CSRF и session expiry; по умолчанию выключено для демо.
 - **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.
 - **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt и sitemap.xml.
 - **Эксперименты**: view transitions, container queries, optional data Web Components и кастомный accent с проверкой контраста.
@@ -271,6 +275,7 @@ Sector.i18n.t("key", vars)
 Sector.i18n.formatMoney / formatDate / formatClock / formatRelativeTime
 Sector.i18n.apply(root?)                // применить data-i18n
 Sector.api.get/post/patch/configure        // API-клиент
+Sector.auth.login / logout / can / guard  // сессии и RBAC
 SectorData.connect("/api")               // ресурсная загрузка
 SectorData.load("/api/dashboard")        // единый payload/envelope
 Sector.live.tick / start / stop         // demo telemetry

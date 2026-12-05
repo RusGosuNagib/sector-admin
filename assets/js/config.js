@@ -8,5 +8,13 @@ window.SECTOR_CONFIG = Object.assign({
   locale: null, // null = navigator.language, e.g. "en-GB" or "ru-RU"
   apiBase: "", // same-origin by default; update CSP connect-src for a remote API
   apiTimeout: 15000,
-  apiRetries: 2
+  apiRetries: 2,
+  auth: {
+    enabled: false, // enable after wiring loginUrl/refreshUrl or the demo adapter
+    loginUrl: "",
+    refreshUrl: "",
+    logoutUrl: "",
+    ttl: 30 * 60 * 1000,
+    persist: false // sessionStorage; true = localStorage
+  }
 }, window.SECTOR_CONFIG || {});

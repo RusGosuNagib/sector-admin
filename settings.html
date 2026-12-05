@@ -227,7 +227,7 @@
             <p class="form-note">SETTINGS ARE STORED LOCALLY · NOTHING IS TRANSMITTED</p>
             <div class="row gap-8">
               <button type="button" class="btn btn--ghost" data-settings-clear>Clear local data</button>
-              <button type="submit" class="btn btn--primary"><span class="ico" data-icon="check"></span>Save settings</button>
+              <button type="submit" class="btn btn--primary" data-requires-permission="settings:write"><span class="ico" data-icon="check"></span>Save settings</button>
             </div>
           </div>
 
@@ -284,6 +284,7 @@
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
 <script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/shell.js" defer></script>
 <script src="assets/js/app.js" defer></script>

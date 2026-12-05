@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 151 Playwright-тест, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 157 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 34 / 58 · **В работе:** — · **Следующий:** 35
+**Готово:** 35 / 58 · **В работе:** — · **Следующий:** 36
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -455,7 +455,7 @@
 
 **Сделано:** `assets/js/api.js` с envelope `{data,meta,requestId}`, `ApiError`, retry/backoff, timeout/abort, auth-token, 401/403/429 событиями; `SectorData.load/connect/applyPayload/state`; `examples/api` fixtures; `docs/api.md`; forbidden-state toast и a11y перерисовка activity. 7 contract-тестов, всего 151.
 
-### [ ] 35 · AUTH-01. Аутентификация, сессии и RBAC
+### [x] 35 · AUTH-01. Аутентификация, сессии и RBAC
 **Файлы:** `assets/js/auth.js` (new), `login.html`, `assets/js/shell.js`, `app.js`, все страницы.
 
 - Реальный login/logout/refresh: bearer-token и cookie-режимы.
@@ -465,6 +465,8 @@
 - CSRF-токен для cookie-режима и защита форм.
 
 **AC:** без сессии закрытые страницы недоступны; роль скрывает навигацию и действия; истёкшая сессия восстанавливается без потери формы.
+
+**Сделано:** `assets/js/auth.js` (demo/API adapter, memory+sessionStorage, refresh, expiry, roles admin/supervisor/operator/viewer, page guard, `data-requires-role/permission`, `data-logout`, CSRF `X-CSRF-Token`); `docs/auth.md`, защищённые страницы и login flow. 6 тестов, всего 157.
 
 ### [ ] 36 · DATA-02. Серверный режим таблиц и большие данные
 **Файлы:** `assets/js/app.js`, `assets/js/api.js`, `tables.html`, `tables.css`.
@@ -839,6 +841,7 @@
 | 32 | EXP-04. Web Components | DONE | 2026-12-05 | — (uncommitted) |
 | 33 | EXP-05. Тема через color input | DONE | 2026-12-05 | — (uncommitted) |
 | 34 | API-01. Контракт API и адаптеры | DONE | 2026-12-06 | — |
+| 35 | AUTH-01. Аутентификация, сессии и RBAC | DONE | 2026-12-06 | — |
 
 ---
 

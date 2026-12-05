@@ -1479,6 +1479,7 @@
 
     $$("form[data-demo-login]").forEach(function (form) {
       form.addEventListener("submit", function (event) {
+        if (window.Sector.auth && window.Sector.auth.enabled()) return;
         event.preventDefault();
         var btn = form.querySelector('[type="submit"]');
         if (btn) btn.classList.add("btn--loading");
