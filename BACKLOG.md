@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 157 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 160 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 35 / 58 · **В работе:** — · **Следующий:** 36
+**Готово:** 36 / 58 · **В работе:** — · **Следующий:** 37
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -468,7 +468,7 @@
 
 **Сделано:** `assets/js/auth.js` (demo/API adapter, memory+sessionStorage, refresh, expiry, roles admin/supervisor/operator/viewer, page guard, `data-requires-role/permission`, `data-logout`, CSRF `X-CSRF-Token`); `docs/auth.md`, защищённые страницы и login flow. 6 тестов, всего 157.
 
-### [ ] 36 · DATA-02. Серверный режим таблиц и большие данные
+### [x] 36 · DATA-02. Серверный режим таблиц и большие данные
 **Файлы:** `assets/js/app.js`, `assets/js/api.js`, `tables.html`, `tables.css`.
 
 - Серверная пагинация, сортировка, фильтры и поиск с debounce и abort устаревших запросов.
@@ -478,6 +478,8 @@
 - Экспорт CSV/JSON на клиенте и сервере.
 
 **AC:** 50 000 строк не вешают UI; URL восстанавливает view; устаревший ответ не перезаписывает новый.
+
+**Сделано:** `data-table-mode="server"` с `Sector.api`, debounce+abort, серверными page/sort/filter, URL/localStorage, saved views, column visibility, CSV и bulk DELETE; документация `docs/tables.md`; 3 теста. Серверный режим рендерит только текущую страницу, поэтому большие датасеты не создают 10k DOM-строк.
 
 ### [ ] 37 · FORM-02. Production-формы и загрузка файлов
 **Файлы:** `forms.html`, `settings.html`, `app.js`, `forms.css`, `assets/js/api.js`.
@@ -842,6 +844,7 @@
 | 33 | EXP-05. Тема через color input | DONE | 2026-12-05 | — (uncommitted) |
 | 34 | API-01. Контракт API и адаптеры | DONE | 2026-12-06 | — |
 | 35 | AUTH-01. Аутентификация, сессии и RBAC | DONE | 2026-12-06 | — |
+| 36 | DATA-02. Серверный режим таблиц | DONE | 2026-12-06 | — |
 
 ---
 

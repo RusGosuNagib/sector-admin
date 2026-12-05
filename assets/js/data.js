@@ -640,6 +640,7 @@
     renderAll: renderAll,
     load: load,
     connect: connect,
+    rowHTML: fullRow,
     applyPayload: applyPayload,
     state: function () {
       return {

@@ -56,7 +56,8 @@
 ├── CHANGELOG.md
 ├── docs/
 │   ├── api.md
-│   └── auth.md
+│   ├── auth.md
+│   └── tables.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -76,6 +77,7 @@
 │   ├── api.spec.js
 │   ├── api-client.spec.js
 │   ├── auth.spec.js
+│   ├── server-table.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -163,7 +165,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 157 Playwright-тестов
+npm test           # 160 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -175,7 +177,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Адаптивность**: off-canvas sidebar до 1180px, мобильные сетки и тулбары.
 - **Появление**: 4 акцента (жёлтый / циан / красный / зелёный), сканлайны, фоновая сетка, отключение анимаций. Настройки сохраняются в `localStorage` (`sector.prefs`).
 - **Данные**: единый `assets/js/data.js` для реестра, dashboard-лент, сессий и графиков; есть `load(url)`-адаптер для будущего API.
-- **Таблицы**: URL/localStorage-состояние, debounce-поиск, сортировка мышью и клавиатурой, page size, CSV-экспорт, empty/skeleton и bulk delete с Undo.
+- **Таблицы**: client и server mode, URL/localStorage-состояние, debounce+abort, сортировка, page size, saved views, column visibility, CSV, empty/skeleton, bulk delete и undo.
 - **Формы**: валидация по blur/submit, маски карты и callsign, dropzone с MIME/размером, счётчик bio, async-submit с Retry и подтверждение Discard.
 - **Оверлеи**: модалки, тосты, dropdown-меню, tooltips, кастомные checkbox / radio / switch.
 - **Графики**: собственный canvas-рендер с tooltip/crosshair, клавиатурой, скрытой data-таблицей, переключением серий из легенды, экспортом PNG/CSV и ленивым рендером через `IntersectionObserver`. Данные — в `assets/js/data.js` (`charts`).

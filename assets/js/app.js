@@ -728,8 +728,441 @@
      tables
      ---------------------------------------------------------- */
 
+  /* ----------------------------------------------------------
+     server-mode table (data-table-mode="server")
+     ---------------------------------------------------------- */
+
+  function initServerTable(table) {
+    var root = table.closest("[data-table-wrap]") || table.parentElement;
+    var tbody = table.tBodies[0];
+    if (!tbody) return;
+
+    var tableId = table.id || table.getAttribute("data-table-name") || "server-table";
+    var endpoint = table.getAttribute("data-endpoint") || "/api/transactions";
+    var search = $("[data-table-search]", root);
+    var filter = $("[data-table-filter]", root);
+    var sizeSelect = $("[data-table-size]", root);
+    var pager = $("[data-table-pager]", root);
+    var countEls = $$("[data-table-count]", root);
+    var bulk = $("[data-bulk]", root);
+    var bulkCount = $("[data-bulk-count]", root);
+    var checkAll = $("[data-check-all]", root);
+    var loading = $("[data-table-loading]", root);
+    var emptyState = $("[data-table-empty]", root);
+    var tableWrap = $(".table-wrap", root);
+    var exportBtn = $("[data-table-export]", root);
+    var viewsSelect = $("[data-table-views]", root);
+    var viewName = $("[data-table-view-name]", root);
+    var viewSave = $("[data-table-view-save]", root);
+    var viewDelete = $("[data-table-view-delete]", root);
+    var columnsRoot = $("[data-table-columns]", root);
+    var sortHeaders = $$("th[data-sort]", table);
+    var defaultSize = parseInt(table.getAttribute("data-page-size") || "8", 10);
+    var stateKey = "sector.server-table." + tableId;
+    var viewsKey = "sector.table-views." + tableId;
+    var columnsKey = "sector.table-columns." + tableId;
+    var state = { page: 1, pageSize: defaultSize, pages: 1, q: "", status: "all", sort: null, dir: 1 };
+    var controller = null;
+    var sequence = 0;
+
+    function read(key, fallback) {
+      try {
+        var value = JSON.parse(localStorage.getItem(key) || "null");
+        return value == null ? fallback : value;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function write(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+    }
+
+    function setLoading(on) {
+      if (loading) loading.hidden = !on;
+      if (tableWrap) tableWrap.hidden = on;
+      if (on && emptyState) emptyState.hidden = true;
+      if (root) root.setAttribute("aria-busy", on ? "true" : "false");
+    }
+
+    function applySortUI() {
+      sortHeaders.forEach(function (th) {
+        var active = th.getAttribute("data-sort") === state.sort;
+        th.classList.toggle("sort-asc", active && state.dir === 1);
+        th.classList.toggle("sort-desc", active && state.dir === -1);
+        th.setAttribute("aria-sort", active ? (state.dir === 1 ? "ascending" : "descending") : "none");
+      });
+    }
+
+    function syncControls() {
+      if (search) search.value = state.q;
+      if (filter) filter.value = state.status;
+      if (sizeSelect) sizeSelect.value = String(state.pageSize);
+      applySortUI();
+    }
+
+    function persist() {
+      var params = new URLSearchParams(window.location.search);
+      function setOrDelete(key, value) {
+        if (value) params.set(key, value);
+        else params.delete(key);
+      }
+      setOrDelete("q", state.q);
+      setOrDelete("status", state.status !== "all" ? state.status : "");
+      setOrDelete("sort", state.sort);
+      setOrDelete("dir", state.sort ? (state.dir === 1 ? "asc" : "desc") : "");
+      setOrDelete("page", state.page > 1 ? String(state.page) : "");
+      setOrDelete("size", state.pageSize !== defaultSize ? String(state.pageSize) : "");
+      window.history.replaceState(null, "", window.location.pathname + (params.toString() ? "?" + params.toString() : "") + window.location.hash);
+      write(stateKey, state);
+    }
+
+    function readState() {
+      var params = new URLSearchParams(window.location.search);
+      var fromUrl = ["q", "status", "sort", "dir", "page", "size"].some(function (key) { return params.has(key); });
+      var saved = read(stateKey, null);
+      var source = fromUrl ? {
+        q: params.get("q") || "",
+        status: params.get("status") || "all",
+        sort: params.get("sort") || null,
+        dir: params.get("dir") || "asc",
+        page: params.get("page") || "1",
+        size: params.get("size") || String(defaultSize)
+      } : saved;
+
+      if (!source) return;
+      state.q = source.q || "";
+      state.status = source.status || "all";
+      state.sort = source.sort || null;
+      state.dir = source.dir === "desc" ? -1 : 1;
+      state.page = Math.max(1, parseInt(source.page, 10) || 1);
+      var size = parseInt(source.size, 10);
+      if ([8, 25, 50].indexOf(size) !== -1) state.pageSize = size;
+      syncControls();
+    }
+
+    function selectedIds() {
+      return $$(".row-check:checked", tbody).map(function (box) {
+        var row = box.closest("tr");
+        return row && row.getAttribute("data-id");
+      }).filter(Boolean);
+    }
+
+    function updateBulk() {
+      if (!bulk) return;
+      var ids = selectedIds();
+      bulk.classList.toggle("is-visible", ids.length > 0);
+      if (bulkCount) bulkCount.textContent = String(ids.length);
+      if (checkAll) {
+        var rows = $$("tr", tbody);
+        var checked = rows.filter(function (row) { return row.classList.contains("is-selected"); }).length;
+        checkAll.checked = rows.length > 0 && checked === rows.length;
+        checkAll.indeterminate = checked > 0 && checked < rows.length;
+      }
+    }
+
+    function renderPager(pages) {
+      if (!pager) return;
+      pages = Math.max(1, pages || 1);
+      var html = '<button type="button" data-page="prev" aria-label="Previous page"' +
+        (state.page <= 1 ? ' class="is-disabled"' : "") + '><span class="ico" data-icon="chevron-left"></span></button>';
+
+      if (pages <= 7) {
+        for (var i = 1; i <= pages; i += 1) {
+          html += '<button type="button" data-page="' + i + '"' + (i === state.page ? ' class="is-active"' : "") + ">" + i + "</button>";
+        }
+      } else {
+        var start = Math.max(2, state.page - 1);
+        var end = Math.min(pages - 1, state.page + 1);
+        html += '<button type="button" data-page="1"' + (state.page === 1 ? ' class="is-active"' : "") + ">1</button>";
+        if (state.page > 3) html += '<button type="button" class="is-disabled" tabindex="-1">…</button>';
+        for (var p = start; p <= end; p += 1) {
+          html += '<button type="button" data-page="' + p + '"' + (p === state.page ? ' class="is-active"' : "") + ">" + p + "</button>";
+        }
+        if (state.page < pages - 2) html += '<button type="button" class="is-disabled" tabindex="-1">…</button>';
+        html += '<button type="button" data-page="' + pages + '"' + (state.page === pages ? ' class="is-active"' : "") + ">" + pages + "</button>";
+      }
+
+      html += '<button type="button" data-page="next" aria-label="Next page"' +
+        (state.page >= pages ? ' class="is-disabled"' : "") + '><span class="ico" data-icon="chevron-right"></span></button>';
+      pager.innerHTML = html;
+      if (window.SectorIcons) window.SectorIcons.render(pager);
+    }
+
+    function applyColumns() {
+      var hidden = read(columnsKey, []);
+      if (!Array.isArray(hidden)) hidden = [];
+      $$("tr", table).forEach(function (row) {
+        Array.prototype.forEach.call(row.children, function (cell, index) {
+          cell.hidden = hidden.indexOf(index) !== -1;
+        });
+      });
+    }
+
+    function renderRows(rows, meta) {
+      tbody.innerHTML = rows.map(function (item) { return window.SectorData.rowHTML(item); }).join("");
+      if (window.SectorIcons) window.SectorIcons.render(tbody);
+      applyColumns();
+
+      var total = meta && typeof meta.total === "number" ? meta.total : rows.length;
+      var pages = meta && typeof meta.totalPages === "number" ? meta.totalPages : Math.max(1, Math.ceil(total / state.pageSize));
+      var from = total ? (state.page - 1) * state.pageSize + 1 : 0;
+      var to = Math.min(state.page * state.pageSize, total);
+
+      countEls.forEach(function (el) {
+        el.innerHTML = "SHOWING <b>" + from + "–" + to + "</b> OF <b>" + total + "</b>";
+      });
+      if (emptyState) emptyState.hidden = rows.length !== 0;
+      state.pages = pages;
+      renderPager(pages);
+      updateBulk();
+    }
+
+    function load() {
+      if (!window.Sector.api) {
+        toast("API unavailable", "Load assets/js/api.js before the server table.", "danger");
+        return;
+      }
+
+      if (controller) controller.abort();
+      controller = new AbortController();
+      var current = ++sequence;
+      setLoading(true);
+
+      window.Sector.api.get(endpoint, {
+        page: state.page,
+        pageSize: state.pageSize,
+        q: state.q,
+        status: state.status !== "all" ? state.status : "",
+        sort: state.sort || "",
+        dir: state.sort ? (state.dir === 1 ? "asc" : "desc") : ""
+      }, { signal: controller.signal }).then(function (result) {
+        if (current !== sequence) return;
+        renderRows(Array.isArray(result.data) ? result.data : [], result.meta);
+        persist();
+      }).catch(function (error) {
+        if (controller.signal.aborted) return;
+        if (emptyState) emptyState.hidden = false;
+        toast("Table request failed", error.message || "The dataset could not be loaded.", "danger");
+      }).finally(function () {
+        if (current === sequence) setLoading(false);
+      });
+    }
+
+    function readViews() {
+      var value = read(viewsKey, []);
+      return Array.isArray(value) ? value : [];
+    }
+
+    function renderViews() {
+      if (!viewsSelect) return;
+      var views = readViews();
+      viewsSelect.innerHTML = '<option value="">SAVED VIEWS</option>' + views.map(function (view, index) {
+        return '<option value="' + index + '">' + view.name + "</option>";
+      }).join("");
+    }
+
+    function saveView() {
+      if (!viewSave) return;
+      var name = viewName && viewName.value.trim();
+      if (!name) {
+        toast("View name required", "Enter a name for the saved view.", "warn");
+        return;
+      }
+      var views = readViews().filter(function (view) { return view.name !== name; });
+      views.push({ name: name, state: Object.assign({}, state) });
+      write(viewsKey, views);
+      if (viewName) viewName.value = "";
+      renderViews();
+      toast("View saved", name + " is available in this browser.", "ok");
+    }
+
+    function exportCsv() {
+      var rows = $$("tr", tbody);
+      if (!rows.length) {
+        toast("Nothing to export", "There are no rows on this page.", "warn");
+        return;
+      }
+      var lines = [["ID", "Operator", "Sector", "Amount", "Status", "Timestamp"].join(",")];
+      rows.forEach(function (row) {
+        var chip = row.querySelector(".chip");
+        lines.push([
+          row.getAttribute("data-id"), row.getAttribute("data-operator"), row.getAttribute("data-sector"),
+          row.getAttribute("data-amount"), chip ? chip.textContent.trim() : row.getAttribute("data-status"),
+          row.getAttribute("data-date")
+        ].map(function (value) {
+          var text = String(value == null ? "" : value);
+          return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }).join(","));
+      });
+      var url = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = "sector-" + tableId + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+      toast("Export ready", rows.length + " row(s) exported as CSV.", "ok");
+    }
+
+    readState();
+    renderViews();
+
+    if (search) {
+      search.addEventListener("input", window.Sector.dom.debounce(function () {
+        state.q = search.value.trim();
+        state.page = 1;
+        load();
+      }, 180));
+    }
+    if (filter) {
+      filter.addEventListener("change", function () {
+        state.status = filter.value;
+        state.page = 1;
+        load();
+      });
+    }
+    if (sizeSelect) {
+      sizeSelect.addEventListener("change", function () {
+        state.pageSize = parseInt(sizeSelect.value, 10) || defaultSize;
+        state.page = 1;
+        load();
+      });
+    }
+    if (pager) {
+      pager.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-page]");
+        if (!button || button.classList.contains("is-disabled")) return;
+        var value = button.getAttribute("data-page");
+        if (value === "prev") state.page = Math.max(1, state.page - 1);
+        else if (value === "next") state.page = Math.min(state.pages, state.page + 1);
+        else state.page = parseInt(value, 10) || 1;
+        load();
+      });
+    }
+    sortHeaders.forEach(function (th) {
+      th.classList.add("is-sortable");
+      th.tabIndex = 0;
+      th.addEventListener("click", function () {
+        var key = th.getAttribute("data-sort");
+        state.dir = state.sort === key ? state.dir * -1 : 1;
+        state.sort = key;
+        state.page = 1;
+        applySortUI();
+        load();
+      });
+      th.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        th.click();
+      });
+    });
+    if (checkAll) {
+      checkAll.addEventListener("change", function () {
+        $$("tr", tbody).forEach(function (row) {
+          row.classList.toggle("is-selected", checkAll.checked);
+          var box = row.querySelector(".row-check");
+          if (box) box.checked = checkAll.checked;
+        });
+        updateBulk();
+      });
+    }
+    tbody.addEventListener("change", function (event) {
+      var box = event.target.closest(".row-check");
+      if (!box) return;
+      box.closest("tr").classList.toggle("is-selected", box.checked);
+      updateBulk();
+    });
+    $$("[data-bulk-clear]", root).forEach(function (button) {
+      button.addEventListener("click", function () {
+        $$(".row-check", tbody).forEach(function (box) { box.checked = false; });
+        $$("tr", tbody).forEach(function (row) { row.classList.remove("is-selected"); });
+        updateBulk();
+      });
+    });
+    $$("[data-bulk-delete]", root).forEach(function (button) {
+      button.addEventListener("click", function () {
+        var ids = selectedIds();
+        if (!ids.length) return;
+        button.disabled = true;
+        Promise.all(ids.map(function (id) {
+          return window.Sector.api.del(endpoint.replace(/\/$/, "") + "/" + encodeURIComponent(id));
+        })).then(function () {
+          toast("Records purged", ids.length + " record(s) deleted.", "warn");
+          load();
+        }).catch(function (error) {
+          toast("Delete failed", error.message || "Some records were not deleted.", "danger");
+        }).finally(function () {
+          button.disabled = false;
+        });
+      });
+    });
+    if (exportBtn) exportBtn.addEventListener("click", exportCsv);
+    if (viewSave) viewSave.addEventListener("click", saveView);
+    if (viewsSelect) {
+      viewsSelect.addEventListener("change", function () {
+        var view = readViews()[parseInt(viewsSelect.value, 10)];
+        if (!view) return;
+        Object.assign(state, view.state, { page: 1 });
+        syncControls();
+        load();
+      });
+    }
+    if (viewDelete) {
+      viewDelete.addEventListener("click", function () {
+        var index = parseInt(viewsSelect ? viewsSelect.value : "", 10);
+        var views = readViews();
+        if (isNaN(index) || !views[index]) return;
+        views.splice(index, 1);
+        write(viewsKey, views);
+        renderViews();
+      });
+    }
+    if (columnsRoot) {
+      var headers = $$("th", table);
+      headers.forEach(function (th, index) {
+        var label = document.createElement("label");
+        label.className = "check";
+        var input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = true;
+        input.setAttribute("data-column-index", String(index));
+        input.setAttribute("aria-label", "Show column " + (th.textContent || index + 1));
+        var box = document.createElement("span");
+        box.className = "check__box";
+        var text = document.createElement("span");
+        text.textContent = th.textContent || "Column " + (index + 1);
+        label.appendChild(input);
+        label.appendChild(box);
+        label.appendChild(text);
+        columnsRoot.appendChild(label);
+      });
+      columnsRoot.addEventListener("change", function (event) {
+        var input = event.target.closest("[data-column-index]");
+        if (!input) return;
+        var hidden = read(columnsKey, []);
+        if (!Array.isArray(hidden)) hidden = [];
+        var index = parseInt(input.getAttribute("data-column-index"), 10);
+        if (input.checked) hidden = hidden.filter(function (value) { return value !== index; });
+        else if (hidden.indexOf(index) === -1) hidden.push(index);
+        write(columnsKey, hidden);
+        applyColumns();
+      });
+    }
+
+    load();
+  }
+
+
   function initTables() {
     $$("table[data-table]").forEach(function (table) {
+      if (table.__cpInit) return;
+      table.__cpInit = true;
+      if (table.getAttribute("data-table-mode") === "server") {
+        initServerTable(table);
+        return;
+      }
       var root = table.closest("[data-table-wrap]") || table.parentElement;
       var tbody = table.tBodies[0];
       if (!tbody) return;
@@ -2075,7 +2508,8 @@
     closeSettings: closeSettings,
     setAccent: setAccent,
     applyPrefs: applyPrefs,
-    applyCssVars: applyCssVars
+    applyCssVars: applyCssVars,
+    initTables: initTables
   };
   Sector.toast = toast;
   Sector.prefs = Sector.prefs || {};
