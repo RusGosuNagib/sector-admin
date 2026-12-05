@@ -1069,6 +1069,188 @@
   }
 
   /* ----------------------------------------------------------
+     calendar
+     ---------------------------------------------------------- */
+
+  function initCalendarPage() {
+    var grid = $("[data-calendar-grid]");
+    if (!grid) return;
+
+    var title = $("[data-calendar-title]");
+    var dayLabel = $("[data-calendar-day-label]");
+    var dayCount = $("[data-calendar-day-count]");
+    var dayList = $("[data-calendar-day-list]");
+    var upcoming = $("[data-calendar-upcoming]");
+    var modal = $("#eventModal");
+    var form = $("[data-event-form]");
+    var open = $("[data-event-open]");
+    var today = new Date();
+    var view = new Date(today.getFullYear(), today.getMonth(), 1);
+    var selected = ymd(today);
+
+    function ymd(date) {
+      var value = date instanceof Date ? date : new Date(date);
+      return value.getFullYear() + "-" + String(value.getMonth() + 1).padStart(2, "0") + "-" + String(value.getDate()).padStart(2, "0");
+    }
+
+    function parse(value) {
+      var parts = String(value).split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2], 12);
+    }
+
+    function events() {
+      return ((window.SectorData && window.SectorData.calendarEvents) || []).slice().sort(function (a, b) {
+        return (a.date + a.time).localeCompare(b.date + b.time);
+      });
+    }
+
+    function eventsFor(date) {
+      return events().filter(function (event) { return event.date === date; });
+    }
+
+    function render() {
+      title.textContent = new Intl.DateTimeFormat(Sector.i18n ? Sector.i18n.locale : undefined, { month: "long", year: "numeric" }).format(view).toUpperCase();
+      grid.textContent = "";
+
+      var first = new Date(view.getFullYear(), view.getMonth(), 1);
+      var offset = (first.getDay() + 6) % 7;
+      var days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      var prevDays = new Date(view.getFullYear(), view.getMonth(), 0).getDate();
+
+      for (var i = offset - 1; i >= 0; i -= 1) {
+        var prevDate = new Date(view.getFullYear(), view.getMonth() - 1, prevDays - i);
+        grid.appendChild(dayCell(prevDate, true));
+      }
+
+      for (var d = 1; d <= days; d += 1) {
+        grid.appendChild(dayCell(new Date(view.getFullYear(), view.getMonth(), d), false));
+      }
+
+      var cells = offset + days;
+      for (var n = 1; cells % 7 !== 0; n += 1, cells += 1) {
+        grid.appendChild(dayCell(new Date(view.getFullYear(), view.getMonth() + 1, n), true));
+      }
+
+      if (window.SectorIcons) window.SectorIcons.render(grid);
+      renderDay();
+      renderUpcoming();
+    }
+
+    function dayCell(date, outside) {
+      var key = ymd(date);
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "calendar-day" + (outside ? " is-outside" : "") + (key === selected ? " is-selected" : "") + (key === ymd(today) ? " is-today" : "");
+      button.setAttribute("data-calendar-day", key);
+      button.setAttribute("aria-label", key + " · " + eventsFor(key).length + " events");
+      var num = document.createElement("span");
+      num.className = "calendar-day__num";
+      num.textContent = String(date.getDate());
+      button.appendChild(num);
+
+      eventsFor(key).forEach(function (event) {
+        var chip = document.createElement("span");
+        chip.className = "calendar-event calendar-event--" + event.type;
+        chip.textContent = event.time + " " + event.title;
+        button.appendChild(chip);
+      });
+      return button;
+    }
+
+    function renderDay() {
+      var list = eventsFor(selected);
+      dayLabel.textContent = new Intl.DateTimeFormat(Sector.i18n ? Sector.i18n.locale : undefined, { weekday: "short", day: "2-digit", month: "short", year: "numeric" }).format(parse(selected)).toUpperCase();
+      dayCount.textContent = list.length + " EVENT" + (list.length === 1 ? "" : "S");
+      dayList.textContent = "";
+
+      if (!list.length) {
+        dayList.appendChild(cell("p", "No events on this day.", "token-empty"));
+        return;
+      }
+
+      list.forEach(function (event) {
+        var item = document.createElement("div");
+        item.className = "calendar-day-list__item";
+        var meta = document.createElement("div");
+        meta.appendChild(cell("strong", event.title));
+        meta.appendChild(cell("small", event.time + " · " + event.type.toUpperCase()));
+        item.appendChild(meta);
+        dayList.appendChild(item);
+      });
+    }
+
+    function renderUpcoming() {
+      upcoming.textContent = "";
+      var start = ymd(today);
+      events().filter(function (event) { return event.date >= start; }).slice(0, 5).forEach(function (event) {
+        var li = document.createElement("li");
+        li.className = "timeline__item timeline__item--" + (event.type === "audit" ? "info" : event.type === "meeting" ? "ok" : "warn");
+        li.appendChild(cell("span", "", "timeline__dot"));
+        var content = document.createElement("div");
+        content.appendChild(cell("strong", event.title));
+        content.appendChild(cell("small", event.date + " · " + event.time));
+        li.appendChild(content);
+        upcoming.appendChild(li);
+      });
+    }
+
+    grid.addEventListener("click", function (event) {
+      var cellButton = event.target.closest("[data-calendar-day]");
+      if (!cellButton) return;
+      selected = cellButton.getAttribute("data-calendar-day");
+      render();
+    });
+
+    var prev = $("[data-calendar-prev]");
+    var next = $("[data-calendar-next]");
+    var now = $("[data-calendar-today]");
+    if (prev) prev.addEventListener("click", function () { view.setMonth(view.getMonth() - 1); render(); });
+    if (next) next.addEventListener("click", function () { view.setMonth(view.getMonth() + 1); render(); });
+    if (now) {
+      now.addEventListener("click", function () {
+        view = new Date(today.getFullYear(), today.getMonth(), 1);
+        selected = ymd(today);
+        render();
+      });
+    }
+
+    if (open && modal) {
+      open.addEventListener("click", function () {
+        var input = $("#eventDate");
+        if (input) input.value = selected;
+        if (window.Sector.ui) window.Sector.ui.openModal(modal, open);
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        var eventData = {
+          id: "EVT-" + String(Date.now()).slice(-4),
+          title: $("#eventName").value.trim(),
+          date: $("#eventDate").value,
+          time: $("#eventTime").value || "09:00",
+          type: $("#eventType").value
+        };
+        window.SectorData.addCalendarEvent(eventData);
+        form.reset();
+        if (window.Sector.ui) window.Sector.ui.closeModal(modal, false);
+        selected = eventData.date;
+        view = new Date(parse(eventData.date).getFullYear(), parse(eventData.date).getMonth(), 1);
+        render();
+        toast("Event created", eventData.title + " scheduled for " + eventData.date + ".", "ok");
+      });
+    }
+
+    var print = $("[data-calendar-print]");
+    if (print) print.addEventListener("click", function () { window.print(); });
+
+    document.addEventListener("sector:calendar", render);
+    render();
+  }
+
+  /* ----------------------------------------------------------
      boot
      ---------------------------------------------------------- */
 
@@ -1080,6 +1262,7 @@
     initUserPage();
     initInvoicesPage();
     initInvoicePage();
+    initCalendarPage();
     if (window.SectorPages) window.SectorPages.ready = true;
   }
 

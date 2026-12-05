@@ -29,6 +29,7 @@
 | `user.html` | Карточка пользователя: роль, сессии, активность, деактивация |
 | `invoices.html` | Биллинг: счета, статусы, итоги, CSV |
 | `invoice.html` | Печатный счёт: позиции, статус, print |
+| `calendar.html` | Календарь: месяц, события, upcoming, создание |
 | `settings.html` | Настройки: профиль, безопасность, API-токены, уведомления, тема и язык |
 | `activity.html` | Журнал аудита: фильтры, таблица, timeline и CSV |
 | `notifications.html` | Центр уведомлений: группы, unread/read фильтры, mark-all и удаление |
@@ -68,7 +69,8 @@
 │   ├── theming.md
 │   ├── search.md
 │   ├── users.md
-│   └── billing.md
+│   ├── billing.md
+│   └── calendar.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -96,6 +98,7 @@
 │   ├── search-server.spec.js
 │   ├── users.spec.js
 │   ├── billing.spec.js
+│   ├── calendar.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -185,7 +188,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 193 Playwright-теста
+npm test           # 198 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```

@@ -12,6 +12,7 @@ export const pages = [
   "user.html?id=USR-0001",
   "invoices.html",
   "invoice.html?id=INV-2402",
+  "calendar.html",
   "settings.html",
   "login.html",
   "404.html"

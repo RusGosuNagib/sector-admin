@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar — Sector Admin</title>
+  <meta name="description" content="Sector Admin calendar: maintenance windows, audits and operator events.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Billing &amp; Invoices — Sector Admin">
+  <meta property="og:description" content="Sector Admin calendar: maintenance windows, audits and operator events.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/calendar.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Billing &amp; Invoices — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin calendar: maintenance windows, audits and operator events.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta name="view-transition" content="same-origin">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="calendar">
+<div class="app">
+  <sector-sidebar></sector-sidebar>
+  <div class="main">
+    <sector-topbar></sector-topbar>
+    <main class="content" data-i18n-auto>
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DATA</li><li>CALENDAR</li></ol>
+          <h1 class="page-title glitch" data-text="OPERATIONS CALENDAR">OPERATIONS CALENDAR</h1>
+          <p class="page-sub">Maintenance windows, audits and operator events across the grid.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-calendar-print><span class="ico" data-icon="file"></span>Print</button>
+          <button type="button" class="btn btn--primary btn--sm" data-event-open><span class="ico" data-icon="plus"></span>New event</button>
+        </div>
+      </div>
+
+      <div class="calendar-layout">
+        <section class="panel calendar-panel">
+          <div class="panel__head">
+            <div class="calendar-nav">
+              <button type="button" class="icon-btn icon-btn--sm" data-calendar-prev aria-label="Previous month"><span class="ico" data-icon="chevron-left"></span></button>
+              <button type="button" class="btn btn--ghost btn--sm" data-calendar-today>Today</button>
+              <button type="button" class="icon-btn icon-btn--sm" data-calendar-next aria-label="Next month"><span class="ico" data-icon="chevron-right"></span></button>
+            </div>
+            <h2 class="panel__title" data-calendar-title>Month</h2>
+          </div>
+          <div class="panel__body">
+            <div class="calendar-weekdays" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+            <div class="calendar-grid" data-calendar-grid role="grid" aria-label="Month calendar"></div>
+          </div>
+        </section>
+
+        <aside class="calendar-side">
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-calendar-day-label>Today</h2><span class="mono dim" data-calendar-day-count>0 EVENTS</span></div>
+            <div class="panel__body" data-calendar-day-list></div>
+          </section>
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Upcoming</h2></div>
+            <div class="panel__body"><ol class="timeline" data-calendar-upcoming></ol></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<div class="modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+  <div class="modal__box">
+    <div class="modal__head"><div><h2 id="eventTitle">New event</h2><p>Schedule a maintenance window or operator event.</p></div><button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button></div>
+    <form data-event-form novalidate>
+      <div class="modal__body">
+        <div class="field"><label class="field__label" for="eventName">TITLE</label><input class="input" id="eventName" type="text" required></div>
+        <div class="field-row">
+          <div class="field"><label class="field__label" for="eventDate">DATE</label><input class="input" id="eventDate" type="date" required></div>
+          <div class="field"><label class="field__label" for="eventTime">TIME</label><input class="input" id="eventTime" type="time" value="09:00"></div>
+        </div>
+        <div class="field mb-0"><label class="field__label" for="eventType">TYPE</label><div class="select-wrap"><select class="select" id="eventType"><option value="maintenance">MAINTENANCE</option><option value="audit">AUDIT</option><option value="meeting">MEETING</option></select></div></div>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-modal-close>Cancel</button><button type="submit" class="btn btn--primary"><span class="ico" data-icon="check"></span>Create event</button></div>
+    </form>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

@@ -56,6 +56,20 @@
     { icon: "monitor", tone: "dim", device: "REMOTE LAPTOP", meta: "UNVERIFIED", location: "OUTLANDS", ip: "172.16.8.44", at: minutesAgo(4320), status: "STALE", statusTone: "warn" }
   ];
 
+  function dayOffset(offset) {
+    var date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() + offset);
+    return date.toISOString().slice(0, 10);
+  }
+
+  var calendarEvents = [
+    { id: "EVT-01", title: "Relay maintenance", date: dayOffset(2), time: "03:00", type: "maintenance" },
+    { id: "EVT-02", title: "Quarterly audit", date: dayOffset(5), time: "10:30", type: "audit" },
+    { id: "EVT-03", title: "Operator sync", date: dayOffset(0), time: "14:00", type: "meeting" },
+    { id: "EVT-04", title: "Backup rotation", date: dayOffset(-1), time: "23:00", type: "maintenance" }
+  ];
+
   var invoices = [
     { id: "INV-2401", client: "ORBITAL RELAY", email: "billing@orbital-relay.example", status: "paid", issuedAt: minutesAgo(1440), dueAt: minutesAgo(-8640), currency: "USD", items: [
       { description: "Grid access — December", qty: 1, unit: 8400 },
@@ -115,6 +129,27 @@
 
   var USERS_KEY = "sector.users";
   var INVOICES_KEY = "sector.invoices";
+
+  var CALENDAR_KEY = "sector.calendar";
+
+  function persistCalendar() {
+    try { localStorage.setItem(CALENDAR_KEY, JSON.stringify(calendarEvents)); } catch { /* ignore */ }
+  }
+
+  function loadCalendarState() {
+    try {
+      var stored = JSON.parse(localStorage.getItem(CALENDAR_KEY) || "null");
+      if (Array.isArray(stored) && stored.length) calendarEvents = stored;
+    } catch { /* ignore */ }
+  }
+
+  function addCalendarEvent(event) {
+    calendarEvents.push(event);
+    persistCalendar();
+    window.SectorData.calendarEvents = calendarEvents;
+    document.dispatchEvent(new CustomEvent("sector:calendar"));
+    return event;
+  }
 
   function persistInvoices() {
     try { localStorage.setItem(INVOICES_KEY, JSON.stringify(invoices)); } catch { /* ignore */ }
@@ -759,6 +794,7 @@
   loadDeletedState();
   loadUsersState();
   loadInvoicesState();
+  loadCalendarState();
 
   var api = {
     operators: operators,
@@ -767,6 +803,7 @@
     sessions: sessions,
     users: users,
     invoices: invoices,
+    calendarEvents: calendarEvents,
     activity: activity,
     notifications: notifications,
     charts: charts,
@@ -796,7 +833,8 @@
     deactivateUser: deactivateUser,
     invoiceTotal: invoiceTotal,
     updateInvoiceStatus: updateInvoiceStatus,
-    addInvoice: addInvoice
+    addInvoice: addInvoice,
+    addCalendarEvent: addCalendarEvent
   };
 
   Sector.data = api;
