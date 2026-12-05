@@ -42,26 +42,26 @@
 
     <sector-topbar></sector-topbar>
 
-    <main class="content">
+    <main class="content" data-i18n-auto>
 
       <div class="page-head">
         <div>
           <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>ACCOUNT</li><li>NOTIFICATIONS</li></ol>
           <h1 class="page-title glitch" data-text="NOTIFICATION CENTER">NOTIFICATION CENTER</h1>
-          <p class="page-sub">System alerts, access requests and telemetry notices. Unread state is shared with the topbar badge.</p>
+          <p class="page-sub" data-i18n="notifications.pageSub">System alerts, access requests and telemetry notices. Unread state is shared with the topbar badge.</p>
         </div>
         <div class="page-actions">
-          <button type="button" class="btn btn--ghost btn--sm" data-notif-read-all><span class="ico" data-icon="check"></span>Mark all read</button>
-          <a class="btn btn--primary btn--sm" href="settings.html"><span class="ico" data-icon="settings"></span>Preferences</a>
+          <button type="button" class="btn btn--ghost btn--sm" data-notif-read-all><span class="ico" data-icon="check"></span><span data-i18n="notifications.markAll">MARK ALL READ</span></button>
+          <a class="btn btn--primary btn--sm" href="settings.html"><span class="ico" data-icon="settings"></span><span data-i18n="notifications.preferences">Preferences</span></a>
         </div>
       </div>
 
       <section class="panel notif-center" aria-label="Notification filters">
         <div class="panel__body notif-toolbar">
           <div class="segmented" role="group" aria-label="Filter notifications">
-            <button type="button" class="is-active" data-notif-filter="all">ALL</button>
-            <button type="button" data-notif-filter="unread">UNREAD</button>
-            <button type="button" data-notif-filter="read">READ</button>
+            <button type="button" class="is-active" data-notif-filter="all" data-i18n="notifications.all">ALL</button>
+            <button type="button" data-notif-filter="unread" data-i18n="notifications.unread">UNREAD</button>
+            <button type="button" data-notif-filter="read" data-i18n="notifications.read">READ</button>
           </div>
           <span class="mono dim" data-notif-summary>0 UNREAD / 0 TOTAL</span>
         </div>
@@ -71,8 +71,8 @@
 
       <div class="empty-state" data-notif-empty hidden>
         <span class="ico" data-icon="bell"></span>
-        <strong>No notifications</strong>
-        <p>Nothing matches the current filter.</p>
+        <strong data-i18n="notifications.emptyTitle">No notifications</strong>
+        <p data-i18n="notifications.emptyBody">Nothing matches the current filter.</p>
       </div>
 
     </main>

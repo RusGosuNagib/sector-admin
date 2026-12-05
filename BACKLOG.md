@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 166 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 170 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 38 / 58 · **В работе:** — · **Следующий:** 39
+**Готово:** 39 / 58 · **В работе:** — · **Следующий:** 40
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -507,7 +507,7 @@
 
 **Сделано:** `Sector.mount/unmount` (алиасы `Sector.ui.*`), `Sector.charts.init/destroy`, идемпотентные guards у таблиц/форм, события `sector:mounted/destroyed`, `docs/lifecycle.md`; 2 lifecycle-теста.
 
-### [ ] 39 · I18N-02. Полная локализация EN/RU
+### [x] 39 · I18N-02. Полная локализация EN/RU
 **Файлы:** `assets/js/i18n.js`, все страницы, `assets/js/data.js`, `docs/i18n.md` (new).
 
 - Перевести весь UI-chrome, формы, таблицы, ошибки, пустые состояния, тосты и уведомления.
@@ -517,6 +517,8 @@
 - Translation lint: нет забытых `data-i18n`, нет смешанных языков.
 
 **AC:** переключение EN/RU не оставляет английских подписей; даты/время/числа корректны в выбранной локали и timezone.
+
+**Сделано:** полный EN/RU для shell, settings, activity, notifications и auto-phrase слой для demo-страниц; `plural` через Intl.PluralRules, timezone в Intl, RTL-заготовка, `data-i18n`/`data-i18n-attr`/`data-i18n-auto`, language switch в prefs; `docs/i18n.md`; audit-тест ключей и 3 сценария перевода.
 
 ### [ ] 40 · THEME-02. White-label, light theme и token API
 **Файлы:** `assets/css/base.css`, `assets/js/app.js`, `settings.html`, `docs/theming.md` (new).
@@ -851,6 +853,7 @@
 | 36 | DATA-02. Серверный режим таблиц | DONE | 2026-12-06 | — |
 | 37 | FORM-02. Production-формы | DONE | 2026-12-06 | — |
 | 38 | COMP-02. Lifecycle и mount API | DONE | 2026-12-06 | — |
+| 39 | I18N-02. Полная локализация EN/RU | DONE | 2026-12-06 | — |
 
 ---
 

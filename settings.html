@@ -42,16 +42,16 @@
 
     <sector-topbar></sector-topbar>
 
-    <main class="content">
+    <main class="content" data-i18n-auto>
 
       <div class="page-head">
         <div>
           <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>ACCOUNT</li><li>SETTINGS</li></ol>
           <h1 class="page-title glitch" data-text="CONTROL SETTINGS">CONTROL SETTINGS</h1>
-          <p class="page-sub">Profile, credentials, API tokens and interface preferences. Everything on this page is stored locally in your browser.</p>
+          <p class="page-sub" data-i18n="settings.pageSub">Profile, credentials, API tokens and interface preferences. Everything on this page is stored locally in your browser.</p>
         </div>
         <div class="page-actions">
-          <span class="chip chip--warn"><span class="ico" data-icon="database"></span>LOCAL ONLY</span>
+          <span class="chip chip--warn"><span class="ico" data-icon="database"></span><span data-i18n="settings.localOnly">LOCAL ONLY</span></span>
         </div>
       </div>
 
@@ -59,30 +59,30 @@
         <div class="stack gap-16">
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Profile identity</h2><span class="mono dim">01 / 05</span></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.profile">Profile identity</h2><span class="mono dim">01 / 05</span></div>
             <div class="panel__body">
               <div class="field-row">
                 <div class="field">
-                  <label class="field__label" for="sCall">CALLSIGN</label>
+                  <label class="field__label" for="sCall" data-i18n="nav.callsign">CALLSIGN</label>
                   <div class="input-group">
                     <span class="input-group__addon">#</span>
                     <input class="input" id="sCall" name="callsign" type="text" value="SECTOR-05" maxlength="16" pattern="[A-Z0-9-]{4,16}" required>
                   </div>
-                  <span class="field__hint">4–16 characters, A–Z, 0–9 and hyphen.</span>
+                  <span class="field__hint" data-i18n="settings.callsignHint">4–16 characters, A–Z, 0–9 and hyphen.</span>
                 </div>
                 <div class="field">
-                  <label class="field__label" for="sName">DISPLAY NAME</label>
+                  <label class="field__label" for="sName" data-i18n="settings.displayName">DISPLAY NAME</label>
                   <input class="input" id="sName" name="displayName" type="text" value="KAI VOSS" required autocomplete="name">
                 </div>
               </div>
               <div class="field-row">
                 <div class="field">
-                  <label class="field__label" for="sEmail">CONTACT EMAIL</label>
+                  <label class="field__label" for="sEmail" data-i18n="settings.emailLabel">CONTACT EMAIL</label>
                   <input class="input" id="sEmail" name="email" type="email" value="k.voss@sector-ui.example" required autocomplete="email">
-                  <span class="field__hint">Demo addresses must stay on a .example domain.</span>
+                  <span class="field__hint" data-i18n="settings.emailHint">Demo addresses must stay on a .example domain.</span>
                 </div>
                 <div class="field">
-                  <label class="field__label" for="sTimezone">TIMEZONE</label>
+                  <label class="field__label" for="sTimezone" data-i18n="settings.previewTimezone">TIMEZONE</label>
                   <div class="select-wrap">
                     <select class="select" id="sTimezone" name="timezone">
                       <option value="UTC">UTC</option>
@@ -95,7 +95,7 @@
                 </div>
               </div>
               <div class="field mb-0">
-                <label class="field__label" for="sRole">ACCESS ROLE</label>
+                <label class="field__label" for="sRole" data-i18n="settings.roleLabel">ACCESS ROLE</label>
                 <div class="select-wrap">
                   <select class="select" id="sRole" name="role">
                     <option>OPERATOR</option>
@@ -109,24 +109,24 @@
           </section>
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Security</h2><span class="mono dim">02 / 05</span></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.security">Security</h2><span class="mono dim">02 / 05</span></div>
             <div class="panel__body">
               <div class="field-row">
                 <div class="field">
-                  <label class="field__label" for="sCurrent">CURRENT PASSPHRASE</label>
+                  <label class="field__label" for="sCurrent" data-i18n="settings.currentPass">CURRENT PASSPHRASE</label>
                   <input class="input" id="sCurrent" name="currentPassword" type="password" placeholder="••••••••" autocomplete="current-password">
                 </div>
                 <div class="field">
-                  <label class="field__label" for="sNew">NEW PASSPHRASE</label>
+                  <label class="field__label" for="sNew" data-i18n="settings.newPass">NEW PASSPHRASE</label>
                   <input class="input" id="sNew" name="newPassword" type="password" placeholder="At least 12 characters" autocomplete="new-password">
                 </div>
               </div>
               <label class="switch-row">
-                <span class="switch-row__text"><strong>Two-factor authentication</strong><small>Hardware token + biometrics for privileged actions.</small></span>
+                <span class="switch-row__text"><strong data-i18n="settings.twoFactor">Two-factor authentication</strong><small data-i18n="settings.twoFactorHint">Hardware token + biometrics for privileged actions.</small></span>
                 <span class="switch"><input type="checkbox" name="twoFactor" checked><span class="switch__track"></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-row__text"><strong>Session alerts</strong><small>Notify on new device or location changes.</small></span>
+                <span class="switch-row__text"><strong data-i18n="settings.sessionAlerts">Session alerts</strong><small data-i18n="settings.sessionAlertsHint">Notify on new device or location changes.</small></span>
                 <span class="switch"><input type="checkbox" name="sessionAlerts" checked><span class="switch__track"></span></span>
               </label>
 
@@ -144,63 +144,63 @@
           </section>
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">API tokens</h2><span class="mono dim">03 / 05</span></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.tokens">API tokens</h2><span class="mono dim">03 / 05</span></div>
             <div class="panel__body">
               <div class="field-row">
                 <div class="field mb-0">
-                  <label class="field__label" for="tokenName">TOKEN LABEL</label>
+                  <label class="field__label" for="tokenName" data-i18n="settings.tokenLabel">TOKEN LABEL</label>
                   <input class="input" id="tokenName" type="text" placeholder="CI pipeline" maxlength="40">
                 </div>
                 <div class="field field--action">
-                  <button type="button" class="btn btn--ghost" data-token-create><span class="ico" data-icon="key"></span>Generate token</button>
+                  <button type="button" class="btn btn--ghost" data-token-create><span class="ico" data-icon="key"></span><span data-i18n="settings.generateToken">Generate token</span></button>
                 </div>
               </div>
               <div class="token-list" data-token-list></div>
-              <p class="field__hint">Demo tokens are stored in localStorage and are not valid credentials for any service.</p>
+              <p class="field__hint" data-i18n="settings.tokenHint">Demo tokens are stored in localStorage and are not valid credentials for any service.</p>
             </div>
           </section>
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Notifications</h2><span class="mono dim">04 / 05</span></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.notifications">Notifications</h2><span class="mono dim">04 / 05</span></div>
             <div class="panel__body">
               <label class="switch-row">
-                <span class="switch-row__text"><strong>Critical incidents</strong><small>Relay failures, power surges and security alerts.</small></span>
+                <span class="switch-row__text"><strong data-i18n="settings.notifyIncidents">Critical incidents</strong><small data-i18n="settings.notifyIncidentsHint">Relay failures, power surges and security alerts.</small></span>
                 <span class="switch"><input type="checkbox" name="notifyIncidents" checked><span class="switch__track"></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-row__text"><strong>Email digest</strong><small>Daily summary to the contact address above.</small></span>
+                <span class="switch-row__text"><strong data-i18n="settings.notifyEmail">Email digest</strong><small data-i18n="settings.notifyEmailHint">Daily summary to the contact address above.</small></span>
                 <span class="switch"><input type="checkbox" name="notifyEmail" checked><span class="switch__track"></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-row__text"><strong>Access requests</strong><small>Clearance changes and new operator provisioning.</small></span>
+                <span class="switch-row__text"><strong data-i18n="settings.notifyAccess">Access requests</strong><small data-i18n="settings.notifyAccessHint">Clearance changes and new operator provisioning.</small></span>
                 <span class="switch"><input type="checkbox" name="notifyAccess" checked><span class="switch__track"></span></span>
               </label>
               <label class="switch-row">
-                <span class="switch-row__text"><strong>Weekly telemetry report</strong><small>Aggregated throughput and incident digest.</small></span>
+                <span class="switch-row__text"><strong data-i18n="settings.notifyDigest">Weekly telemetry report</strong><small data-i18n="settings.notifyDigestHint">Aggregated throughput and incident digest.</small></span>
                 <span class="switch"><input type="checkbox" name="notifyDigest"><span class="switch__track"></span></span>
               </label>
             </div>
           </section>
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Appearance</h2><span class="mono dim">05 / 05</span></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.appearance">Appearance</h2><span class="mono dim">05 / 05</span></div>
             <div class="panel__body">
-              <p class="field__label">LANGUAGE</p>
+              <p class="field__label" data-i18n="settings.language">LANGUAGE</p>
               <div class="segmented segmented--full mb-16">
                 <button type="button" data-locale-set="en">ENGLISH</button>
                 <button type="button" data-locale-set="ru">РУССКИЙ</button>
               </div>
 
-              <p class="field__label">ACCENT SIGNAL</p>
+              <p class="field__label" data-i18n="settings.accent">ACCENT SIGNAL</p>
               <div class="swatches mb-16">
                 <button class="swatch" type="button" data-var="--sw:#ffc400" data-accent-set="yellow" aria-label="Yellow accent"></button>
                 <button class="swatch" type="button" data-var="--sw:#28e0ff" data-accent-set="cyan" aria-label="Cyan accent"></button>
                 <button class="swatch" type="button" data-var="--sw:#ff2e46" data-accent-set="red" aria-label="Red accent"></button>
                 <button class="swatch" type="button" data-var="--sw:#a8ff3e" data-accent-set="green" aria-label="Green accent"></button>
               </div>
-              <label class="custom-accent mb-16"><span>Custom accent</span><input type="color" id="customAccentPage" data-accent-custom value="#ffc400"></label>
+              <label class="custom-accent mb-16"><span data-i18n="settings.customAccent">Custom accent</span><input type="color" id="customAccentPage" data-accent-custom value="#ffc400"></label>
 
-              <p class="field__label">DENSITY</p>
+              <p class="field__label" data-i18n="settings.density">DENSITY</p>
               <div class="segmented segmented--full mb-16">
                 <button type="button" data-density-set="comfortable" class="is-active">COMFORTABLE</button>
                 <button type="button" data-density-set="compact">COMPACT</button>
@@ -224,10 +224,10 @@
           </section>
 
           <div class="form-actions">
-            <p class="form-note">SETTINGS ARE STORED LOCALLY · NOTHING IS TRANSMITTED</p>
+            <p class="form-note" data-i18n="settings.footerNote">SETTINGS ARE STORED LOCALLY · NOTHING IS TRANSMITTED</p>
             <div class="row gap-8">
-              <button type="button" class="btn btn--ghost" data-settings-clear>Clear local data</button>
-              <button type="submit" class="btn btn--primary" data-requires-permission="settings:write"><span class="ico" data-icon="check"></span>Save settings</button>
+              <button type="button" class="btn btn--ghost" data-settings-clear data-i18n="settings.clear">Clear local data</button>
+              <button type="submit" class="btn btn--primary" data-requires-permission="settings:write"><span class="ico" data-icon="check"></span><span data-i18n="settings.save">Save settings</span></button>
             </div>
           </div>
 
@@ -235,7 +235,7 @@
 
         <aside class="form-side">
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Live preview</h2><span class="mono dim">LOCAL</span></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.livePreview">Live preview</h2><span class="mono dim" data-i18n="settings.local">LOCAL</span></div>
             <div class="panel__body">
               <div class="settings-preview">
                 <span class="avatar avatar--lg">KV</span>
@@ -245,25 +245,25 @@
                 </div>
               </div>
               <ul class="kv mt-16">
-                <li><span>CALLSIGN</span><b class="accent" data-preview-call>#SECTOR-05</b></li>
-                <li><span>ROLE</span><b data-preview-role>SUPERVISOR</b></li>
-                <li><span>TIMEZONE</span><b data-preview-zone>ASIA / TOKYO</b></li>
+                <li><span data-i18n="settings.previewCallsign">CALLSIGN</span><b class="accent" data-preview-call>#SECTOR-05</b></li>
+                <li><span data-i18n="settings.previewRole">ROLE</span><b data-preview-role>SUPERVISOR</b></li>
+                <li><span data-i18n="settings.previewTimezone">TIMEZONE</span><b data-preview-zone>ASIA / TOKYO</b></li>
               </ul>
             </div>
           </section>
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Storage notice</h2></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.storage">Storage notice</h2></div>
             <div class="panel__body">
-              <div class="alert alert--warn"><span class="ico" data-icon="alert-triangle"></span><div>This page is a demo. Profile fields, tokens and notification switches are saved only in this browser. Do not enter real secrets.</div></div>
+              <div class="alert alert--warn"><span class="ico" data-icon="alert-triangle"></span><div data-i18n="settings.storageBody">This page is a demo. Profile fields, tokens and notification switches are saved only in this browser. Do not enter real secrets.</div></div>
             </div>
           </section>
 
           <section class="panel">
-            <div class="panel__head"><h2 class="panel__title">Reset</h2></div>
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.reset">Reset</h2></div>
             <div class="panel__body">
-              <p class="muted">Restore accent, density, motion, scanlines and grid to their defaults.</p>
-              <button type="button" class="btn btn--ghost w-full" data-prefs-reset>Reset appearance</button>
+              <p class="muted" data-i18n="settings.resetHint">Restore accent, density, motion, scanlines and grid to their defaults.</p>
+              <button type="button" class="btn btn--ghost w-full" data-prefs-reset data-i18n="settings.resetAppearance">Reset appearance</button>
             </div>
           </section>
         </aside>

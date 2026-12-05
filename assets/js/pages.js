@@ -337,7 +337,11 @@
         body.appendChild(tr);
       });
 
-      if (count) count.textContent = filtered.length + " EVENT" + (filtered.length === 1 ? "" : "S");
+      if (count) {
+        count.textContent = Sector.i18n
+          ? Sector.i18n.plural("activity.count", filtered.length)
+          : filtered.length + " EVENT" + (filtered.length === 1 ? "" : "S");
+      }
       if (empty) empty.hidden = filtered.length !== 0;
 
       if (timeline) {
@@ -471,7 +475,9 @@
       title.textContent = item.title;
       var state = document.createElement("span");
       state.className = "chip " + (item.read ? "chip--muted" : "chip--accent");
-      state.textContent = item.read ? "READ" : "UNREAD";
+      state.textContent = Sector.i18n
+        ? Sector.i18n.t(item.read ? "notifications.readChip" : "notifications.unreadChip")
+        : (item.read ? "READ" : "UNREAD");
       head.appendChild(title);
       head.appendChild(state);
 
@@ -506,7 +512,11 @@
       var visible = all.filter(matches);
       var unread = all.filter(function (item) { return !item.read; }).length;
 
-      if (summary) summary.textContent = unread + " UNREAD / " + all.length + " TOTAL";
+      if (summary) {
+        summary.textContent = Sector.i18n
+          ? Sector.i18n.t("notifications.summary", { unread: unread, total: all.length })
+          : unread + " UNREAD / " + all.length + " TOTAL";
+      }
       groups.textContent = "";
       if (empty) empty.hidden = visible.length !== 0;
 

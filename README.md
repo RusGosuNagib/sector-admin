@@ -59,7 +59,8 @@
 │   ├── auth.md
 │   ├── tables.md
 │   ├── forms.md
-│   └── lifecycle.md
+│   ├── lifecycle.md
+│   └── i18n.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -82,6 +83,7 @@
 │   ├── server-table.spec.js
 │   ├── forms-server.spec.js
 │   ├── lifecycle.spec.js
+│   ├── i18n-audit.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -169,7 +171,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 166 Playwright-тестов
+npm test           # 170 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -186,7 +188,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Оверлеи**: модалки, тосты, dropdown-меню, tooltips, кастомные checkbox / radio / switch.
 - **Графики**: собственный canvas-рендер с tooltip/crosshair, клавиатурой, скрытой data-таблицей, переключением серий из легенды, экспортом PNG/CSV и ленивым рендером через `IntersectionObserver`. Данные — в `assets/js/data.js` (`charts`).
 - **Поиск и уведомления**: командная палитра (`⌘K` / `Ctrl+K`) по страницам и действиям, клавиатурная навигация; непрочитанные уведомления, mark-all/individual read, badge и счётчик с сохранением состояния.
-- **Локализация**: даты, время, числа и валюта через `Intl`; системная локаль, `?lang=ru`, 12/24h и `SECTOR_CONFIG` для валюты/локали.
+- **Локализация**: EN/RU словари, `data-i18n`/`data-i18n-auto`, plurals, timezone, RTL-заготовка и переключатель в настройках.
 - **Доступность**: контраст WCAG AA, видимый focus-visible, `forced-colors`, `prefers-contrast: more`, `prefers-reduced-transparency`; axe проходит с включённым `color-contrast` на основных страницах, Lighthouse Accessibility 100.
 - **Шрифты**: 5 локальных WOFF2-сабсетов (~47 KB), `font-display: swap`, preload регулярных начертаний, OFL-лицензии; Google Fonts не используется.
 - **Навигация**: сворачиваемый desktop-sidebar (icon rail), compact density, command palette (`⌘K`) с операторами и транзакциями.

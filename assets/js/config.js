@@ -6,6 +6,7 @@
 window.SECTOR_CONFIG = Object.assign({
   currency: "USD",
   locale: null, // null = navigator.language, e.g. "en-GB" or "ru-RU"
+  timezone: null, // e.g. "Europe/Berlin"; null = browser timezone
   apiBase: "", // same-origin by default; update CSP connect-src for a remote API
   apiTimeout: 15000,
   apiRetries: 2,

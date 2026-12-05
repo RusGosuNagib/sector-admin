@@ -42,7 +42,7 @@
 
     <sector-topbar></sector-topbar>
 
-    <main class="content">
+    <main class="content" data-i18n-auto>
 
       <div class="page-head">
         <div>
@@ -201,8 +201,8 @@
 
           <div class="form-actions">
             <p class="form-note">ENCRYPTED WITH AES-256 · EVERY CHANGE IS AUDIT LOGGED</p>
-            <button class="btn btn--ghost" type="button" data-discard-form>Discard</button>
-            <button class="btn btn--primary" type="submit" data-requires-permission="records:write"><span class="ico" data-icon="check"></span>Save operator</button>
+            <button class="btn btn--ghost" type="button" data-discard-form><span data-i18n="form.discard">Discard</span></button>
+            <button class="btn btn--primary" type="submit" data-requires-permission="records:write"><span class="ico" data-icon="check"></span><span data-i18n="form.saveOperator">Save operator</span></button>
           </div>
         </div>
 

@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Server-mode table with API pagination/sort/filter, abortable searches, saved views, column visibility and bulk delete.
 - Production form pipeline with JSON/multipart submit, idempotency, 422 mapping, upload progress and autosaved drafts.
 - Public mount/unmount lifecycle for dynamic tables, forms and charts, with idempotent initialization.
+- Complete EN/RU admin translations, plural rules, timezone support and translation audit.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

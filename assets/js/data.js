@@ -262,6 +262,7 @@
     fill("[data-sessions-body]", sessions.map(sessionRow).join(""));
 
     if (window.SectorIcons) window.SectorIcons.render();
+    if (window.Sector.i18n) window.Sector.i18n.apply(document);
 
     document.dispatchEvent(new CustomEvent("sector:notifications"));
     document.dispatchEvent(new CustomEvent("sector:data-rendered"));
