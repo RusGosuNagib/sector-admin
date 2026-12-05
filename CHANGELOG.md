@@ -27,6 +27,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Billing register and printable invoice detail with status updates, totals and CSV.
 - Operations calendar with month navigation, event creation, day list and print.
 - Secure mail inbox with folders, search, threads, compose and local persistence.
+- Kanban board with drag/keyboard moves and a demo file manager.
+- Register/forgot/reset/lock, 500 and blank starter pages.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

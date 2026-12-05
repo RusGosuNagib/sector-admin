@@ -63,6 +63,20 @@
     return date.toISOString().slice(0, 10);
   }
 
+  var tasks = [
+    { id: "TSK-01", title: "Audit relay failover", status: "progress", priority: "high", assignee: "N. HAYASHI", due: dayOffset(2) },
+    { id: "TSK-02", title: "Update firewall rules", status: "backlog", priority: "critical", assignee: "S. VOLKOV", due: dayOffset(1) },
+    { id: "TSK-03", title: "Rotate cold storage", status: "done", priority: "normal", assignee: "K. VOSS", due: dayOffset(-1) },
+    { id: "TSK-04", title: "Review access requests", status: "backlog", priority: "normal", assignee: "K. VOSS", due: dayOffset(3) },
+    { id: "TSK-05", title: "Patch telemetry collector", status: "progress", priority: "high", assignee: "D. RIOS", due: dayOffset(4) }
+  ];
+
+  var files = [
+    { id: "FILE-01", name: "relay-schema.pdf", type: "application/pdf", size: 248000, owner: "N. HAYASHI", at: minutesAgo(30) },
+    { id: "FILE-02", name: "grid-map.png", type: "image/png", size: 1820000, owner: "K. VOSS", at: minutesAgo(120) },
+    { id: "FILE-03", name: "audit-2026.csv", type: "text/csv", size: 48000, owner: "CORE", at: minutesAgo(300) }
+  ];
+
   var mail = [
     { id: "MSG-01", folder: "inbox", from: "N. HAYASHI", subject: "Relay maintenance window", preview: "Sector 04 relay will be offline for 20 minutes.", body: "Sector 04 relay will be offline for 20 minutes at 03:00 UTC. Failover is configured; expect a short telemetry gap.", at: minutesAgo(12), unread: true, starred: false },
     { id: "MSG-02", folder: "inbox", from: "S. VOLKOV", subject: "Clearance request", preview: "Requesting level 4 access for the field rig.", body: "Requesting level 4 access for field rig OP-0001. Approval is needed before the next deployment.", at: minutesAgo(48), unread: true, starred: false },
@@ -136,6 +150,57 @@
 
   var USERS_KEY = "sector.users";
   var INVOICES_KEY = "sector.invoices";
+
+  var TASK_KEY = "sector.tasks";
+  var FILE_KEY = "sector.files";
+
+  function loadStore(key, fallback) {
+    try {
+      var stored = JSON.parse(localStorage.getItem(key) || "null");
+      return Array.isArray(stored) && stored.length ? stored : fallback;
+    } catch { return fallback; }
+  }
+
+  function saveTasks() {
+    try { localStorage.setItem(TASK_KEY, JSON.stringify(tasks)); } catch { /* ignore */ }
+    window.SectorData.tasks = tasks;
+    document.dispatchEvent(new CustomEvent("sector:tasks"));
+  }
+
+  function moveTask(id, status) {
+    var task = tasks.filter(function (item) { return item.id === id; })[0];
+    if (!task || ["backlog", "progress", "done"].indexOf(status) === -1) return null;
+    task.status = status;
+    saveTasks();
+    return task;
+  }
+
+  function addTask(task) {
+    tasks.push(task);
+    saveTasks();
+    return task;
+  }
+
+  function saveFiles() {
+    try { localStorage.setItem(FILE_KEY, JSON.stringify(files)); } catch { /* ignore */ }
+    window.SectorData.files = files;
+    document.dispatchEvent(new CustomEvent("sector:files"));
+  }
+
+  function addFile(file) {
+    files.unshift(file);
+    saveFiles();
+    return file;
+  }
+
+  function deleteFile(id) {
+    var index = -1;
+    files.forEach(function (file, idx) { if (file.id === id) index = idx; });
+    if (index === -1) return false;
+    files.splice(index, 1);
+    saveFiles();
+    return true;
+  }
 
   var MAIL_KEY = "sector.mail";
 
@@ -845,6 +910,8 @@
   loadInvoicesState();
   loadCalendarState();
   loadMailState();
+  tasks = loadStore(TASK_KEY, tasks);
+  files = loadStore(FILE_KEY, files);
 
   var api = {
     operators: operators,
@@ -854,6 +921,8 @@
     users: users,
     invoices: invoices,
     calendarEvents: calendarEvents,
+    tasks: loadStore(TASK_KEY, tasks),
+    files: loadStore(FILE_KEY, files),
     mail: mail,
     activity: activity,
     notifications: notifications,
@@ -888,7 +957,11 @@
     addCalendarEvent: addCalendarEvent,
     updateMail: updateMail,
     addMail: addMail,
-    deleteMail: deleteMail
+    deleteMail: deleteMail,
+    moveTask: moveTask,
+    addTask: addTask,
+    addFile: addFile,
+    deleteFile: deleteFile
   };
 
   Sector.data = api;

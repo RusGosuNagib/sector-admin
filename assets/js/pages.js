@@ -1435,10 +1435,257 @@
   }
 
   /* ----------------------------------------------------------
+     task board and files
+     ---------------------------------------------------------- */
+
+  var BOARD_STATUSES = [
+    ["backlog", "Backlog"],
+    ["progress", "In progress"],
+    ["done", "Done"]
+  ];
+
+  function initBoardPage() {
+    var board = $("[data-board]");
+    if (!board) return;
+
+    var modal = $("#taskModal");
+    var form = $("[data-task-form]");
+    var open = $("[data-task-open]");
+    var dragged = null;
+
+    function tasks() {
+      return (window.SectorData && window.SectorData.tasks) || [];
+    }
+
+    function render() {
+      board.textContent = "";
+      BOARD_STATUSES.forEach(function (entry) {
+        var key = entry[0];
+        var column = document.createElement("section");
+        column.className = "board-column";
+        column.setAttribute("data-board-column", key);
+
+        var head = document.createElement("div");
+        head.className = "board-column__head";
+        head.appendChild(cell("span", entry[1]));
+        var count = tasks().filter(function (task) { return task.status === key; }).length;
+        head.appendChild(cell("b", String(count)));
+        column.appendChild(head);
+
+        var body = document.createElement("div");
+        body.className = "board-column__body";
+        tasks().filter(function (task) { return task.status === key; }).forEach(function (task) {
+          body.appendChild(taskCard(task));
+        });
+        column.appendChild(body);
+        board.appendChild(column);
+      });
+      if (window.SectorIcons) window.SectorIcons.render(board);
+    }
+
+    function taskCard(task) {
+      var card = document.createElement("article");
+      card.className = "task-card";
+      card.draggable = true;
+      card.setAttribute("data-task-id", task.id);
+      card.appendChild(cell("strong", task.title));
+      card.appendChild(cell("small", task.id + " · " + task.assignee + " · " + task.due));
+
+      var foot = document.createElement("div");
+      foot.className = "task-card__foot";
+      foot.appendChild(cell("span", task.priority.toUpperCase(), "task-priority task-priority--" + task.priority));
+      var move = document.createElement("div");
+      move.className = "task-move";
+      var index = BOARD_STATUSES.map(function (item) { return item[0]; }).indexOf(task.status);
+      if (index > 0) {
+        var left = document.createElement("button");
+        left.type = "button";
+        left.className = "icon-btn icon-btn--sm";
+        left.setAttribute("data-task-move", task.id);
+        left.setAttribute("data-task-to", BOARD_STATUSES[index - 1][0]);
+        left.setAttribute("aria-label", "Move " + task.title + " left");
+        left.innerHTML = '<span class="ico" data-icon="chevron-left"></span>';
+        move.appendChild(left);
+      }
+      if (index < BOARD_STATUSES.length - 1) {
+        var right = document.createElement("button");
+        right.type = "button";
+        right.className = "icon-btn icon-btn--sm";
+        right.setAttribute("data-task-move", task.id);
+        right.setAttribute("data-task-to", BOARD_STATUSES[index + 1][0]);
+        right.setAttribute("aria-label", "Move " + task.title + " right");
+        right.innerHTML = '<span class="ico" data-icon="chevron-right"></span>';
+        move.appendChild(right);
+      }
+      foot.appendChild(move);
+      card.appendChild(foot);
+
+      card.addEventListener("dragstart", function () { dragged = task.id; });
+      card.addEventListener("dragend", function () { dragged = null; });
+      return card;
+    }
+
+    board.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-task-move]");
+      if (!button) return;
+      window.SectorData.moveTask(button.getAttribute("data-task-move"), button.getAttribute("data-task-to"));
+      render();
+    });
+
+    board.addEventListener("dragover", function (event) {
+      var column = event.target.closest("[data-board-column]");
+      if (!column) return;
+      event.preventDefault();
+      $$(".board-column").forEach(function (item) { item.classList.toggle("is-dragover", item === column); });
+    });
+    board.addEventListener("dragleave", function () {
+      $$(".board-column").forEach(function (item) { item.classList.remove("is-dragover"); });
+    });
+    board.addEventListener("drop", function (event) {
+      var column = event.target.closest("[data-board-column]");
+      if (!column || !dragged) return;
+      event.preventDefault();
+      window.SectorData.moveTask(dragged, column.getAttribute("data-board-column"));
+      dragged = null;
+      render();
+    });
+
+    if (open && modal) {
+      open.addEventListener("click", function () {
+        if (window.Sector.ui) window.Sector.ui.openModal(modal, open);
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        window.SectorData.addTask({
+          id: "TSK-" + String(Date.now()).slice(-4),
+          title: $("#taskName").value.trim(),
+          status: "backlog",
+          priority: $("#taskPriority").value,
+          assignee: $("#taskAssignee").value.trim() || "UNASSIGNED",
+          due: new Date().toISOString().slice(0, 10)
+        });
+        form.reset();
+        if (window.Sector.ui) window.Sector.ui.closeModal(modal, false);
+        render();
+        toast("Task created", "The task was added to the backlog.", "ok");
+      });
+    }
+
+    document.addEventListener("sector:tasks", render);
+    render();
+  }
+
+  function initFilesPage() {
+    var grid = $("[data-file-grid]");
+    if (!grid) return;
+
+    var search = $("[data-file-search]");
+    var empty = $("[data-file-empty]");
+    var count = $("[data-file-count]");
+    var upload = $("[data-file-upload]");
+
+    function files() {
+      return (window.SectorData && window.SectorData.files) || [];
+    }
+
+    function size(bytes) {
+      if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + " MB";
+      if (bytes >= 1024) return Math.round(bytes / 1024) + " KB";
+      return bytes + " B";
+    }
+
+    function render() {
+      var query = search ? search.value.trim().toLowerCase() : "";
+      var list = files().filter(function (file) {
+        return !query || [file.name, file.owner, file.type].join(" ").toLowerCase().indexOf(query) !== -1;
+      });
+      grid.textContent = "";
+      if (count) count.textContent = list.length + " FILE" + (list.length === 1 ? "" : "S");
+      if (empty) empty.hidden = list.length !== 0;
+
+      list.forEach(function (file) {
+        var card = document.createElement("article");
+        card.className = "file-card";
+        card.setAttribute("data-file-id", file.id);
+        var icon = document.createElement("span");
+        icon.className = "ico file-card__icon";
+        icon.setAttribute("data-icon", file.type.indexOf("image") === 0 ? "file" : "database");
+        card.appendChild(icon);
+        card.appendChild(cell("strong", file.name));
+        card.appendChild(cell("small", file.owner + " · " + size(file.size) + " · " + userRelative(file.at)));
+        var actions = document.createElement("div");
+        actions.className = "file-card__actions";
+        var remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "icon-btn icon-btn--sm";
+        remove.setAttribute("data-file-delete", file.id);
+        remove.setAttribute("aria-label", "Delete " + file.name);
+        remove.innerHTML = '<span class="ico" data-icon="trash"></span>';
+        actions.appendChild(remove);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+      if (window.SectorIcons) window.SectorIcons.render(grid);
+    }
+
+    if (search) search.addEventListener("input", render);
+
+    grid.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-file-delete]");
+      if (!button) return;
+      var id = button.getAttribute("data-file-delete");
+      window.SectorData.deleteFile(id);
+      render();
+      toast("File deleted", "The file was removed from local storage.", "warn");
+    });
+
+    if (upload) {
+      upload.addEventListener("change", function () {
+        var file = upload.files && upload.files[0];
+        if (!file) return;
+        window.SectorData.addFile({
+          id: "FILE-" + String(Date.now()).slice(-4),
+          name: file.name,
+          type: file.type || "application/octet-stream",
+          size: file.size,
+          owner: "K. VOSS",
+          at: new Date().toISOString()
+        });
+        upload.value = "";
+        render();
+        toast("File uploaded", file.name + " was added (demo metadata only).", "ok");
+      });
+    }
+
+    document.addEventListener("sector:files", render);
+    render();
+  }
+
+  /* ----------------------------------------------------------
      boot
      ---------------------------------------------------------- */
 
+  function initAuthDemoPage() {
+    $$("[data-auth-demo]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        var button = form.querySelector('[type="submit"]');
+        if (button) button.classList.add("btn--loading");
+        toast("Request accepted", "Demo flow complete. Redirecting…", "ok");
+        window.setTimeout(function () {
+          window.location.assign(form.getAttribute("data-auth-redirect") || "login.html");
+        }, 700);
+      });
+    });
+  }
+
   function init() {
+    initAuthDemoPage();
     initSettingsPage();
     initActivityPage();
     initNotificationsPage();
@@ -1448,6 +1695,8 @@
     initInvoicePage();
     initCalendarPage();
     initMailPage();
+    initBoardPage();
+    initFilesPage();
     if (window.SectorPages) window.SectorPages.ready = true;
   }
 

@@ -2191,6 +2191,8 @@
     { group: "Pages", title: "Billing & Invoices", meta: "Data · invoices, statuses and printable documents", icon: "credit-card", url: "invoices.html", keywords: "billing invoices payments finance" },
     { group: "Pages", title: "Calendar", meta: "Data · events, maintenance windows and schedule", icon: "calendar", url: "calendar.html", keywords: "calendar events schedule maintenance" },
     { group: "Pages", title: "Mail", meta: "Data · inbox, threads and compose", icon: "mail", url: "mail.html", keywords: "mail inbox messages compose" },
+    { group: "Pages", title: "Board", meta: "Data · tasks, kanban and priorities", icon: "target", url: "board.html", keywords: "board kanban tasks priorities" },
+    { group: "Pages", title: "Files", meta: "Data · uploads, files and storage", icon: "file", url: "files.html", keywords: "files uploads storage documents" },
     { group: "Pages", title: "Operator Intake", meta: "Forms · validation, masks and dropzone", icon: "form", url: "forms.html", keywords: "forms operator create validation dropzone" },
     { group: "Pages", title: "Components", meta: "UI kit · buttons, inputs, tabs and overlays", icon: "components", url: "components.html", keywords: "components ui buttons inputs tabs design system" },
     { group: "Pages", title: "Visual Kit", meta: "Elements · 20 motif systems and effects", icon: "scan", url: "elements.html", keywords: "visual kit elements styles motifs effects" },

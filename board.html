@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board — Sector Admin</title>
+  <meta name="description" content="Sector Admin task board: kanban columns, priorities and assignees.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Billing &amp; Invoices — Sector Admin">
+  <meta property="og:description" content="Sector Admin task board: kanban columns, priorities and assignees.">
+  <meta property="og:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta property="og:url" content="https://sector-ui.example/board.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Billing &amp; Invoices — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin task board: kanban columns, priorities and assignees.">
+  <meta name="twitter:image" content="https://sector-ui.example/assets/img/og-cover.png">
+  <meta name="view-transition" content="same-origin">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="board">
+<div class="app"><sector-sidebar></sector-sidebar><div class="main"><sector-topbar></sector-topbar><main class="content" data-i18n-auto>
+  <div class="page-head"><div><ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DATA</li><li>BOARD</li></ol><h1 class="page-title glitch" data-text="TASK BOARD">TASK BOARD</h1><p class="page-sub">Kanban board for maintenance, audits and operator tasks.</p></div><div class="page-actions"><button type="button" class="btn btn--primary btn--sm" data-task-open><span class="ico" data-icon="plus"></span>New task</button></div></div>
+  <div class="board" data-board></div>
+</main><sector-footer></sector-footer></div></div>
+<div class="modal" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskTitle"><div class="modal__box"><div class="modal__head"><div><h2 id="taskTitle">New task</h2><p>Add a task to the backlog.</p></div><button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button></div>
+<form data-task-form novalidate><div class="modal__body"><div class="field"><label class="field__label" for="taskName">TITLE</label><input class="input" id="taskName" type="text" required></div><div class="field-row"><div class="field"><label class="field__label" for="taskPriority">PRIORITY</label><select class="select" id="taskPriority"><option value="normal">NORMAL</option><option value="high">HIGH</option><option value="critical">CRITICAL</option></select></div><div class="field"><label class="field__label" for="taskAssignee">ASSIGNEE</label><input class="input" id="taskAssignee" type="text" value="K. VOSS"></div></div></div><div class="modal__foot"><button type="button" class="btn btn--ghost" data-modal-close>Cancel</button><button type="submit" class="btn btn--primary"><span class="ico" data-icon="check"></span>Create task</button></div></form></div></div>
+<sector-settings></sector-settings><div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

@@ -31,11 +31,15 @@
 | `invoice.html` | Печатный счёт: позиции, статус, print |
 | `calendar.html` | Календарь: месяц, события, upcoming, создание |
 | `mail.html` | Почта: inbox/sent, поиск, тред, compose |
+| `board.html` | Kanban: задачи, приоритеты, drag/drop |
+| `files.html` | Файлы: поиск, загрузка, удаление |
 | `settings.html` | Настройки: профиль, безопасность, API-токены, уведомления, тема и язык |
 | `activity.html` | Журнал аудита: фильтры, таблица, timeline и CSV |
 | `notifications.html` | Центр уведомлений: группы, unread/read фильтры, mark-all и удаление |
 | `login.html` | Экран авторизации (демо-вход → dashboard) |
 | `404.html` | Страница ошибки с glitch-эффектом |
+| `register.html` / `forgot.html` / `reset.html` / `lock.html` | Auth pack |
+| `500.html` / `blank.html` | Error/blank starter |
 
 ## Структура
 
@@ -72,7 +76,9 @@
 │   ├── users.md
 │   ├── billing.md
 │   ├── calendar.md
-│   └── mail.md
+│   ├── mail.md
+│   ├── board-files.md
+│   └── auth-pages.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -102,6 +108,8 @@
 │   ├── billing.spec.js
 │   ├── calendar.spec.js
 │   ├── mail.spec.js
+│   ├── board.spec.js
+│   ├── auth-pages.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -191,7 +199,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 204 Playwright-теста
+npm test           # 226 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```

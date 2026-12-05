@@ -321,7 +321,8 @@
   function guard() {
     if (!enabled) return true;
     var page = pageName();
-    if (page === "login" || page === "404") {
+    var publicPages = ["login", "register", "forgot", "reset", "lock", "404", "500", "blank"];
+    if (publicPages.indexOf(page) !== -1) {
       if (page === "login" && isAuthenticated()) window.location.replace(safeNext());
       return true;
     }

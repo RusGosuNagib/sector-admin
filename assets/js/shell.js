@@ -25,7 +25,9 @@
         { page: "activity", href: "activity.html", icon: "activity", label: "Activity" },
         { page: "billing", href: "invoices.html", icon: "credit-card", label: "Billing" },
         { page: "calendar", href: "calendar.html", icon: "calendar", label: "Calendar" },
-        { page: "mail", href: "mail.html", icon: "mail", label: "Mail" }
+        { page: "mail", href: "mail.html", icon: "mail", label: "Mail" },
+        { page: "board", href: "board.html", icon: "target", label: "Board" },
+        { page: "files", href: "files.html", icon: "file", label: "Files" }
       ]
     },
     {
