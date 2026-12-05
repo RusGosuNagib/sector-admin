@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 198 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 204 Playwright-теста, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 44 / 58 · **В работе:** — · **Следующий:** 45
+**Готово:** 45 / 58 · **В работе:** — · **Следующий:** 46
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -588,7 +588,7 @@
 
 **Сделано:** `calendar.html` с month grid, prev/next/today, day list, upcoming timeline, модалкой создания, print и localStorage-персистентностью; `docs/calendar.md`; 3 теста. Keyboard grid — future enhancement, day cells уже кнопки.
 
-### [ ] 45 · MAIL-01. Почта / внутренние сообщения
+### [x] 45 · MAIL-01. Почта / внутренние сообщения
 **Файлы:** `mail.html` (new), `assets/js/api.js`, `mail.css` (new).
 
 - Inbox, thread view, compose, reply, attachments.
@@ -598,6 +598,8 @@
 - Интеграция с notifications.
 
 **AC:** список/тред/отправка работают через API; черновик не теряется; клавиатура покрывает основные действия.
+
+**Сделано:** `mail.html` с inbox/sent/all, поиском, тредом, read/star/delete, compose modal и localStorage-персистентностью; `docs/mail.md`; 4 теста. Полноценные attachments/drafts — следующий шаг API-интеграции.
 
 ### [ ] 46 · BOARD-01. Kanban, задачи и файловый менеджер
 **Файлы:** `board.html` (new), `files.html` (new), `assets/js/api.js`.
@@ -869,6 +871,7 @@
 | 42 | USERS-01. Пользователи и роли | DONE | 2026-12-06 | — |
 | 43 | BILLING-01. Счета и биллинг | DONE | 2026-12-06 | — |
 | 44 | CALENDAR-01. Календарь | DONE | 2026-12-06 | — |
+| 45 | MAIL-01. Почта | DONE | 2026-12-06 | — |
 
 ---
 

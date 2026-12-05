@@ -1252,6 +1252,189 @@
   }
 
   /* ----------------------------------------------------------
+     secure mail
+     ---------------------------------------------------------- */
+
+  function initMailPage() {
+    var list = $("[data-mail-list]");
+    if (!list) return;
+
+    var folder = "inbox";
+    var selected = null;
+    var search = $("[data-mail-search]");
+    var thread = $("[data-mail-thread]");
+    var threadId = $("[data-mail-thread-id]");
+    var empty = $("[data-mail-empty]");
+    var count = $("[data-mail-count]");
+    var composeModal = $("#composeModal");
+    var composeForm = $("[data-compose-form]");
+
+    function messages() {
+      return (window.SectorData && window.SectorData.mail) || [];
+    }
+
+    function filtered() {
+      var query = search ? search.value.trim().toLowerCase() : "";
+      return messages().filter(function (item) {
+        if (folder !== "all" && item.folder !== folder) return false;
+        if (!query) return true;
+        return [item.from, item.subject, item.preview, item.body].join(" ").toLowerCase().indexOf(query) !== -1;
+      });
+    }
+
+    function renderFolders() {
+      var all = messages();
+      var inbox = all.filter(function (item) { return item.folder === "inbox" && item.unread; }).length;
+      var sent = all.filter(function (item) { return item.folder === "sent"; }).length;
+      var inboxEl = $("[data-mail-inbox-count]");
+      var sentEl = $("[data-mail-sent-count]");
+      if (inboxEl) inboxEl.textContent = String(inbox);
+      if (sentEl) sentEl.textContent = String(sent);
+      $$("[data-mail-folder]").forEach(function (button) {
+        button.classList.toggle("is-active", button.getAttribute("data-mail-folder") === folder);
+      });
+    }
+
+    function renderList() {
+      var items = filtered();
+      list.textContent = "";
+      if (count) count.textContent = items.length + " MESSAGE" + (items.length === 1 ? "" : "S");
+      if (empty) empty.hidden = items.length !== 0;
+
+      items.forEach(function (item) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "mail-item" + (item.unread ? " is-unread" : "") + (item.id === selected ? " is-active" : "");
+        button.setAttribute("data-mail-id", item.id);
+
+        var head = document.createElement("strong");
+        head.appendChild(document.createTextNode(item.from));
+        var time = document.createElement("time");
+        time.textContent = userRelative(item.at);
+        head.appendChild(time);
+
+        var subject = document.createElement("span");
+        subject.textContent = item.subject;
+        var preview = document.createElement("small");
+        preview.textContent = item.preview;
+        button.appendChild(head);
+        button.appendChild(subject);
+        button.appendChild(preview);
+        list.appendChild(button);
+      });
+      renderFolders();
+    }
+
+    function renderThread() {
+      if (!thread) return;
+      thread.textContent = "";
+
+      var item = messages().filter(function (entry) { return entry.id === selected; })[0];
+      if (!item) {
+        if (threadId) threadId.textContent = "—";
+        thread.appendChild(cell("p", "Select a message to read it.", "token-empty"));
+        return;
+      }
+
+      if (threadId) threadId.textContent = item.id;
+      var meta = document.createElement("div");
+      meta.className = "mail-thread-meta";
+      meta.appendChild(cell("h3", item.subject));
+      meta.appendChild(cell("p", item.from + " · " + userRelative(item.at)));
+      thread.appendChild(meta);
+      thread.appendChild(cell("div", item.body, "mail-thread-body"));
+
+      var actions = document.createElement("div");
+      actions.className = "mail-thread-actions";
+      var star = document.createElement("button");
+      star.type = "button";
+      star.className = "btn btn--ghost btn--sm";
+      star.setAttribute("data-mail-star", item.id);
+      star.innerHTML = '<span class="ico" data-icon="' + "pin" + '"></span>' + (item.starred ? "Unstar" : "Star");
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "btn btn--ghost btn--sm";
+      remove.setAttribute("data-mail-delete", item.id);
+      remove.innerHTML = '<span class="ico" data-icon="trash"></span>Delete';
+      actions.appendChild(star);
+      actions.appendChild(remove);
+      thread.appendChild(actions);
+      if (window.SectorIcons) window.SectorIcons.render(thread);
+    }
+
+    list.addEventListener("click", function (event) {
+      var item = event.target.closest("[data-mail-id]");
+      if (!item) return;
+      selected = item.getAttribute("data-mail-id");
+      var message = messages().filter(function (entry) { return entry.id === selected; })[0];
+      if (message && message.unread) window.SectorData.updateMail(selected, { unread: false });
+      renderList();
+      renderThread();
+    });
+
+    $$("[data-mail-folder]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        folder = button.getAttribute("data-mail-folder");
+        renderList();
+      });
+    });
+
+    if (search) search.addEventListener("input", renderList);
+
+    thread.addEventListener("click", function (event) {
+      var star = event.target.closest("[data-mail-star]");
+      var remove = event.target.closest("[data-mail-delete]");
+      if (star) {
+        var id = star.getAttribute("data-mail-star");
+        var item = messages().filter(function (entry) { return entry.id === id; })[0];
+        if (item) window.SectorData.updateMail(id, { starred: !item.starred });
+        renderThread();
+      }
+      if (remove) {
+        window.SectorData.deleteMail(remove.getAttribute("data-mail-delete"));
+        selected = null;
+        renderList();
+        renderThread();
+        toast("Message deleted", "The message was removed from this browser.", "warn");
+      }
+    });
+
+    var compose = $("[data-mail-compose]");
+    if (compose && composeModal) {
+      compose.addEventListener("click", function () {
+        if (window.Sector.ui) window.Sector.ui.openModal(composeModal, compose);
+      });
+    }
+
+    if (composeForm) {
+      composeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!composeForm.reportValidity()) return;
+        window.SectorData.addMail({
+          id: "MSG-" + String(Date.now()).slice(-4),
+          folder: "sent",
+          from: "K. VOSS",
+          subject: $("#composeSubject").value.trim(),
+          preview: $("#composeBody").value.trim().slice(0, 80),
+          body: $("#composeBody").value.trim(),
+          at: new Date().toISOString(),
+          unread: false,
+          starred: false
+        });
+        composeForm.reset();
+        if (window.Sector.ui) window.Sector.ui.closeModal(composeModal, false);
+        folder = "sent";
+        renderList();
+        toast("Message sent", "The message was added to Sent.", "ok");
+      });
+    }
+
+    document.addEventListener("sector:mail", function () { renderList(); renderThread(); });
+    renderList();
+    renderThread();
+  }
+
+  /* ----------------------------------------------------------
      boot
      ---------------------------------------------------------- */
 
@@ -1264,6 +1447,7 @@
     initInvoicesPage();
     initInvoicePage();
     initCalendarPage();
+    initMailPage();
     if (window.SectorPages) window.SectorPages.ready = true;
   }
 

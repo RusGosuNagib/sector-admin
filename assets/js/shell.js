@@ -24,7 +24,8 @@
         { page: "charts", href: "charts.html", icon: "chart", label: "Charts" },
         { page: "activity", href: "activity.html", icon: "activity", label: "Activity" },
         { page: "billing", href: "invoices.html", icon: "credit-card", label: "Billing" },
-        { page: "calendar", href: "calendar.html", icon: "calendar", label: "Calendar" }
+        { page: "calendar", href: "calendar.html", icon: "calendar", label: "Calendar" },
+        { page: "mail", href: "mail.html", icon: "mail", label: "Mail" }
       ]
     },
     {

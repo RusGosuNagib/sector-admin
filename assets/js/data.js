@@ -63,6 +63,13 @@
     return date.toISOString().slice(0, 10);
   }
 
+  var mail = [
+    { id: "MSG-01", folder: "inbox", from: "N. HAYASHI", subject: "Relay maintenance window", preview: "Sector 04 relay will be offline for 20 minutes.", body: "Sector 04 relay will be offline for 20 minutes at 03:00 UTC. Failover is configured; expect a short telemetry gap.", at: minutesAgo(12), unread: true, starred: false },
+    { id: "MSG-02", folder: "inbox", from: "S. VOLKOV", subject: "Clearance request", preview: "Requesting level 4 access for the field rig.", body: "Requesting level 4 access for field rig OP-0001. Approval is needed before the next deployment.", at: minutesAgo(48), unread: true, starred: false },
+    { id: "MSG-03", folder: "inbox", from: "CORE", subject: "Backup rotation complete", preview: "12 vaults verified without errors.", body: "Cold storage rotation finished. 12 vaults verified, checksums match, no anomalies.", at: minutesAgo(180), unread: false, starred: true },
+    { id: "MSG-04", folder: "sent", from: "K. VOSS", subject: "Re: Relay maintenance", preview: "Approved. Notify the night shift.", body: "Approved. Notify the night shift and keep the mirror link warm.", at: minutesAgo(30), unread: false, starred: false }
+  ];
+
   var calendarEvents = [
     { id: "EVT-01", title: "Relay maintenance", date: dayOffset(2), time: "03:00", type: "maintenance" },
     { id: "EVT-02", title: "Quarterly audit", date: dayOffset(5), time: "10:30", type: "audit" },
@@ -129,6 +136,48 @@
 
   var USERS_KEY = "sector.users";
   var INVOICES_KEY = "sector.invoices";
+
+  var MAIL_KEY = "sector.mail";
+
+  function persistMail() {
+    try { localStorage.setItem(MAIL_KEY, JSON.stringify(mail)); } catch { /* ignore */ }
+  }
+
+  function loadMailState() {
+    try {
+      var stored = JSON.parse(localStorage.getItem(MAIL_KEY) || "null");
+      if (Array.isArray(stored) && stored.length) mail = stored;
+    } catch { /* ignore */ }
+  }
+
+  function updateMail(id, patch) {
+    var item = mail.filter(function (entry) { return entry.id === id; })[0];
+    if (!item) return null;
+    Object.keys(patch).forEach(function (key) { item[key] = patch[key]; });
+    persistMail();
+    window.SectorData.mail = mail;
+    document.dispatchEvent(new CustomEvent("sector:mail"));
+    return item;
+  }
+
+  function deleteMail(id) {
+    var index = -1;
+    mail.forEach(function (entry, idx) { if (entry.id === id) index = idx; });
+    if (index === -1) return false;
+    mail.splice(index, 1);
+    persistMail();
+    window.SectorData.mail = mail;
+    document.dispatchEvent(new CustomEvent("sector:mail"));
+    return true;
+  }
+
+  function addMail(item) {
+    mail.unshift(item);
+    persistMail();
+    window.SectorData.mail = mail;
+    document.dispatchEvent(new CustomEvent("sector:mail"));
+    return item;
+  }
 
   var CALENDAR_KEY = "sector.calendar";
 
@@ -795,6 +844,7 @@
   loadUsersState();
   loadInvoicesState();
   loadCalendarState();
+  loadMailState();
 
   var api = {
     operators: operators,
@@ -804,6 +854,7 @@
     users: users,
     invoices: invoices,
     calendarEvents: calendarEvents,
+    mail: mail,
     activity: activity,
     notifications: notifications,
     charts: charts,
@@ -834,7 +885,10 @@
     invoiceTotal: invoiceTotal,
     updateInvoiceStatus: updateInvoiceStatus,
     addInvoice: addInvoice,
-    addCalendarEvent: addCalendarEvent
+    addCalendarEvent: addCalendarEvent,
+    updateMail: updateMail,
+    addMail: addMail,
+    deleteMail: deleteMail
   };
 
   Sector.data = api;
