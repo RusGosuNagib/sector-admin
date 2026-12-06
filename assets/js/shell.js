@@ -53,8 +53,10 @@
       label: "Utility",
       num: "05",
       items: [
+        { page: "pages", href: "pages.html", icon: "layers", label: "Page index" },
         { page: "login", href: "login.html", icon: "lock", label: "Login" },
-        { page: "404", href: "404.html", icon: "alert-triangle", label: "Error 404" }
+        { page: "404", href: "404.html", icon: "alert-triangle", label: "Error 404" },
+        { page: "500", href: "500.html", icon: "alert-circle", label: "Error 500" }
       ]
     }
   ];
@@ -221,7 +223,7 @@
     return (
       '<footer class="foot">' +
         "<span>SECTOR UI // INDUSTRIAL ADMIN INTERFACE</span>" +
-        "<span>BUILD " + VERSION + ' · <a href="components.html">UI KIT</a> · <a href="login.html">SESSION</a></span>' +
+        "<span>BUILD " + VERSION + ' · <a href="pages.html">PAGE INDEX</a> · <a href="components.html">UI KIT</a> · <a href="login.html">SESSION</a></span>' +
       "</footer>"
     );
   }

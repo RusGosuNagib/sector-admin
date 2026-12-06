@@ -23,6 +23,7 @@ export const pages = [
   "500.html",
   "blank.html",
   "offline.html",
+  "pages.html",
   "settings.html",
   "login.html",
   "404.html"

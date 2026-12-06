@@ -38,6 +38,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - security.txt, security-check script and production security documentation.
 - WCAG 2.2 audit notes, performance budgets and release documentation.
 - Release version check, npm package preparation, provenance and CDN docs.
+- Human-readable page index and link coverage test for every shipped page.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

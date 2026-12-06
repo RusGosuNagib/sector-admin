@@ -41,6 +41,7 @@
 | `register.html` / `forgot.html` / `reset.html` / `lock.html` | Auth pack |
 | `500.html` / `blank.html` | Error/blank starter |
 | `offline.html` | PWA offline fallback |
+| `pages.html` | Индекс всех страниц шаблона |
 
 ## Структура
 
@@ -216,7 +217,7 @@ python3 -m http.server 8080
 npm install
 npm run build      # dist/ + build.json
 npm run serve      # http://127.0.0.1:4173
-npm test           # 237 Playwright-тестов
+npm test           # 240 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 npm run security:check # CSP, headers, security.txt

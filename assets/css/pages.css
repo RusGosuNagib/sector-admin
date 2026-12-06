@@ -1704,3 +1704,35 @@ html[data-density="compact"] .topbar { padding: 0 16px; }
 .auth-simple .field { margin-top: 12px; }
 .auth-simple__foot { margin-top: 14px; font-family: var(--font-mono); font-size: 9px; }
 .auth-simple__foot a { color: var(--accent); }
+
+/* ------------------------------------------------------------
+   page index
+   ------------------------------------------------------------ */
+
+.page-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.page-index__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.page-index__links a {
+  padding: 7px 8px;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-decoration: none;
+}
+
+.page-index__links a:hover {
+  border-left-color: var(--accent);
+  background: var(--accent-faint);
+  color: var(--ink);
+}

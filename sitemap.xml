@@ -26,5 +26,6 @@
   <url><loc>https://sector-ui.example/500.html</loc></url>
   <url><loc>https://sector-ui.example/blank.html</loc></url>
   <url><loc>https://sector-ui.example/offline.html</loc></url>
+  <url><loc>https://sector-ui.example/pages.html</loc></url>
   <url><loc>https://sector-ui.example/404.html</loc></url>
 </urlset>

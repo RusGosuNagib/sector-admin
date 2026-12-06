@@ -2201,7 +2201,9 @@
     { group: "Pages", title: "Settings", meta: "Account · profile, security, tokens and theme", icon: "settings", url: "settings.html", keywords: "settings account security api tokens theme preferences" },
     { group: "Pages", title: "Notification Center", meta: "Account · unread, groups and history", icon: "bell", url: "notifications.html", keywords: "notifications alerts inbox unread history" },
     { group: "Pages", title: "Session Login", meta: "Utility · authenticate and lock screen", icon: "lock", url: "login.html", keywords: "login auth session lock sign in" },
-    { group: "Pages", title: "Error 404", meta: "Utility · missing route fallback", icon: "alert-triangle", url: "404.html", keywords: "error 404 not found missing page" }
+    { group: "Pages", title: "Error 404", meta: "Utility · missing route fallback", icon: "alert-triangle", url: "404.html", keywords: "error 404 not found missing page" },
+    { group: "Pages", title: "Error 500", meta: "Utility · internal error fallback", icon: "alert-circle", url: "500.html", keywords: "error 500 server fault" },
+    { group: "Pages", title: "Page Index", meta: "Utility · every template page", icon: "layers", url: "pages.html", keywords: "page index sitemap all pages directory" }
   ];
 
   function togglePreference(key, label) {
