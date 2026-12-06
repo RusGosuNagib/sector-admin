@@ -37,6 +37,7 @@
         { page: "forms", href: "forms.html", icon: "form", label: "Forms" },
         { page: "components", href: "components.html", icon: "components", label: "Components" },
         { page: "components2", href: "components-2.html", icon: "layers", label: "Components 2" },
+        { page: "components3", href: "components-3.html", icon: "file", label: "Components 3" },
         { page: "visual", href: "elements.html", icon: "scan", label: "Visual Kit" }
       ]
     },
