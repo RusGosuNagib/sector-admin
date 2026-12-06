@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 233 Playwright-теста, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 234 Playwright-теста, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 50 / 58 · **В работе:** — · **Следующий:** 51
+**Готово:** 51 / 58 · **В работе:** — · **Следующий:** 52
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -667,7 +667,7 @@
 
 **Сделано:** `assets/js/observability.js` с sanitized reports, breadcrumbs, dedupe/sampling, reporter/endpoint, перехватом window/API ошибок; `docs/observability.md`; 2 теста.
 
-### [ ] 51 · BUILD-01. Production-сборка и дистрибуция
+### [x] 51 · BUILD-01. Production-сборка и дистрибуция
 **Файлы:** `scripts/build.mjs` (new), `package.json`, `dist/`, `docs/distribution.md` (new).
 
 - Минификация CSS/JS, content hash, source maps.
@@ -677,6 +677,8 @@
 - Версия в UI/manifest/footer синхронизируется из одного источника.
 
 **AC:** `npm run build` даёт воспроизводимый `dist/`; версия совпадает с package.json; бюджеты размера соблюдены.
+
+**Сделано:** `scripts/build.mjs` собирает `dist/`, минифицирует CSS/JS-комментарии, копирует deploy-файлы, пишет `build.json` с sha256 и версией; `npm run build`; `docs/distribution.md`; build-тест.
 
 ### [ ] 52 · DOCS-02. Документация и интеграционные рецепты
 **Файлы:** `docs/` (new), `README.md`, `examples/`.
@@ -887,6 +889,7 @@
 | 48 | REALTIME-01. SSE/WebSocket | DONE | 2026-12-06 | — |
 | 49 | PWA-01. Service worker | DONE | 2026-12-06 | — |
 | 50 | OBS-01. Наблюдаемость | DONE | 2026-12-06 | — |
+| 51 | BUILD-01. Production build | DONE | 2026-12-06 | — |
 
 ---
 

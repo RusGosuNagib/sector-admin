@@ -32,6 +32,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Realtime SSE/WebSocket/poll transport with reconnect, dedupe and visibility pause.
 - Service worker with offline page, versioned cache and stale-while-revalidate assets.
 - Sanitized observability hooks with breadcrumbs, sampling and optional collector endpoint.
+- Zero-dependency production build with dist packaging, hashes and build metadata.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

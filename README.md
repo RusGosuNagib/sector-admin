@@ -82,7 +82,8 @@
 │   ├── auth-pages.md
 │   ├── realtime.md
 │   ├── pwa.md
-│   └── observability.md
+│   ├── observability.md
+│   └── distribution.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -116,6 +117,7 @@
 │   ├── auth-pages.spec.js
 │   ├── realtime.spec.js
 │   ├── observability.spec.js
+│   ├── build.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -204,8 +206,9 @@ python3 -m http.server 8080
 
 ```bash
 npm install
+npm run build      # dist/ + build.json
 npm run serve      # http://127.0.0.1:4173
-npm test           # 233 Playwright-теста
+npm test           # 234 Playwright-теста
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
