@@ -10,9 +10,12 @@
 
 1. Install caches the core CSS/JS/fonts/icons and `offline.html`.
 2. Navigation requests hit the network first, then cache, then `offline.html`.
-3. Static assets return cache immediately and refresh in the background.
-4. Activate removes caches with older versions.
-5. `playwright.config.js` blocks service workers in tests so the suite stays deterministic.
+3. CSS and JS are network-first so theme/script updates are not served stale;
+   they fall back to cache when offline.
+4. Other static assets return cache immediately and refresh in the background.
+5. Activate removes caches with older versions. If an updated worker takes
+   control, the page reloads once so new CSS/JS are not mixed with old markup.
+6. `playwright.config.js` blocks service workers in tests so the suite stays deterministic.
 
 ## Update policy
 

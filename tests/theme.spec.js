@@ -57,8 +57,12 @@ test.describe("custom accent theme", () => {
     await page.locator('[data-settings-form] [data-accent-set="yellow"]').click();
 
     await expect(page.locator("html")).toHaveAttribute("data-accent", "yellow");
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#ffc400");
-    const inline = await page.evaluate(() => document.documentElement.style.getPropertyValue("--accent"));
-    expect(inline).toBe("");
+    const tokens = await page.evaluate(() => ({
+      inline: document.documentElement.style.getPropertyValue("--accent").trim(),
+      computed: getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(),
+      meta: document.querySelector('meta[name="theme-color"]').getAttribute("content")
+    }));
+    expect(tokens.inline).toBe(tokens.computed);
+    expect(tokens.meta).toBe(tokens.computed);
   });
 });

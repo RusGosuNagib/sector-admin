@@ -14,6 +14,20 @@
   var PREF_KEY = "sector.prefs";
   var prefs = { accent: "yellow", scan: true, grid: true, motion: true, sidebar: "expanded", density: "comfortable", locale: "", theme: "system" };
   var ACCENT_PRESETS = { yellow: "#ffc400", cyan: "#28e0ff", red: "#ff2e46", green: "#a8ff3e" };
+  var ACCENT_TOKENS = {
+    dark: {
+      yellow: { "--accent": "#ffc400", "--accent-2": "#ffe066", "--accent-soft": "rgba(255,196,0,.12)", "--accent-faint": "rgba(255,196,0,.045)", "--accent-line": "rgba(255,196,0,.32)", "--accent-wash": "rgba(255,196,0,.16)", "--accent-ink": "#0a0a0a" },
+      cyan: { "--accent": "#28e0ff", "--accent-2": "#a6f2ff", "--accent-soft": "rgba(40,224,255,.12)", "--accent-faint": "rgba(40,224,255,.05)", "--accent-line": "rgba(40,224,255,.34)", "--accent-wash": "rgba(40,224,255,.16)", "--accent-ink": "#0a0a0a" },
+      red: { "--accent": "#ff2e46", "--accent-2": "#ff8a99", "--accent-soft": "rgba(255,46,70,.13)", "--accent-faint": "rgba(255,46,70,.05)", "--accent-line": "rgba(255,46,70,.36)", "--accent-wash": "rgba(255,46,70,.16)", "--accent-ink": "#0a0a0a" },
+      green: { "--accent": "#a8ff3e", "--accent-2": "#d2ff8f", "--accent-soft": "rgba(168,255,62,.12)", "--accent-faint": "rgba(168,255,62,.045)", "--accent-line": "rgba(168,255,62,.33)", "--accent-wash": "rgba(168,255,62,.15)", "--accent-ink": "#0a0a0a" }
+    },
+    light: {
+      yellow: { "--accent": "#946300", "--accent-2": "#c08a00", "--accent-soft": "rgba(148,99,0,.12)", "--accent-faint": "rgba(148,99,0,.05)", "--accent-line": "rgba(148,99,0,.34)", "--accent-wash": "rgba(148,99,0,.14)", "--accent-ink": "#ffffff" },
+      cyan: { "--accent": "#006d8f", "--accent-2": "#008fb8", "--accent-soft": "rgba(0,109,143,.12)", "--accent-faint": "rgba(0,109,143,.05)", "--accent-line": "rgba(0,109,143,.34)", "--accent-wash": "rgba(0,109,143,.16)", "--accent-ink": "#ffffff" },
+      red: { "--accent": "#b3261e", "--accent-2": "#d13a32", "--accent-soft": "rgba(179,38,30,.12)", "--accent-faint": "rgba(179,38,30,.05)", "--accent-line": "rgba(179,38,30,.34)", "--accent-wash": "rgba(179,38,30,.16)", "--accent-ink": "#ffffff" },
+      green: { "--accent": "#3f6f00", "--accent-2": "#5a9400", "--accent-soft": "rgba(63,111,0,.12)", "--accent-faint": "rgba(63,111,0,.05)", "--accent-line": "rgba(63,111,0,.34)", "--accent-wash": "rgba(63,111,0,.16)", "--accent-ink": "#ffffff" }
+    }
+  };
   var SEARCH_CONFIG = (window.SECTOR_CONFIG && window.SECTOR_CONFIG.search) || {};
 
   /**
@@ -90,9 +104,14 @@
     props.forEach(function (prop) { html.style.removeProperty(prop); });
 
     if (!custom) {
+      var mode = html.getAttribute("data-theme") === "light" ? "light" : "dark";
+      var preset = (ACCENT_TOKENS[mode] && ACCENT_TOKENS[mode][accent]) || ACCENT_TOKENS[mode].yellow;
+      props.forEach(function (prop) {
+        if (preset[prop]) html.style.setProperty(prop, preset[prop]);
+      });
       html.setAttribute("data-accent", accent);
       var presetTheme = document.querySelector('meta[name="theme-color"]');
-      if (presetTheme) presetTheme.setAttribute("content", ACCENT_PRESETS[accent] || "#08090a");
+      if (presetTheme) presetTheme.setAttribute("content", preset["--accent"]);
       return null;
     }
 
@@ -129,16 +148,16 @@
 
   function applyPrefs() {
     var html = document.documentElement;
+    var resolvedTheme = prefs.theme === "system"
+      ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+      : prefs.theme;
+    html.setAttribute("data-theme", resolvedTheme === "light" ? "light" : "dark");
     applyAccentTokens(prefs.accent);
     html.classList.toggle("fx-scan-off", !prefs.scan);
     html.classList.toggle("fx-grid-off", !prefs.grid);
     html.classList.toggle("fx-motion-off", !prefs.motion);
     html.setAttribute("data-sidebar", prefs.sidebar);
     html.setAttribute("data-density", prefs.density);
-    var resolvedTheme = prefs.theme === "system"
-      ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
-      : prefs.theme;
-    html.setAttribute("data-theme", resolvedTheme === "light" ? "light" : "dark");
 
     $$("[data-density-set]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-density-set") === prefs.density);
@@ -3013,6 +3032,13 @@
     initSearch();
     initNotifications();
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || reloading) return;
+        reloading = true;
+        window.location.reload();
+      });
       navigator.serviceWorker.register("sw.js").catch(function () { /* offline shell unavailable */ });
     }
 

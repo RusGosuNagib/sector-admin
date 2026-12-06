@@ -1,5 +1,5 @@
 /* Sector UI service worker: offline shell + stale-while-revalidate assets. */
-const VERSION = "sector-v4";
+const VERSION = "sector-v5";
 const SHELL = [
   "offline.html",
   "index.html",
@@ -65,6 +65,21 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => caches.match(request).then((hit) => hit || caches.match("offline.html")))
+    );
+    return;
+  }
+
+  if (request.destination === "style" || request.destination === "script") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(VERSION).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }

@@ -78,6 +78,7 @@ test.describe("social preview and install metadata", () => {
     expect(sw).toMatch(/sector-v\d+/);
     expect(sw).toContain("offline.html");
     expect(sw).toContain("fetch(request)");
+    expect(sw).toContain('request.destination === "style"');
 
     await page.goto("/offline.html", { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toHaveText("Signal temporarily lost");
