@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 241 Playwright-тест, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 255 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**

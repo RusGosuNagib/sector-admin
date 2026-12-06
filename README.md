@@ -35,10 +35,11 @@
   <img src="docs/screenshots/visual-kit.jpg" width="49%" alt="Visual Kit">
 </p>
 <p align="center">
+  <img src="docs/screenshots/components-2.jpg" width="49%" alt="Components 2 advanced lab">
   <img src="docs/screenshots/page-index.jpg" width="49%" alt="Page index">
-  <img src="docs/screenshots/settings-light.jpg" width="49%" alt="Light theme settings">
 </p>
 <p align="center">
+  <img src="docs/screenshots/settings-light.jpg" width="49%" alt="Light theme settings">
   <img src="docs/screenshots/dashboard-mobile.jpg" width="24%" alt="Mobile dashboard">
 </p>
 
@@ -61,6 +62,7 @@
 | `charts.html` | Графики: line, bar, donut, gauges, sparklines, heatmap |
 | `forms.html` | Формы: валидация по blur, маски, dropzone, счётчик bio, async-submit |
 | `components.html` | UI-kit: кнопки, чипы, алерты, прогресс, табы, аккордеон, модалки, тосты |
+| `components-2.html` | Advanced lab: combobox, tags, date range, wizard, tree, overlays, virtual list, filter builder, map |
 | `elements.html` | Visual Kit: 20 систем — HUD, брутализм, alert, глифы, баннеры, news/palette/brand/platform/welcome-модули, control deck и campaign |
 | `profile.html` | Профиль оператора: таймлайн, скиллы, сессии, danger zone |
 | `users.html` | Пользователи: поиск, роли, статусы, приглашения |
@@ -86,7 +88,7 @@
 ```
 .
 ├── index.html                  # dashboard
-├── tables.html  charts.html  forms.html  components.html  elements.html
+├── tables.html  charts.html  forms.html  components.html  components-2.html  elements.html
 ├── profile.html  users.html  user.html
 ├── invoices.html  invoice.html  calendar.html  mail.html  board.html  files.html
 ├── settings.html  activity.html  notifications.html
@@ -109,9 +111,9 @@
 │   ├── i18n.md  theming.md  search.md  users.md  billing.md  calendar.md
 │   ├── mail.md  board-files.md  realtime.md  pwa.md  observability.md
 │   ├── distribution.md  integrations.md  qa.md  security.md  a11y.md
-│   ├── performance.md  github-pages.md  releases.md  npm.md
+│   ├── performance.md  github-pages.md  releases.md  npm.md  components-2.md
 ├── examples/api/               # mock JSON: dashboard, tables, charts, activity, notifications, operators
-├── tests/                      # 46 Playwright-спецификаций + helpers.js
+├── tests/                      # 47 Playwright-спецификаций + helpers.js
 ├── scripts/
 │   ├── serve.mjs               # dev-сервер с gzip и security headers
 │   ├── build.mjs               # dist/ + build.json
@@ -181,7 +183,8 @@ python3 -m http.server 8080
 npm install
 npm run build      # dist/ + build.json
 npm run serve      # http://127.0.0.1:4173
-npm test           # 241 Playwright-тест
+PW_PORT=4180 npm test  # тесты на другом порту, если 4173 занят
+npm test           # 255 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 npm run security:check # CSP, headers, security.txt
@@ -212,6 +215,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.
 - **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt, sitemap, service worker и offline fallback.
 - **Темы**: system/dark/light, white-label `brand.json`, token API, генерация OG/иконок/manifest и проверка light-контраста.
+- **Components 2**: отдельная лаборатория продвинутых элементов — searchable combobox, tags, date picker/range, stepper, OTP, password strength, rating, rich text, signature pad, image cropper, tree view, wizard, carousel, popover, context menu, bottom sheet, lightbox, tree table, virtual/infinite lists, inline edit, column resize, row grouping, filter builder, split panes, tour, cookie consent, chat, comment thread, map и canvas-плеер.
 - **Эксперименты**: view transitions, container queries, optional data Web Components и кастомный accent с проверкой контраста.
 - **Иконки**: SVG-спрайт в `assets/js/icons.js`, без иконочных шрифтов и CDN.
 - **Visual Kit**: `elements.html` — 20 систем: HUD-рамки и шкалы, брутализм, breach-alert, глифы, баннеры, slanted-hero, info/media/platform-модули, news & details, palette, brand split, welcome-терминал, control deck, warning system и start page. Всё на CSS/SVG.

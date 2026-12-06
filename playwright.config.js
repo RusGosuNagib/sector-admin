@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const allBrowsers = process.env.PW_ALL_BROWSERS === "1";
+const port = Number(process.env.PW_PORT || 4173);
 
 export default defineConfig({
   testDir: "./tests",
@@ -12,7 +13,7 @@ export default defineConfig({
     ? [["github"], ["html", { open: "never" }]]
     : [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://127.0.0.1:4173",
+    baseURL: `http://127.0.0.1:${port}`,
     trace: "on-first-retry",
     serviceWorkers: "block",
     screenshot: "only-on-failure",
@@ -29,8 +30,8 @@ export default defineConfig({
     ] : [])
   ],
   webServer: {
-    command: "npm run serve",
-    url: "http://127.0.0.1:4173/index.html",
+    command: `PORT=${port} npm run serve`,
+    url: `http://127.0.0.1:${port}/index.html`,
     reuseExistingServer: !process.env.CI,
     timeout: 15000
   }

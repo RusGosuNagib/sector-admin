@@ -68,14 +68,14 @@ test.describe("social preview and install metadata", () => {
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const urls = sitemap.match(/<loc>/g) || [];
-    expect(urls).toHaveLength(28);
+    expect(urls).toHaveLength(29);
     expect(sitemap).toContain("https://rusgosunagib.github.io/sector-admin/settings.html");
     expect(sitemap).toContain("https://rusgosunagib.github.io/sector-admin/notifications.html");
   });
 
   test("ships a service worker and an offline fallback", async ({ page, request }) => {
     const sw = await (await request.get("/sw.js")).text();
-    expect(sw).toContain("sector-v1");
+    expect(sw).toMatch(/sector-v\d+/);
     expect(sw).toContain("offline.html");
     expect(sw).toContain("fetch(request)");
 

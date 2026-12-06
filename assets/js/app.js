@@ -2195,6 +2195,7 @@
     { group: "Pages", title: "Files", meta: "Data · uploads, files and storage", icon: "file", url: "files.html", keywords: "files uploads storage documents" },
     { group: "Pages", title: "Operator Intake", meta: "Forms · validation, masks and dropzone", icon: "form", url: "forms.html", keywords: "forms operator create validation dropzone" },
     { group: "Pages", title: "Components", meta: "UI kit · buttons, inputs, tabs and overlays", icon: "components", url: "components.html", keywords: "components ui buttons inputs tabs design system" },
+    { group: "Pages", title: "Components 2", meta: "Lab · combobox, tags, dates, wizard, tree, virtual list", icon: "layers", url: "components-2.html", keywords: "components advanced combobox tags date picker wizard tree virtual list filter builder" },
     { group: "Pages", title: "Visual Kit", meta: "Elements · 20 motif systems and effects", icon: "scan", url: "elements.html", keywords: "visual kit elements styles motifs effects" },
     { group: "Pages", title: "Operator Profile", meta: "Account · sessions, activity and clearance", icon: "user", url: "profile.html", keywords: "profile account operator sessions clearance" },
     { group: "Pages", title: "Users & Roles", meta: "Account · access, invitations and permissions", icon: "users", url: "users.html", keywords: "users roles access permissions team invite" },

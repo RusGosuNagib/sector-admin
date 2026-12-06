@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="view-transition" content="same-origin">
+  <title>Components 2 — Sector Admin</title>
+  <meta name="description" content="Sector Admin advanced component lab: combobox, tags, date range, wizard, tree, lightbox, virtual list, filter builder and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Components 2 — Sector Admin">
+  <meta property="og:description" content="Sector Admin advanced component lab: combobox, tags, date range, wizard, tree, lightbox, virtual list, filter builder and more.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/components-2.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Components 2 — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin advanced component lab: combobox, tags, date range, wizard, tree, lightbox, virtual list, filter builder and more.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/components-2.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="components-2">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>INTERFACE</li><li>COMPONENTS 2</li></ol>
+          <h1 class="page-title glitch" data-text="COMPONENTS 2">COMPONENTS 2</h1>
+          <p class="page-sub">Advanced controls that are too heavy for the base kit: searchable selects, tags, calendars, trees, overlays and data tools. All vanilla, CSP-safe and keyboard accessible.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-tour-start><span class="ico" data-icon="target"></span>Start tour</button>
+          <a class="btn btn--primary btn--sm" href="components.html"><span class="ico" data-icon="components"></span>Base UI kit</a>
+        </div>
+      </div>
+
+      <div class="alert alert--info">
+        <span class="ico" data-icon="info"></span>
+        <div><strong>COMPONENT LAB.</strong> Each block below is a working demo. Use keyboard, mouse or touch; no external libraries or network calls.</div>
+      </div>
+
+      <div class="section-head"><h2>Form controls</h2><span class="eyebrow">01 / INPUT</span></div>
+
+      <section class="c2-grid">
+
+        <article class="panel c2-card" data-tour-target="combo">
+          <div class="panel__head"><h2 class="panel__title">Searchable select</h2><span class="mono dim">COMBOBOX</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <label class="field__label" for="c2Combo">ASSIGN OPERATOR</label>
+              <div class="c2-combo" data-combo>
+                <div class="c2-combo__control">
+                  <input class="input" id="c2Combo" type="text" role="combobox" aria-expanded="false" aria-controls="c2ComboList" aria-autocomplete="list" autocomplete="off" placeholder="Type to filter…" data-combo-input>
+                  <span class="ico c2-combo__caret" data-icon="chevron-down"></span>
+                </div>
+                <!-- [html-validate-disable-next prefer-native-element] -->
+                <div class="c2-combo__list" id="c2ComboList" role="listbox" aria-label="Operators" data-combo-list hidden></div>
+              </div>
+              <p class="field__hint" data-combo-value>Selected: none</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Multi-select tags</h2><span class="mono dim">CHIPS</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <label class="field__label" for="c2TagsInput">SKILLS</label>
+              <div class="c2-tags" data-tags data-value="SIGINT, RECON">
+                <div class="c2-tags__chips" data-tags-chips></div>
+                <input class="input c2-tags__input" id="c2TagsInput" type="text" placeholder="Add a skill…" autocomplete="off" list="c2TagSuggestions" data-tags-input>
+                <datalist id="c2TagSuggestions">
+                  <option value="SIGINT"></option>
+                  <option value="RECON"></option>
+                  <option value="DEMOLITION"></option>
+                  <option value="MEDTECH"></option>
+                  <option value="NETRUNNING"></option>
+                  <option value="NEGOTIATION"></option>
+                </datalist>
+              </div>
+              <p class="field__hint" data-tags-value>2 selected</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Date picker and range</h2><span class="mono dim">CALENDAR POPOVER</span></div>
+          <div class="panel__body">
+            <div class="c2-dates">
+              <div class="field" data-datepicker="single">
+                <label class="field__label" for="c2DateSingle">CLEARANCE EXPIRY</label>
+                <div class="c2-date-field">
+                  <input class="input" id="c2DateSingle" type="text" placeholder="YYYY-MM-DD" readonly data-date-input>
+                  <button type="button" class="icon-btn" data-date-toggle aria-label="Open calendar" aria-expanded="false"><span class="ico" data-icon="calendar"></span></button>
+                </div>
+                <div class="c2-cal" data-date-cal hidden>
+                  <div class="c2-cal__head">
+                    <button type="button" class="icon-btn" data-cal-prev aria-label="Previous month"><span class="ico" data-icon="chevron-left"></span></button>
+                    <strong data-cal-label>MONTH</strong>
+                    <button type="button" class="icon-btn" data-cal-next aria-label="Next month"><span class="ico" data-icon="chevron-right"></span></button>
+                  </div>
+                  <div class="c2-cal__grid" data-cal-grid></div>
+                </div>
+              </div>
+
+              <div class="field" data-datepicker="range">
+                <span class="field__label">REPORT WINDOW</span>
+                <div class="c2-dates__range">
+                  <div class="c2-date-field">
+                    <input class="input" id="c2DateStart" type="text" placeholder="FROM" readonly data-range-start>
+                    <input class="input" id="c2DateEnd" type="text" placeholder="TO" readonly data-range-end>
+                    <button type="button" class="icon-btn" data-range-toggle aria-label="Open range calendar" aria-expanded="false"><span class="ico" data-icon="calendar"></span></button>
+                  </div>
+                </div>
+                <div class="c2-cal" data-range-cal hidden>
+                  <div class="c2-cal__head">
+                    <button type="button" class="icon-btn" data-cal-prev aria-label="Previous month"><span class="ico" data-icon="chevron-left"></span></button>
+                    <strong data-cal-label>MONTH</strong>
+                    <button type="button" class="icon-btn" data-cal-next aria-label="Next month"><span class="ico" data-icon="chevron-right"></span></button>
+                  </div>
+                  <div class="c2-cal__grid" data-cal-grid></div>
+                  <p class="c2-cal__hint" data-range-hint>Pick a start date, then an end date.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Range slider</h2><span class="mono dim">INPUT</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <label class="field__label" for="c2Range">SIGNAL OUTPUT</label>
+              <input class="c2-range" id="c2Range" type="range" min="0" max="100" value="64" data-range-input>
+              <p class="c2-range__meta"><span class="mono dim">0%</span><output for="c2Range" data-range-out>64%</output><span class="mono dim">100%</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Number stepper</h2><span class="mono dim">+ / −</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <label class="field__label" for="c2Step">SQUAD SIZE</label>
+              <div class="c2-stepper" data-stepper>
+                <button type="button" class="c2-stepper__btn" data-step="-1" aria-label="Decrease squad size"><span class="ico" data-icon="minus"></span></button>
+                <input class="input c2-stepper__input" id="c2Step" type="number" min="1" max="12" step="1" value="4" data-step-input>
+                <button type="button" class="c2-stepper__btn" data-step="1" aria-label="Increase squad size"><span class="ico" data-icon="plus"></span></button>
+              </div>
+              <p class="field__hint" data-step-out>Squad of 4 operators</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Phone input</h2><span class="mono dim">MASK</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <label class="field__label" for="c2Phone">CONTACT LINE</label>
+              <div class="c2-phone">
+                <select class="select c2-phone__country" id="c2PhoneCountry" data-phone-country aria-label="Country code">
+                  <option value="us">US +1</option>
+                  <option value="ru">RU +7</option>
+                  <option value="de">DE +49</option>
+                  <option value="jp">JP +81</option>
+                </select>
+                <input class="input" id="c2Phone" type="tel" inputmode="tel" placeholder="(555) 010-0199" autocomplete="tel" data-phone>
+              </div>
+              <p class="field__hint" data-phone-out>No number entered</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">One-time code</h2><span class="mono dim">OTP / PIN</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <span class="field__label">6-DIGIT TOKEN</span>
+              <div class="c2-otp" role="group" data-otp aria-label="Six digit verification code"></div>
+              <p class="field__hint" data-otp-out aria-live="polite">Enter the 6-digit token</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Password strength</h2><span class="mono dim">METER</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <label class="field__label" for="c2Pw">NEW PASSPHRASE</label>
+              <div class="c2-pw">
+                <input class="input" id="c2Pw" type="password" autocomplete="new-password" placeholder="Type a passphrase…" data-pw>
+                <button type="button" class="icon-btn" data-pw-toggle aria-label="Show passphrase" aria-pressed="false"><span class="ico" data-icon="eye"></span></button>
+              </div>
+              <div class="c2-pw__bars" data-pw-bars aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <p class="field__hint" data-pw-text aria-live="polite">Strength: empty</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Rating</h2><span class="mono dim">STARS</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <span class="field__label">MISSION RATING</span>
+              <div class="c2-rating" role="group" aria-label="Mission rating" data-rating>
+                <button type="button" class="c2-rating__star" aria-pressed="false" aria-label="1 of 5" data-rating-value="1">★</button>
+                <button type="button" class="c2-rating__star" aria-pressed="false" aria-label="2 of 5" data-rating-value="2">★</button>
+                <button type="button" class="c2-rating__star" aria-pressed="false" aria-label="3 of 5" data-rating-value="3">★</button>
+                <button type="button" class="c2-rating__star" aria-pressed="false" aria-label="4 of 5" data-rating-value="4">★</button>
+                <button type="button" class="c2-rating__star" aria-pressed="false" aria-label="5 of 5" data-rating-value="5">★</button>
+              </div>
+              <p class="field__hint" data-rating-out>Not rated</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Rich text editor</h2><span class="mono dim">CONTENTEDITABLE</span></div>
+          <div class="panel__body">
+            <div class="field">
+              <span class="field__label">MISSION BRIEF</span>
+              <div class="c2-rte" data-rte>
+                <div class="c2-rte__toolbar" role="toolbar" aria-label="Text formatting">
+                  <button type="button" class="c2-rte__btn" data-cmd="bold" aria-label="Bold"><strong>B</strong></button>
+                  <button type="button" class="c2-rte__btn" data-cmd="italic" aria-label="Italic"><em>I</em></button>
+                  <button type="button" class="c2-rte__btn" data-cmd="underline" aria-label="Underline"><u>U</u></button>
+                  <button type="button" class="c2-rte__btn" data-cmd="insertUnorderedList" aria-label="Bulleted list">• LIST</button>
+                  <button type="button" class="c2-rte__btn" data-cmd="removeFormat" aria-label="Clear formatting">CLEAR</button>
+                </div>
+                <!-- [html-validate-disable-next prefer-native-element] -->
+                <div class="c2-rte__area" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mission brief editor" data-rte-area>
+                  <p>Insert the <strong>mission brief</strong> here. Keep it short.</p>
+                </div>
+              </div>
+              <p class="field__hint" data-rte-count>18 words · 0 links</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Signature pad</h2><span class="mono dim">CANVAS</span></div>
+          <div class="panel__body">
+            <div class="c2-sig">
+              <canvas class="c2-sig__pad" width="720" height="200" data-sig role="application" aria-label="Signature drawing area"></canvas>
+              <div class="c2-sig__actions">
+                <span class="mono dim" data-sig-status>Awaiting signature</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-sig-clear><span class="ico" data-icon="refresh"></span>Clear</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Image cropper</h2><span class="mono dim">CANVAS</span></div>
+          <div class="panel__body">
+            <div class="c2-crop" data-crop>
+              <div class="c2-crop__stage" data-crop-stage>
+                <img src="assets/img/icon-512.png" alt="Crop source" data-crop-img>
+                <div class="c2-crop__frame" aria-hidden="true"></div>
+              </div>
+              <div class="c2-crop__controls">
+                <label class="c2-crop__row"><span>ZOOM</span><input type="range" min="100" max="250" value="100" data-crop-zoom></label>
+                <label class="c2-crop__row"><span>X</span><input type="range" min="-80" max="80" value="0" data-crop-x></label>
+                <label class="c2-crop__row"><span>Y</span><input type="range" min="-80" max="80" value="0" data-crop-y></label>
+                <button type="button" class="btn btn--primary btn--sm" data-crop-apply><span class="ico" data-icon="check"></span>Apply crop</button>
+                <img class="c2-crop__out" src="assets/img/icon-512.png" alt="Cropped result" data-crop-out hidden>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>Navigation and flows</h2><span class="eyebrow">02 / MOVE</span></div>
+
+      <section class="c2-grid">
+
+        <article class="panel c2-card" data-tour-target="tree">
+          <div class="panel__head"><h2 class="panel__title">Tree view</h2><span class="mono dim">ARIA TREE</span></div>
+          <div class="panel__body">
+            <ul class="c2-tree" role="tree" aria-label="Sector hierarchy" data-tree>
+              <li role="treeitem" aria-expanded="true">
+                <button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="chevron-down"></span><span class="ico" data-icon="folder"></span>SECTOR 01</button>
+                <ul role="group">
+                  <li role="treeitem">
+                    <button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="file"></span>Operators</button>
+                  </li>
+                  <li role="treeitem" aria-expanded="false">
+                    <button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="chevron-right"></span><span class="ico" data-icon="folder"></span>Archives</button>
+                    <ul role="group" hidden>
+                      <li role="treeitem"><button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="file"></span>2026-Q1</button></li>
+                      <li role="treeitem"><button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="file"></span>2026-Q2</button></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li role="treeitem" aria-expanded="true">
+                <button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="chevron-down"></span><span class="ico" data-icon="folder"></span>SECTOR 02</button>
+                <ul role="group">
+                  <li role="treeitem"><button type="button" class="c2-tree__row" data-tree-row><span class="ico" data-icon="file"></span>Manifest</button></li>
+                </ul>
+              </li>
+            </ul>
+            <p class="field__hint" data-tree-status>2 branches expanded</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Nested menu</h2><span class="mono dim">SUBMENU</span></div>
+          <div class="panel__body">
+            <div class="c2-menu" data-menu>
+              <button type="button" class="btn btn--ghost" data-menu-toggle aria-haspopup="true" aria-expanded="false" aria-controls="c2MenuPanel"><span class="ico" data-icon="more"></span>Actions<span class="ico" data-icon="chevron-down"></span></button>
+              <div class="c2-menu__panel" id="c2MenuPanel" role="menu" data-menu-panel hidden>
+                <button type="button" role="menuitem" data-menu-item="Duplicated dossier">Duplicate</button>
+                <button type="button" role="menuitem" data-menu-item="Exported as CSV">Export CSV</button>
+                <div class="c2-menu__sub" data-submenu>
+                  <button type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" data-submenu-toggle>Move to <span class="ico" data-icon="chevron-right"></span></button>
+                  <div class="c2-menu__panel c2-menu__panel--sub" role="menu" data-submenu-panel hidden>
+                    <button type="button" role="menuitem" data-menu-item="Moved to Sector 01">Sector 01</button>
+                    <button type="button" role="menuitem" data-menu-item="Moved to Sector 02">Sector 02</button>
+                    <button type="button" role="menuitem" data-menu-item="Moved to Archive">Archive</button>
+                  </div>
+                </div>
+                <button type="button" role="menuitem" data-menu-item="Dossier scheduled for purge">Delete</button>
+              </div>
+            </div>
+            <p class="field__hint">Arrow keys, Enter and Escape are supported.</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Wizard</h2><span class="mono dim">MULTI-STEP</span></div>
+          <div class="panel__body">
+            <div class="c2-wizard" data-wizard>
+              <div class="c2-wizard__bar" data-wizard-bar aria-hidden="true">
+                <span class="is-active"></span><span></span><span></span>
+              </div>
+              <div class="c2-wizard__step" data-wizard-step="1">
+                <h3>01 / IDENTITY</h3>
+                <div class="field">
+                  <label class="field__label" for="c2WizardName">OPERATOR CALLSIGN <span class="req">*</span></label>
+                  <input class="input" id="c2WizardName" type="text" placeholder="e.g. NIGHTJAR" data-wizard-name required>
+                  <p class="field__error" data-wizard-error hidden>Enter a callsign to continue.</p>
+                </div>
+              </div>
+              <div class="c2-wizard__step" data-wizard-step="2" hidden>
+                <h3>02 / CLEARANCE</h3>
+                <div class="field">
+                  <label class="field__label" for="c2WizardTier">TIER</label>
+                  <div class="select-wrap">
+                    <select class="select" id="c2WizardTier" data-wizard-tier>
+                      <option>LEVEL 3 · OPERATOR</option>
+                      <option>LEVEL 5 · SUPERVISOR</option>
+                      <option>LEVEL 9 · ROOT</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="c2-wizard__step" data-wizard-step="3" hidden>
+                <h3>03 / REVIEW</h3>
+                <p class="muted" data-wizard-summary>Callsign: —</p>
+              </div>
+              <div class="c2-wizard__foot">
+                <span class="mono dim" data-wizard-status aria-live="polite">Step 1 of 3</span>
+                <div class="row gap-8">
+                  <button type="button" class="btn btn--ghost btn--sm" data-wizard-prev disabled>Back</button>
+                  <button type="button" class="btn btn--primary btn--sm" data-wizard-next>Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Carousel</h2><span class="mono dim">SLIDES</span></div>
+          <div class="panel__body">
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div class="c2-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Sector highlights" tabindex="0">
+              <div class="c2-carousel__viewport">
+                <article class="c2-carousel__slide is-active" data-slide aria-roledescription="slide" aria-label="1 of 3">
+                  <p class="eyebrow eyebrow--accent">SIGNAL 01</p>
+                  <h3>Industrial grid</h3>
+                  <p>Hazard stripes, cut corners and a signal-yellow accent on near-black steel.</p>
+                </article>
+                <article class="c2-carousel__slide" data-slide aria-roledescription="slide" aria-label="2 of 3" hidden>
+                  <p class="eyebrow eyebrow--accent">SIGNAL 02</p>
+                  <h3>Operator first</h3>
+                  <p>Dense telemetry, keyboard paths and AA contrast in every theme.</p>
+                </article>
+                <article class="c2-carousel__slide" data-slide aria-roledescription="slide" aria-label="3 of 3" hidden>
+                  <p class="eyebrow eyebrow--accent">SIGNAL 03</p>
+                  <h3>Zero build</h3>
+                  <p>Plain HTML, CSS and JS. Open the file, ship the folder, keep the stack.</p>
+                </article>
+              </div>
+              <div class="c2-carousel__foot">
+                <button type="button" class="icon-btn" data-carousel-prev aria-label="Previous slide"><span class="ico" data-icon="chevron-left"></span></button>
+                <div class="c2-carousel__dots" data-carousel-dots></div>
+                <button type="button" class="icon-btn" data-carousel-next aria-label="Next slide"><span class="ico" data-icon="chevron-right"></span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>Overlays</h2><span class="eyebrow">03 / LAYERS</span></div>
+
+      <section class="c2-grid">
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Popover</h2><span class="mono dim">ANCHORED</span></div>
+          <div class="panel__body">
+            <div class="c2-pop" data-popover>
+              <button type="button" class="btn btn--ghost" data-popover-toggle aria-expanded="false" aria-controls="c2PopPanel">Show rules</button>
+              <div class="c2-pop__panel" id="c2PopPanel" role="dialog" aria-label="Engagement rules" data-popover-panel hidden>
+                <strong>ENGAGEMENT RULES</strong>
+                <p>Hold fire until the target crosses the inner perimeter. Civilian density above 12% aborts the run.</p>
+                <button type="button" class="btn btn--sm btn--ghost" data-popover-close>Close</button>
+              </div>
+            </div>
+            <p class="field__hint">Click outside or press Escape to dismiss.</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Context menu</h2><span class="mono dim">RIGHT CLICK</span></div>
+          <div class="panel__body">
+            <div class="c2-ctx-zone" tabindex="0" data-context-zone aria-label="Context menu target. Right click or press Shift F10.">
+              <span class="ico" data-icon="terminal"></span>
+              <p>Right-click this panel or press <kbd>Shift</kbd> + <kbd>F10</kbd>.</p>
+            </div>
+            <p class="field__hint" data-context-out>No action selected</p>
+            <div class="c2-ctx" role="menu" data-context-menu hidden>
+              <button type="button" role="menuitem" data-context-item="Inspect node">Inspect</button>
+              <button type="button" role="menuitem" data-context-item="Ping node">Ping</button>
+              <button type="button" role="menuitem" data-context-item="Node quarantined">Quarantine</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Bottom sheet</h2><span class="mono dim">MOBILE</span></div>
+          <div class="panel__body">
+            <button type="button" class="btn btn--ghost" data-sheet-open="c2Sheet"><span class="ico" data-icon="arrow-up"></span>Open sheet</button>
+            <p class="field__hint">Slides from the bottom edge on mobile.</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Lightbox</h2><span class="mono dim">GALLERY</span></div>
+          <div class="panel__body">
+            <div class="c2-thumbs">
+              <button type="button" class="c2-thumb" data-lightbox="0" aria-label="Open image 1"><img src="assets/img/og-cover.png" alt="Sector cover"></button>
+              <button type="button" class="c2-thumb" data-lightbox="1" aria-label="Open image 2"><img src="assets/img/icon-512.png" alt="Sector mark"></button>
+              <button type="button" class="c2-thumb" data-lightbox="2" aria-label="Open image 3"><img src="assets/img/icon-192.png" alt="Sector icon"></button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>Data tools</h2><span class="eyebrow">04 / DATA</span></div>
+
+      <section class="c2-grid">
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Tree table</h2><span class="mono dim">NESTED ROWS</span></div>
+          <div class="panel__body c2-table-body">
+            <table class="table c2-tree-table" data-tree-table>
+              <caption class="sr-only">Nested sector assets</caption>
+              <thead><tr><th scope="col">Asset</th><th scope="col">Operator</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr data-row-id="s1" data-level="1"><td><button type="button" class="c2-tree-toggle" data-tree-table-toggle aria-expanded="true" aria-label="Collapse SECTOR 01"><span class="ico" data-icon="chevron-down"></span></button>SECTOR 01</td><td>K. VOSS</td><td><span class="chip chip--ok">ONLINE</span></td></tr>
+                <tr data-parent="s1" data-level="2"><td><span class="c2-indent"></span>Relay A-7</td><td>M. OKADA</td><td><span class="chip chip--ok">ONLINE</span></td></tr>
+                <tr data-parent="s1" data-level="2"><td><span class="c2-indent"></span>Relay B-2</td><td>K. VOSS</td><td><span class="chip chip--warn">DEGRADED</span></td></tr>
+                <tr data-row-id="s2" data-level="1"><td><button type="button" class="c2-tree-toggle" data-tree-table-toggle aria-expanded="false" aria-label="Expand SECTOR 02"><span class="ico" data-icon="chevron-right"></span></button>SECTOR 02</td><td>R. SANTOS</td><td><span class="chip chip--ok">ONLINE</span></td></tr>
+                <tr data-parent="s2" data-level="2" hidden><td><span class="c2-indent"></span>Relay C-1</td><td>R. SANTOS</td><td><span class="chip chip--danger">OFFLINE</span></td></tr>
+                <tr data-parent="s2" data-level="2" hidden><td><span class="c2-indent"></span>Relay C-4</td><td>M. OKADA</td><td><span class="chip chip--ok">ONLINE</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Virtualized list</h2><span class="mono dim">1 000 ROWS</span></div>
+          <div class="panel__body">
+            <div class="c2-vlist" data-vlist tabindex="0" aria-label="Virtualized event list">
+              <div class="c2-vlist__spacer" data-vlist-spacer></div>
+              <div class="c2-vlist__window" data-vlist-window></div>
+            </div>
+            <p class="field__hint" data-vlist-status aria-live="polite">Showing rows 1–8 of 1000</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Infinite scroll</h2><span class="mono dim">LAZY LOAD</span></div>
+          <div class="panel__body">
+            <div class="c2-infinite" data-infinite tabindex="0" aria-label="Infinite event feed">
+              <div data-infinite-list></div>
+              <div class="c2-infinite__sentinel" data-infinite-sentinel>
+                <span class="c2-spinner c2-spinner--sm" aria-hidden="true"></span>
+                <span>Loading more…</span>
+              </div>
+            </div>
+            <p class="field__hint" data-infinite-status aria-live="polite">0 records loaded</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Inline edit</h2><span class="mono dim">CLICK A CELL</span></div>
+          <div class="panel__body c2-table-body">
+            <table class="table" data-inline-table>
+              <caption class="sr-only">Inline editable operators</caption>
+              <thead><tr><th scope="col">Operator</th><th scope="col">Sector</th><th scope="col">Clearance</th></tr></thead>
+              <tbody>
+                <tr><td>K. VOSS</td><td data-inline="SECTOR 01">SECTOR 01</td><td data-inline="LEVEL 5">LEVEL 5</td></tr>
+                <tr><td>M. OKADA</td><td data-inline="SECTOR 02">SECTOR 02</td><td data-inline="LEVEL 3">LEVEL 3</td></tr>
+                <tr><td>R. SANTOS</td><td data-inline="SECTOR 04">SECTOR 04</td><td data-inline="LEVEL 4">LEVEL 4</td></tr>
+              </tbody>
+            </table>
+            <p class="field__hint" data-inline-out>Enter to save · Escape to cancel</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Column resize</h2><span class="mono dim">DRAG HEADER EDGE</span></div>
+          <div class="panel__body c2-table-body">
+            <table class="table c2-resize-table" data-resize-table>
+              <caption class="sr-only">Resizable columns</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-col>Node<span class="c2-resize" data-col-resize aria-hidden="true"></span></th>
+                  <th scope="col" data-col>Load<span class="c2-resize" data-col-resize aria-hidden="true"></span></th>
+                  <th scope="col" data-col>Status<span class="c2-resize" data-col-resize aria-hidden="true"></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>RELAY-A7</td><td>62%</td><td>NOMINAL</td></tr>
+                <tr><td>RELAY-B2</td><td>88%</td><td>DEGRADED</td></tr>
+                <tr><td>RELAY-C1</td><td>41%</td><td>NOMINAL</td></tr>
+              </tbody>
+            </table>
+            <p class="field__hint" data-resize-out>Drag the right edge of a header to resize.</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Row grouping</h2><span class="mono dim">GROUPBY</span></div>
+          <div class="panel__body c2-table-body">
+            <table class="table" data-group-table>
+              <caption class="sr-only">Rows grouped by status</caption>
+              <thead><tr><th scope="col">Operator</th><th scope="col">Relay</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr class="c2-group-head" data-group-head="online"><td colspan="3"><button type="button" data-group-toggle aria-expanded="true"><span class="ico" data-icon="chevron-down"></span>ONLINE · 2</button></td></tr>
+                <tr data-group="online"><td>K. VOSS</td><td>RELAY-A7</td><td>ONLINE</td></tr>
+                <tr data-group="online"><td>M. OKADA</td><td>RELAY-B2</td><td>ONLINE</td></tr>
+                <tr class="c2-group-head" data-group-head="degraded"><td colspan="3"><button type="button" data-group-toggle aria-expanded="true"><span class="ico" data-icon="chevron-down"></span>DEGRADED · 1</button></td></tr>
+                <tr data-group="degraded"><td>R. SANTOS</td><td>RELAY-C1</td><td>DEGRADED</td></tr>
+                <tr class="c2-group-head" data-group-head="offline"><td colspan="3"><button type="button" data-group-toggle aria-expanded="false"><span class="ico" data-icon="chevron-right"></span>OFFLINE · 1</button></td></tr>
+                <tr data-group="offline" hidden><td>J. REYES</td><td>RELAY-D3</td><td>OFFLINE</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide" data-tour-target="filters">
+          <div class="panel__head"><h2 class="panel__title">Filter builder</h2><span class="mono dim">CONDITIONS</span></div>
+          <div class="panel__body">
+            <div class="c2-filters" data-filters>
+              <div data-filter-rows></div>
+              <div class="row gap-8 mt-12">
+                <button type="button" class="btn btn--ghost btn--sm" data-filter-add><span class="ico" data-icon="plus"></span>Add condition</button>
+                <button type="button" class="btn btn--sm btn--primary" data-filter-apply>Apply</button>
+              </div>
+              <pre class="c2-code" data-filter-query>[]</pre>
+              <p class="field__hint" data-filter-count>5 of 5 records match</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Resizable split panes</h2><span class="mono dim">DRAG DIVIDER</span></div>
+          <div class="panel__body">
+            <div class="c2-split" data-split>
+              <div class="c2-split__pane"><strong>LEFT / QUEUE</strong><p class="muted">Drag the divider or focus it and use arrow keys.</p></div>
+              <div class="c2-split__handle" role="separator" aria-orientation="vertical" aria-label="Resize panes" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50" tabindex="0" data-split-handle></div>
+              <div class="c2-split__pane"><strong>RIGHT / DETAIL</strong><p class="muted">The split ratio is applied with CSS variables.</p></div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>System and extras</h2><span class="eyebrow">05 / SYSTEM</span></div>
+
+      <section class="c2-grid">
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Spinner</h2><span class="mono dim">LOADING</span></div>
+          <div class="panel__body">
+            <div class="c2-spinners">
+              <span class="c2-spinner c2-spinner--sm" role="status" aria-label="Loading small"></span>
+              <span class="c2-spinner" role="status" aria-label="Loading medium"></span>
+              <span class="c2-spinner c2-spinner--lg" role="status" aria-label="Loading large"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Onboarding tour</h2><span class="mono dim">COACH MARKS</span></div>
+          <div class="panel__body">
+            <p class="muted">Highlights real components on this page: combobox, tree and filter builder.</p>
+            <button type="button" class="btn btn--primary btn--sm mt-12" data-tour-start2><span class="ico" data-icon="target"></span>Start guided tour</button>
+            <p class="field__hint" data-tour-status>Not started</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Cookie consent</h2><span class="mono dim">BANNER</span></div>
+          <div class="panel__body">
+            <p class="muted">A local, dismissible consent banner. The choice is stored in localStorage and never sent anywhere.</p>
+            <button type="button" class="btn btn--ghost btn--sm mt-12" data-cookie-reset>Reset choice</button>
+            <p class="field__hint" data-cookie-out>No choice stored</p>
+          </div>
+        </article>
+
+        <article class="panel c2-card">
+          <div class="panel__head"><h2 class="panel__title">Chat widget</h2><span class="mono dim">SUPPORT</span></div>
+          <div class="panel__body">
+            <p class="muted">Floating support chat with unread badge and local echo. No backend or external service.</p>
+            <button type="button" class="btn btn--ghost btn--sm mt-12" data-chat-open>Open chat</button>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title" id="c2CommentsTitle">Comment thread</h2><span class="mono dim">DISCUSSION</span></div>
+          <div class="panel__body">
+            <ol class="c2-comments" data-comment-list>
+              <li class="c2-comment">
+                <span class="c2-comment__avatar" aria-hidden="true">KV</span>
+                <div><strong>K. VOSS <span class="mono dim">2 MIN AGO</span></strong><p>Perimeter sensors are back online. Recommend a second sweep at 04:00.</p></div>
+              </li>
+              <li class="c2-comment">
+                <span class="c2-comment__avatar" aria-hidden="true">MO</span>
+                <div><strong>M. OKADA <span class="mono dim">1 MIN AGO</span></strong><p>Copy. Relay B-2 is still degraded; I will keep the fallback route warm.</p></div>
+              </li>
+            </ol>
+            <form class="c2-comment-form" data-comment-form>
+              <label class="sr-only" for="c2CommentInput">Add a comment</label>
+              <textarea class="textarea" id="c2CommentInput" rows="2" placeholder="Add a comment…" data-comment-input></textarea>
+              <button type="submit" class="btn btn--primary btn--sm"><span class="ico" data-icon="send"></span>Post</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Sector map</h2><span class="mono dim">PAN / ZOOM</span></div>
+          <div class="panel__body">
+            <div class="c2-map" data-map role="application" aria-label="Sector map">
+              <div class="c2-map__canvas" data-map-canvas>
+                <span class="c2-map__grid" aria-hidden="true"></span>
+                <button type="button" class="c2-map__marker" data-map-marker="RELAY A-7" data-var="--x:30%;--y:38%" aria-label="Relay A-7"><span class="ico" data-icon="pin"></span></button>
+                <button type="button" class="c2-map__marker" data-map-marker="RELAY B-2" data-var="--x:62%;--y:26%" aria-label="Relay B-2"><span class="ico" data-icon="pin"></span></button>
+                <button type="button" class="c2-map__marker" data-map-marker="HQ" data-var="--x:48%;--y:68%" aria-label="Headquarters"><span class="ico" data-icon="target"></span></button>
+              </div>
+              <div class="c2-map__tools">
+                <button type="button" class="icon-btn" data-map-zoom="1" aria-label="Zoom in"><span class="ico" data-icon="plus"></span></button>
+                <button type="button" class="icon-btn" data-map-zoom="-1" aria-label="Zoom out"><span class="ico" data-icon="minus"></span></button>
+                <button type="button" class="icon-btn" data-map-reset aria-label="Reset map"><span class="ico" data-icon="refresh"></span></button>
+              </div>
+              <p class="c2-map__status" data-map-status>Drag to pan. Select a marker.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel c2-card c2-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Media players</h2><span class="mono dim">AUDIO + CANVAS FEED</span></div>
+          <div class="panel__body">
+            <div class="c2-media">
+              <div class="c2-media__block">
+                <p class="demo-label">LOCAL AUDIO</p>
+                <audio controls preload="none" data-audio>
+                  <source src="assets/media/sector-ping.wav" type="audio/wav">
+                  Your browser does not support audio playback.
+                </audio>
+              </div>
+              <div class="c2-media__block">
+                <p class="demo-label">CANVAS FEED PLAYER</p>
+                <canvas class="c2-feed" width="640" height="180" data-feed role="img" aria-label="Animated signal feed"></canvas>
+                <div class="c2-feed__controls">
+                  <button type="button" class="btn btn--ghost btn--sm" data-feed-toggle aria-pressed="false"><span class="ico" data-icon="play"></span>Play</button>
+                  <label class="c2-feed__seek"><span class="sr-only">Feed position</span><input type="range" min="0" max="100" value="0" data-feed-seek></label>
+                  <output data-feed-time>0%</output>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <sector-footer></sector-footer>
+
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<div class="c2-sheet" id="c2Sheet" data-sheet hidden>
+  <div class="c2-sheet__backdrop" data-sheet-close></div>
+  <section class="c2-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="c2SheetTitle" tabindex="-1">
+    <div class="c2-sheet__head">
+      <h2 id="c2SheetTitle">Quick actions</h2>
+      <button type="button" class="icon-btn" data-sheet-close aria-label="Close sheet"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <p class="muted">A bottom sheet for mobile-first action menus. Escape or the backdrop closes it.</p>
+    <div class="c2-sheet__actions">
+      <button type="button" class="btn btn--primary" data-sheet-action="Deployment queued">Deploy</button>
+      <button type="button" class="btn btn--ghost" data-sheet-action="Dossier archived">Archive</button>
+    </div>
+  </section>
+</div>
+
+<div class="c2-lightbox" data-lightbox-root hidden>
+  <div class="c2-lightbox__backdrop" data-lightbox-close></div>
+  <figure class="c2-lightbox__figure" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <img data-lightbox-img src="assets/img/og-cover.png" alt="">
+    <div class="c2-lightbox__nav">
+      <button type="button" class="icon-btn" data-lightbox-prev aria-label="Previous image"><span class="ico" data-icon="chevron-left"></span></button>
+      <button type="button" class="icon-btn" data-lightbox-next aria-label="Next image"><span class="ico" data-icon="chevron-right"></span></button>
+      <button type="button" class="icon-btn" data-lightbox-close aria-label="Close viewer"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <figcaption data-lightbox-cap>—</figcaption>
+  </figure>
+</div>
+
+<div class="c2-tour" data-tour hidden>
+  <div class="c2-tour__card" role="dialog" aria-modal="true" aria-labelledby="c2TourTitle" tabindex="-1">
+    <p class="eyebrow eyebrow--accent" data-tour-step>STEP 1 / 3</p>
+    <h2 id="c2TourTitle" data-tour-title>Searchable select</h2>
+    <p class="muted" data-tour-text>Type to filter operators, then use arrow keys and Enter.</p>
+    <div class="row gap-8 mt-12">
+      <button type="button" class="btn btn--ghost btn--sm" data-tour-skip>Skip</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-tour-prev disabled>Back</button>
+      <button type="button" class="btn btn--primary btn--sm" data-tour-next>Next</button>
+    </div>
+  </div>
+</div>
+
+<aside class="c2-cookie" aria-label="Cookie notice" data-cookie hidden>
+  <p><strong>COOKIE NOTICE.</strong> This demo stores preferences locally. No analytics, no tracking.</p>
+  <div class="row gap-8">
+    <button type="button" class="btn btn--ghost btn--sm" data-cookie-decline>Decline</button>
+    <button type="button" class="btn btn--primary btn--sm" data-cookie-accept>Accept</button>
+  </div>
+</aside>
+
+<button type="button" class="c2-chat-toggle" data-chat-toggle aria-expanded="false" aria-controls="c2Chat" aria-label="Open support chat">
+  <span class="ico" data-icon="mail"></span>
+  <span class="c2-chat-toggle__badge" data-chat-badge hidden>1</span>
+</button>
+
+<section class="c2-chat" id="c2Chat" data-chat hidden aria-label="Support chat">
+  <header class="c2-chat__head">
+    <div><strong>SUPPORT CHANNEL</strong><span class="mono dim">LOCAL DEMO</span></div>
+    <button type="button" class="icon-btn" data-chat-close aria-label="Close chat"><span class="ico" data-icon="close"></span></button>
+  </header>
+  <div class="c2-chat__log" data-chat-log aria-live="polite">
+    <div class="c2-chat__msg c2-chat__msg--bot"><span>Operator support online. How can we help?</span></div>
+  </div>
+  <form class="c2-chat__form" data-chat-form>
+    <label class="sr-only" for="c2ChatInput">Message</label>
+    <input class="input" id="c2ChatInput" type="text" autocomplete="off" placeholder="Type a message…" data-chat-input>
+    <button type="submit" class="btn btn--primary btn--sm" aria-label="Send message"><span class="ico" data-icon="send"></span></button>
+  </form>
+</section>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+<script src="assets/js/components-2.js" defer></script>
+</body>
+</html>

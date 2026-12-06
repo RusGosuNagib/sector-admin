@@ -12,7 +12,8 @@ test.describe("local font loading", () => {
     await page.goto("/index.html", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
 
-    const external = requests.filter((url) => !url.startsWith("http://127.0.0.1:4173"));
+    const origin = new URL(page.url()).origin;
+    const external = requests.filter((url) => !url.startsWith(origin));
     expect(external).toEqual([]);
     expect(failures).toEqual([]);
 
@@ -81,7 +82,11 @@ test.describe("local font loading", () => {
   });
 
   test("renders the same fonts with external requests blocked", async ({ page }) => {
-    await page.route(/^https?:\/\/(?!127\.0\.0\.1:4173)/, (route) => route.abort());
+    await page.route(/^https?:\/\//, (route) => {
+      const url = new URL(route.request().url());
+      if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
+      return route.abort();
+    });
 
     await page.goto("/index.html", { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);

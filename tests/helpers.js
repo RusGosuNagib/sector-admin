@@ -6,6 +6,7 @@ export const pages = [
   "notifications.html",
   "forms.html",
   "components.html",
+  "components-2.html",
   "elements.html",
   "profile.html",
   "users.html",

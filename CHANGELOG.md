@@ -39,6 +39,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - WCAG 2.2 audit notes, performance budgets and release documentation.
 - Release version check, npm package preparation, provenance and CDN docs.
 - Human-readable page index and link coverage test for every shipped page.
+- Components 2 lab: combobox, tags, date range, wizard, trees, overlays, data tools, map and canvas player.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

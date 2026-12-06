@@ -1,5 +1,5 @@
 /* Sector UI service worker: offline shell + stale-while-revalidate assets. */
-const VERSION = "sector-v1";
+const VERSION = "sector-v2";
 const SHELL = [
   "offline.html",
   "index.html",
@@ -10,6 +10,7 @@ const SHELL = [
   "assets/css/forms.css",
   "assets/css/overlays.css",
   "assets/css/pages.css",
+  "assets/css/components-2.css",
   "assets/css/tables.css",
   "assets/css/themes.css",
   "assets/css/print.css",
@@ -24,6 +25,7 @@ const SHELL = [
   "assets/js/shell.js",
   "assets/js/app.js",
   "assets/js/pages.js",
+  "assets/js/components-2.js",
   "assets/js/charts.js",
   "assets/js/components.js",
   "assets/fonts/chakra-petch-400.woff2",
