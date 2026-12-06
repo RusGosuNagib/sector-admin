@@ -17,7 +17,11 @@
     "lint:css": "stylelint \"assets/css/*.css\"",
     "lint:js": "eslint \"assets/js/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
     "lint:content": "node scripts/check-content.mjs",
-    "security:check": "node scripts/security-check.mjs"
+    "security:check": "node scripts/security-check.mjs",
+    "perf:check": "node scripts/check-budgets.mjs",
+    "release:check": "node scripts/check-version.mjs",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm test && npm run lint && npm run build"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -45,9 +49,34 @@
   "files": [
     "*.html",
     "assets/**",
+    "docs/**",
+    "examples/**",
+    "brand.json",
+    "manifest.webmanifest",
+    "robots.txt",
+    "sitemap.xml",
+    "_headers",
+    "vercel.json",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md"
+  ],
+  "homepage": "https://sector-ui.example",
+  "bugs": {
+    "url": "https://sector-ui.example/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    "./css/*": "./assets/css/*",
+    "./js/*": "./assets/js/*",
+    "./fonts/*": "./assets/fonts/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
   ]
 }

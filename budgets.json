@@ -1,0 +1,7 @@
+{
+  "cssBytes": 500000,
+  "jsBytes": 500000,
+  "distBytes": 2500000,
+  "htmlPages": 40,
+  "lighthouse": { "performance": 95, "accessibility": 95 }
+}

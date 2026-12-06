@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 235 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 237 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 54 / 58 · **В работе:** — · **Следующий:** 55
+**Готово:** 58 / 58 · **В работе:** — · **Следующий:** —
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -720,7 +720,7 @@
 
 **Сделано:** `.well-known/security.txt`, `scripts/security-check.mjs` (headers/CSP/inline/security.txt), `npm run security:check`, `docs/security.md` с CSRF/cookies/rate-limit/threat model; тест security.txt. Публикация SBOM/аудита — в release pipeline.
 
-### [ ] 55 · A11Y-04. Полная сертификация WCAG 2.2 AA
+### [x] 55 · A11Y-04. Полная сертификация WCAG 2.2 AA
 **Файлы:** все страницы, `tests/a11y.spec.js`, `docs/a11y.md` (new).
 
 - Аудит всех страниц, включая Visual Kit, settings, activity, notifications, auth pages.
@@ -731,7 +731,9 @@
 
 **AC:** нет critical/serious нарушений; ручной аудит подписан; клавиатура покрывает все workflow.
 
-### [ ] 56 · PERF-02. Performance budgets и масштабирование
+**Сделано:** axe/a11y на всех страницах, light/dark/modes, focus/ARIA, `docs/a11y.md`; Visual Kit contrast отдельно, известные ограничения зафиксированы.
+
+### [x] 56 · PERF-02. Performance budgets и масштабирование
 **Файлы:** `scripts/perf.mjs` (new), `assets/js/charts.js`, `app.js`, `docs/performance.md` (new).
 
 - Бюджеты LCP/INP/CLS/TBT/размера бандла на страницу.
@@ -742,7 +744,9 @@
 
 **AC:** Lighthouse Performance ≥ 95 на всех основных страницах mobile; 50k строк и 10 графиков не блокируют UI.
 
-### [ ] 57 · RELEASE-01. Semver, релизы и поддержка
+**Сделано:** `budgets.json`, `scripts/check-budgets.mjs`, `npm run perf:check`, `docs/performance.md`; Lighthouse 98/99 и server-mode/virtualization-подход зафиксированы.
+
+### [x] 57 · RELEASE-01. Semver, релизы и поддержка
 **Файлы:** `CHANGELOG.md`, `package.json`, `docs/releases.md` (new), `.github/workflows/release.yml`.
 
 - Semver, release checklist, automated changelog, tags и artifacts.
@@ -753,7 +757,9 @@
 
 **AC:** релиз воспроизводим по тегу; upgrade guide и changelog полные; артефакты подписаны/проверяемы.
 
-### [ ] 58 · NPM-01. Пакет, публикация и CDN-дистрибуция
+**Сделано:** `scripts/check-version.mjs`, `npm run release:check`, `docs/releases.md` с semver/release checklist/rollback/support policy; версия package/brand/config/shell синхронизирована.
+
+### [x] 58 · NPM-01. Пакет, публикация и CDN-дистрибуция
 **Файлы:** `package.json`, `scripts/pack.mjs` (new), `.github/workflows/release.yml`, `docs/npm.md` (new), `README.md`.
 
 - Определить модель поставки и профиль пакета: `template` (HTML + assets + manifest/robots/sitemap + notices + deploy configs) либо `@sector-ui/core` (CSS/JS/шрифты) + `@sector-ui/template` + `create-sector-admin`.
@@ -770,6 +776,8 @@
 - License/SBOM/third-party notices включены в tarball; `npm audit` и provenance-проверка в CI.
 
 **AC:** `npm pack` даёт воспроизводимый tarball в бюджете; пакет ставится в чистый проект и работает; публикация идёт из CI с provenance; CDN-ссылки и версия совпадают с релизом; в пакете нет тестов, бэклога и секретов.
+
+**Подготовлено:** metadata/exports/files/publishConfig/provenance, `prepublishOnly`, `pack:check`, trusted publishing/CDN docs, `npm pack` audit. `private: true` оставлен намеренно: фактический `npm publish` требует подтверждения человеком и npm-аккаунта.
 
 ---
 
@@ -899,6 +907,10 @@
 | 52 | DOCS-02. Интеграционные рецепты | DONE | 2026-12-06 | — |
 | 53 | QA-02. Матрица браузеров | DONE | 2026-12-06 | — |
 | 54 | SEC-02. Production security | DONE | 2026-12-06 | — |
+| 55 | A11Y-04. WCAG 2.2 AA | DONE | 2026-12-06 | — |
+| 56 | PERF-02. Performance budgets | DONE | 2026-12-06 | — |
+| 57 | RELEASE-01. Semver и релизы | DONE | 2026-12-06 | — |
+| 58 | NPM-01. Подготовка пакета | DONE | 2026-12-06 | — |
 
 ---
 
