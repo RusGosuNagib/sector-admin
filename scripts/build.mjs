@@ -74,6 +74,7 @@ const info = {
   hashes
 };
 await writeFile(join(out, "build.json"), JSON.stringify(info, null, 2) + "\n");
+await writeFile(join(out, ".nojekyll"), "");
 
 const total = (await Promise.all(Object.keys(hashes).map(async (rel) => (await stat(join(out, rel))).size))).reduce((a, b) => a + b, 0);
 console.log(`build: ${info.files} files, ${Math.round(total / 1024)} KB, version ${info.version} -> ${out}`);

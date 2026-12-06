@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sector-ui.example/sitemap.xml
+Sitemap: https://rusgosunagib.github.io/sector-admin/sitemap.xml

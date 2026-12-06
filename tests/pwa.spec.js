@@ -64,13 +64,13 @@ test.describe("social preview and install metadata", () => {
 
   test("ships robots and sitemap for the demo domain", async ({ request }) => {
     const robots = await (await request.get("/robots.txt")).text();
-    expect(robots).toContain("Sitemap: https://sector-ui.example/sitemap.xml");
+    expect(robots).toContain("Sitemap: https://rusgosunagib.github.io/sector-admin/sitemap.xml");
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const urls = sitemap.match(/<loc>/g) || [];
     expect(urls).toHaveLength(28);
-    expect(sitemap).toContain("https://sector-ui.example/settings.html");
-    expect(sitemap).toContain("https://sector-ui.example/notifications.html");
+    expect(sitemap).toContain("https://rusgosunagib.github.io/sector-admin/settings.html");
+    expect(sitemap).toContain("https://rusgosunagib.github.io/sector-admin/notifications.html");
   });
 
   test("ships a service worker and an offline fallback", async ({ page, request }) => {

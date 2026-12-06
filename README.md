@@ -1,5 +1,7 @@
 # Sector UI — Sector Admin
 
+**Live demo:** <https://rusgosunagib.github.io/sector-admin/>
+
 Индустриальный киберпанк-шаблон админки на чистом HTML / CSS / JS. Вдохновлён классическими admin-шаблонами, но с собственной визуальной системой: жёлтый сигнальный акцент на почти чёрном фоне, срезанные углы, hazard-полосы, сетка, сканлайны, HUD-элементы и моноширинные подписи.
 
 **Zero-build рантайм.** Шаблон не требует сборки; `devDependencies` используются только для тестов и линтеров. Внешних запросов нет: шрифты и иконки лежат в репозитории, страницы работают офлайн.
@@ -122,6 +124,7 @@
 │   ├── security.md
 │   ├── a11y.md
 │   ├── performance.md
+│   ├── github-pages.md
 │   ├── releases.md
 │   └── npm.md
 ├── examples/
@@ -258,7 +261,7 @@ npm run release:check  # version sync
 npm run pack:check     # npm tarball preview
 ```
 
-CI находится в `.github/workflows/ci.yml`: install → lint → Playwright Chromium → tests. Dev-сервер отдаёт gzip и security headers; Lighthouse на dashboard/login: Performance 98/99, Accessibility 100.
+CI находится в `.github/workflows/ci.yml`: install → lint → Playwright Chromium → tests. Публикация — через ветку `gh-pages` (см. `docs/github-pages.md`), без deploy Actions. Dev-сервер отдаёт gzip и security headers; Lighthouse на dashboard/login: Performance 98/99, Accessibility 100.
 
 ## Что уже работает
 
