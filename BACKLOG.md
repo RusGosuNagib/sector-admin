@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 226 Playwright-тестов, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 233 Playwright-теста, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 47 / 58 · **В работе:** — · **Следующий:** 48
+**Готово:** 50 / 58 · **В работе:** — · **Следующий:** 51
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -628,7 +628,7 @@
 
 ## P6 — Quality, distribution, operations
 
-### [ ] 48 · REALTIME-01. SSE/WebSocket транспорт
+### [x] 48 · REALTIME-01. SSE/WebSocket транспорт
 **Файлы:** `assets/js/realtime.js` (new), `assets/js/app.js`, `index.html`.
 
 - SSE/WebSocket adapter, heartbeat, reconnect с exponential backoff.
@@ -639,7 +639,9 @@
 
 **AC:** после обрыва соединение восстанавливается без дублей; скрытая вкладка не тратит ресурсы; polling-fallback работает.
 
-### [ ] 49 · PWA-01. Service worker и offline shell
+**Сделано:** `assets/js/realtime.js` с SSE/WebSocket/poll, backoff, dedupe, pause/resume, visibility и событиями; `docs/realtime.md`; 2 теста.
+
+### [x] 49 · PWA-01. Service worker и offline shell
 **Файлы:** `sw.js` (new), `manifest.webmanifest`, `assets/js/app.js`, `offline.html` (new).
 
 - Precache shell/шрифтов/иконок, versioned cache, cleanup.
@@ -650,7 +652,9 @@
 
 **AC:** навигация работает офлайн; обновление не ломает текущую сессию; приватные данные не попадают в cache.
 
-### [ ] 50 · OBS-01. Ошибки, offline и наблюдаемость
+**Сделано:** `sw.js` с версионированным cache, precache shell, network-first navigation, stale-while-revalidate assets и cleanup; `offline.html`; регистрация в app.js; service workers заблокированы в тестах; `docs/pwa.md`; 1 новый тест.
+
+### [x] 50 · OBS-01. Ошибки, offline и наблюдаемость
 **Файлы:** `assets/js/app.js`, `assets/js/api.js`, `docs/observability.md` (new).
 
 - Единая таксономия ошибок и user-facing сообщения.
@@ -660,6 +664,8 @@
 - Privacy: не отправлять PII/токены.
 
 **AC:** любая сетевая/JS-ошибка даёт actionable UI; console остаётся чистым; reporting отключаем конфигом.
+
+**Сделано:** `assets/js/observability.js` с sanitized reports, breadcrumbs, dedupe/sampling, reporter/endpoint, перехватом window/API ошибок; `docs/observability.md`; 2 теста.
 
 ### [ ] 51 · BUILD-01. Production-сборка и дистрибуция
 **Файлы:** `scripts/build.mjs` (new), `package.json`, `dist/`, `docs/distribution.md` (new).
@@ -878,6 +884,9 @@
 | 45 | MAIL-01. Почта | DONE | 2026-12-06 | — |
 | 46 | BOARD-01. Kanban и файлы | DONE | 2026-12-06 | — |
 | 47 | PAGE-02. Auth/error page pack | DONE | 2026-12-06 | — |
+| 48 | REALTIME-01. SSE/WebSocket | DONE | 2026-12-06 | — |
+| 49 | PWA-01. Service worker | DONE | 2026-12-06 | — |
+| 50 | OBS-01. Наблюдаемость | DONE | 2026-12-06 | — |
 
 ---
 

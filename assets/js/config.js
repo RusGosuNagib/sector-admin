@@ -18,6 +18,15 @@ window.SECTOR_CONFIG = Object.assign({
   apiBase: "", // same-origin by default; update CSP connect-src for a remote API
   apiTimeout: 15000,
   apiRetries: 2,
+  observability: {
+    enabled: false,
+    endpoint: "",
+    sampleRate: 1
+  },
+  realtime: {
+    transport: "poll", // poll | sse | websocket
+    interval: 5000
+  },
   search: {
     enabled: false, // set true after wiring the endpoint
     endpoint: "/api/search",

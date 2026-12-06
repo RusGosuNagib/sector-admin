@@ -29,6 +29,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Secure mail inbox with folders, search, threads, compose and local persistence.
 - Kanban board with drag/keyboard moves and a demo file manager.
 - Register/forgot/reset/lock, 500 and blank starter pages.
+- Realtime SSE/WebSocket/poll transport with reconnect, dedupe and visibility pause.
+- Service worker with offline page, versioned cache and stale-while-revalidate assets.
+- Sanitized observability hooks with breadcrumbs, sampling and optional collector endpoint.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

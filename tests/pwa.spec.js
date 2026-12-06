@@ -68,9 +68,20 @@ test.describe("social preview and install metadata", () => {
 
     const sitemap = await (await request.get("/sitemap.xml")).text();
     const urls = sitemap.match(/<loc>/g) || [];
-    expect(urls).toHaveLength(26);
+    expect(urls).toHaveLength(27);
     expect(sitemap).toContain("https://sector-ui.example/settings.html");
     expect(sitemap).toContain("https://sector-ui.example/notifications.html");
+  });
+
+  test("ships a service worker and an offline fallback", async ({ page, request }) => {
+    const sw = await (await request.get("/sw.js")).text();
+    expect(sw).toContain("sector-v1");
+    expect(sw).toContain("offline.html");
+    expect(sw).toContain("fetch(request)");
+
+    await page.goto("/offline.html", { waitUntil: "networkidle" });
+    await expect(page.locator("h1")).toHaveText("Signal temporarily lost");
+    await expect(page.locator('a[href="index.html"]').first()).toBeVisible();
   });
 
   test("the generated PNG files have the expected dimensions", async () => {

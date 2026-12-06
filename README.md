@@ -40,6 +40,7 @@
 | `404.html` | Страница ошибки с glitch-эффектом |
 | `register.html` / `forgot.html` / `reset.html` / `lock.html` | Auth pack |
 | `500.html` / `blank.html` | Error/blank starter |
+| `offline.html` | PWA offline fallback |
 
 ## Структура
 
@@ -78,7 +79,10 @@
 │   ├── calendar.md
 │   ├── mail.md
 │   ├── board-files.md
-│   └── auth-pages.md
+│   ├── auth-pages.md
+│   ├── realtime.md
+│   ├── pwa.md
+│   └── observability.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -110,6 +114,8 @@
 │   ├── mail.spec.js
 │   ├── board.spec.js
 │   ├── auth-pages.spec.js
+│   ├── realtime.spec.js
+│   ├── observability.spec.js
 │   ├── table.spec.js
 │   ├── forms.spec.js
 │   ├── charts.spec.js
@@ -199,7 +205,7 @@ python3 -m http.server 8080
 ```bash
 npm install
 npm run serve      # http://127.0.0.1:4173
-npm test           # 226 Playwright-тестов
+npm test           # 233 Playwright-теста
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 ```
@@ -224,7 +230,7 @@ CI находится в `.github/workflows/ci.yml`: install → lint → Playwr
 - **API-слой**: `Sector.api` с envelope `{data,meta,requestId}`, retry/backoff, timeout/abort, auth-token и событиями 401/403/429; `SectorData.connect()` для ресурсных endpoint’ов.
 - **Auth/RBAC**: опциональные сессии, роли admin/supervisor/operator/viewer, page guard, скрытие действий, CSRF и session expiry; по умолчанию выключено для демо.
 - **Real-time demo**: обновление KPI и throughput series, pause/resume, остановка при скрытой вкладке.
-- **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt и sitemap.xml.
+- **Печать и PWA**: print.css, OG/Twitter, manifest, иконки, robots.txt, sitemap, service worker и offline fallback.
 - **Темы**: system/dark/light, white-label `brand.json`, token API, генерация OG/иконок/manifest и проверка light-контраста.
 - **Эксперименты**: view transitions, container queries, optional data Web Components и кастомный accent с проверкой контраста.
 - **Иконки**: SVG-спрайт в `assets/js/icons.js`, без иконочных шрифтов и CDN.
@@ -315,6 +321,8 @@ Sector.api.get/post/patch/configure        // API-клиент
 Sector.auth.login / logout / can / guard  // сессии и RBAC
 Sector.mount / unmount                    // динамические блоки
 Sector.charts.init / destroy              // графики
+Sector.realtime.connect / pause / resume  // SSE/WS/poll
+Sector.observe.capture / breadcrumb        // error reporting
 SectorData.connect("/api")               // ресурсная загрузка
 SectorData.load("/api/dashboard")        // единый payload/envelope
 Sector.live.tick / start / stop         // demo telemetry

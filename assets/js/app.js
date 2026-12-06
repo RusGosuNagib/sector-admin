@@ -3008,6 +3008,10 @@
     initForms();
     initSearch();
     initNotifications();
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline shell unavailable */ });
+    }
+
     if (window.matchMedia) {
       var scheme = window.matchMedia("(prefers-color-scheme: light)");
       if (scheme.addEventListener) {

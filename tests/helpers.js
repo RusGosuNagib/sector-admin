@@ -22,6 +22,7 @@ export const pages = [
   "lock.html",
   "500.html",
   "blank.html",
+  "offline.html",
   "settings.html",
   "login.html",
   "404.html"
