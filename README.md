@@ -83,7 +83,8 @@
 │   ├── realtime.md
 │   ├── pwa.md
 │   ├── observability.md
-│   └── distribution.md
+│   ├── distribution.md
+│   └── integrations.md
 ├── examples/
 │   └── api/
 ├── package.json
