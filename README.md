@@ -17,23 +17,26 @@
   <img src="docs/screenshots/forms.jpg" width="49%" alt="Operator intake form">
 </p>
 <p align="center">
+  <img src="docs/screenshots/activity.jpg" width="49%" alt="Activity feed">
   <img src="docs/screenshots/users.jpg" width="49%" alt="Users and roles">
+</p>
+<p align="center">
   <img src="docs/screenshots/billing.jpg" width="49%" alt="Billing and invoices">
-</p>
-<p align="center">
   <img src="docs/screenshots/calendar.jpg" width="49%" alt="Operations calendar">
+</p>
+<p align="center">
   <img src="docs/screenshots/mail.jpg" width="49%" alt="Secure mail">
-</p>
-<p align="center">
   <img src="docs/screenshots/board.jpg" width="49%" alt="Task board">
+</p>
+<p align="center">
   <img src="docs/screenshots/files.jpg" width="49%" alt="File storage">
-</p>
-<p align="center">
   <img src="docs/screenshots/visual-kit.jpg" width="49%" alt="Visual Kit">
-  <img src="docs/screenshots/page-index.jpg" width="49%" alt="Page index">
 </p>
 <p align="center">
+  <img src="docs/screenshots/page-index.jpg" width="49%" alt="Page index">
   <img src="docs/screenshots/settings-light.jpg" width="49%" alt="Light theme settings">
+</p>
+<p align="center">
   <img src="docs/screenshots/dashboard-mobile.jpg" width="24%" alt="Mobile dashboard">
 </p>
 
@@ -252,7 +255,7 @@ python3 -m http.server 8080
 npm install
 npm run build      # dist/ + build.json
 npm run serve      # http://127.0.0.1:4173
-npm test           # 240 Playwright-тестов
+npm test           # 241 Playwright-тест
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 npm run security:check # CSP, headers, security.txt
