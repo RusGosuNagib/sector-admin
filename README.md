@@ -2,9 +2,11 @@
 
 **Live demo:** <https://rusgosunagib.github.io/sector-admin/>
 
-Индустриальный киберпанк-шаблон админки на чистом HTML / CSS / JS. Вдохновлён классическими admin-шаблонами, но с собственной визуальной системой: жёлтый сигнальный акцент на почти чёрном фоне, срезанные углы, hazard-полосы, сетка, сканлайны, HUD-элементы и моноширинные подписи.
+Индустриальный киберпанк-шаблон админки на **vanilla HTML / CSS / JS** — без React/Vue/Svelte, без CSS-фреймворков, без сборщика и без runtime-зависимостей. Вдохновлён классическими admin-шаблонами, но с собственной визуальной системой: жёлтый сигнальный акцент на почти чёрном фоне, срезанные углы, hazard-полосы, сетка, сканлайны, HUD-элементы и моноширинные подписи.
 
-**Zero-build рантайм.** Шаблон не требует сборки; `devDependencies` используются только для тестов и линтеров. Внешних запросов нет: шрифты и иконки лежат в репозитории, страницы работают офлайн.
+**Zero-build рантайм.** Браузер открывает `.html` напрямую: нет `import`, `type="module"`, транспиляции и обязательной сборки. `npm run build` — опциональная упаковка `dist/` для хостинга. Все `devDependencies` (Playwright, axe, ESLint, Stylelint, html-validate) нужны только для тестов и линтеров.
+
+**Без внешних запросов.** Шрифты, иконки и изображения лежат в репозитории; CDN и Google Fonts не используются. Страницы не обращаются в сеть, пока вы сами не включите API или realtime.
 
 ## Скриншоты
 
@@ -83,164 +85,88 @@
 
 ```
 .
-├── index.html
-├── tables.html
-├── charts.html
-├── forms.html
-├── components.html
-├── elements.html
-├── profile.html
-├── settings.html
-├── activity.html
-├── notifications.html
-├── login.html
-├── 404.html
-├── manifest.webmanifest
-├── robots.txt
-├── sitemap.xml
-├── LICENSE
-├── THIRD_PARTY_NOTICES.md
-├── BACKLOG.md
-├── CHANGELOG.md
+├── index.html                  # dashboard
+├── tables.html  charts.html  forms.html  components.html  elements.html
+├── profile.html  users.html  user.html
+├── invoices.html  invoice.html  calendar.html  mail.html  board.html  files.html
+├── settings.html  activity.html  notifications.html
+├── login.html  register.html  forgot.html  reset.html  lock.html
+├── 404.html  500.html  blank.html  offline.html  pages.html
+├── sw.js                       # service worker (PWA)
+├── manifest.webmanifest  robots.txt  sitemap.xml
+├── brand.json                  # white-label: имя, домен, цвета, иконки
+├── budgets.json                # лимиты CSS/JS/страниц
+├── _headers  vercel.json       # CSP и security headers для Netlify/Vercel
+├── .nojekyll                   # GitHub Pages без Jekyll
+├── .well-known/security.txt
+├── package.json  package-lock.json
+├── playwright.config.js  eslint.config.js  stylelint.config.js
+├── .htmlvalidate.json  jsconfig.json  .editorconfig  .nvmrc
+├── LICENSE  THIRD_PARTY_NOTICES.md  BACKLOG.md  CHANGELOG.md
 ├── docs/
-│   ├── screenshots/
-│   ├── api.md
-│   ├── auth.md
-│   ├── tables.md
-│   ├── forms.md
-│   ├── lifecycle.md
-│   ├── i18n.md
-│   ├── theming.md
-│   ├── search.md
-│   ├── users.md
-│   ├── billing.md
-│   ├── calendar.md
-│   ├── mail.md
-│   ├── board-files.md
-│   ├── auth-pages.md
-│   ├── realtime.md
-│   ├── pwa.md
-│   ├── observability.md
-│   ├── distribution.md
-│   ├── integrations.md
-│   ├── qa.md
-│   ├── security.md
-│   ├── a11y.md
-│   ├── performance.md
-│   ├── github-pages.md
-│   ├── releases.md
-│   └── npm.md
-├── examples/
-│   └── api/
-├── package.json
-├── package-lock.json
-├── playwright.config.js
-├── eslint.config.js
-├── stylelint.config.js
-├── .htmlvalidate.json
-├── jsconfig.json
-├── .editorconfig
-├── .nvmrc
-├── tests/
-│   ├── smoke.spec.js
-│   ├── interactions.spec.js
-│   ├── shell.spec.js
-│   ├── data.spec.js
-│   ├── api.spec.js
-│   ├── api-client.spec.js
-│   ├── auth.spec.js
-│   ├── server-table.spec.js
-│   ├── forms-server.spec.js
-│   ├── lifecycle.spec.js
-│   ├── i18n-audit.spec.js
-│   ├── theme-light.spec.js
-│   ├── search-server.spec.js
-│   ├── users.spec.js
-│   ├── billing.spec.js
-│   ├── calendar.spec.js
-│   ├── mail.spec.js
-│   ├── board.spec.js
-│   ├── auth-pages.spec.js
-│   ├── realtime.spec.js
-│   ├── observability.spec.js
-│   ├── build.spec.js
-│   ├── npm-package.spec.js
-│   ├── table.spec.js
-│   ├── forms.spec.js
-│   ├── charts.spec.js
-│   ├── search.spec.js
-│   ├── i18n.spec.js
-│   ├── perf.spec.js
-│   ├── security.spec.js
-│   ├── content.spec.js
-│   ├── sidebar.spec.js
-│   ├── density.spec.js
-│   ├── settings.spec.js
-│   ├── activity.spec.js
-│   ├── notifications.spec.js
-│   ├── live.spec.js
-│   ├── print.spec.js
-│   ├── pwa.spec.js
-│   ├── theme.spec.js
-│   ├── components.spec.js
-│   ├── modern-css.spec.js
-│   ├── integrity.spec.js
-│   └── a11y.spec.js
+│   ├── screenshots/            # JPG для README
+│   ├── api.md  auth.md  auth-pages.md  tables.md  forms.md  lifecycle.md
+│   ├── i18n.md  theming.md  search.md  users.md  billing.md  calendar.md
+│   ├── mail.md  board-files.md  realtime.md  pwa.md  observability.md
+│   ├── distribution.md  integrations.md  qa.md  security.md  a11y.md
+│   ├── performance.md  github-pages.md  releases.md  npm.md
+├── examples/api/               # mock JSON: dashboard, tables, charts, activity, notifications, operators
+├── tests/                      # 46 Playwright-спецификаций + helpers.js
 ├── scripts/
-│   ├── serve.mjs
-│   ├── check-content.mjs
-│   └── brand.mjs
-├── .github/workflows/ci.yml
+│   ├── serve.mjs               # dev-сервер с gzip и security headers
+│   ├── build.mjs               # dist/ + build.json
+│   ├── brand.mjs               # генерация OG/иконок/manifest
+│   ├── check-content.mjs       # content-lint
+│   ├── check-budgets.mjs       # perf:check
+│   ├── check-version.mjs       # release:check
+│   └── security-check.mjs      # CSP/inline/security.txt
+├── .github/workflows/ci.yml    # lint + tests, без деплоя
 └── assets/
     ├── css/
-    │   ├── base.css        # токены, reset, утилиты, z-index
-    │   ├── layout.css      # каркас: sidebar, topbar, settings, auth, 404
-    │   ├── buttons.css     # кнопки, чипы, алерты, аватары, статы
-    │   ├── data-display.css# панели, прогресс, табы, timeline, terminal
-    │   ├── tables.css      # таблицы, тулбары, пагинация
-    │   ├── forms.css       # поля, селекты, switch, dropzone
-    │   ├── overlays.css    # модалки, тосты, tooltips
-    │   ├── pages.css       # стили конкретных страниц
-    │   ├── themes.css      # light theme и white-label surfaces
-    │   ├── print.css       # печать и @page
-    │   ├── visual.css      # Visual Kit foundations
-    │   ├── visual-modules.css # Visual Kit batch 02–03
+    │   ├── base.css            # токены, reset, утилиты, z-index
+    │   ├── layout.css          # каркас: sidebar, topbar, settings, auth
+    │   ├── buttons.css         # кнопки, чипы, алерты, аватары, статы
+    │   ├── data-display.css    # панели, прогресс, табы, timeline, terminal
+    │   ├── tables.css          # таблицы, тулбары, пагинация
+    │   ├── forms.css           # поля, селекты, switch, dropzone
+    │   ├── overlays.css        # модалки, тосты, tooltips
+    │   ├── pages.css           # стили конкретных страниц
+    │   ├── themes.css          # light theme и white-label surfaces
+    │   ├── print.css           # печать и @page
+    │   ├── visual.css          # Visual Kit foundations
+    │   ├── visual-modules.css  # Visual Kit batch 02–03
     │   └── visual-hardware.css # Visual Kit batch 04
     ├── js/
-    │   ├── prefs.js        # раннее применение темы (без мигания)
-    │   ├── icons.js        # инлайн SVG-иконки
-    │   ├── dom.js          # DOM/focus/scroll-утилиты
-    │   ├── config.js       # валюта, локаль и API-настройки
-    │   ├── api.js          # fetch-клиент, envelope, retry/abort
-    │   ├── auth.js         # сессии, роли, guard, CSRF
-    │   ├── i18n.js         # Intl-форматирование и словарь EN/RU
-    │   ├── data.js         # демо-данные и рендер
-    │   ├── shell.js        # общий app shell
-    │   ├── app.js          # поведение интерфейса
-    │   ├── pages.js        # settings / activity / notifications
-    │   ├── components.js   # optional <sector-chart> / <sector-table>
-    │   ├── visual.js       # replay-анимации на странице Visual Kit
-    │   └── charts.js       # canvas-графики без библиотек
+    │   ├── prefs.js            # раннее применение темы (без мигания)
+    │   ├── icons.js            # инлайн SVG-иконки
+    │   ├── dom.js              # DOM/focus/scroll-утилиты
+    │   ├── config.js           # валюта, локаль, API/realtime/observability
+    │   ├── api.js              # fetch-клиент, envelope, retry/abort
+    │   ├── auth.js             # сессии, роли, guard, CSRF
+    │   ├── realtime.js         # SSE/WebSocket/poll транспорт
+    │   ├── observability.js    # ошибки, breadcrumbs, sampling
+    │   ├── i18n.js             # Intl-форматирование и словарь EN/RU
+    │   ├── data.js             # демо-данные и CRUD-адаптеры
+    │   ├── shell.js            # общий app shell
+    │   ├── app.js              # таблицы, формы, поиск, темы
+    │   ├── pages.js            # settings / activity / notifications
+    │   ├── components.js       # optional <sector-chart> / <sector-table>
+    │   ├── visual.js           # replay-анимации Visual Kit
+    │   └── charts.js           # canvas-графики без библиотек
     ├── img/
     │   ├── favicon.svg
     │   ├── og-cover.png
-    │   ├── icon-192.png
-    │   ├── icon-512.png
-    │   ├── icon-maskable-512.png
+    │   ├── icon-192.png  icon-512.png  icon-maskable-512.png
     │   └── apple-touch-icon.png
     └── fonts/
-        ├── chakra-petch-400.woff2
-        ├── chakra-petch-500.woff2
-        ├── chakra-petch-600.woff2
-        ├── chakra-petch-700.woff2
+        ├── chakra-petch-400.woff2  …  -700.woff2
         ├── share-tech-mono-400.woff2
-        ├── OFL-ChakraPetch.txt
-        └── OFL-ShareTechMono.txt
+        └── OFL-ChakraPetch.txt  OFL-ShareTechMono.txt
 ```
 
 ## Быстрый старт
 
-Просто откройте `index.html` в браузере. Всё работает по `file://` без интернета. Для стабильной загрузки WOFF2 рекомендуется локальный сервер.
+Просто откройте `index.html` в браузере: страницы, JS, CSS и данные работают по `file://` без интернета. Один нюанс: Chromium блокирует загрузку локальных WOFF2 по CORS, поэтому на `file://` используется системный шрифт-фолбэк. Для оригинальной типографики и корректного service worker нужен локальный сервер.
 
 Либо запустите локальный сервер:
 

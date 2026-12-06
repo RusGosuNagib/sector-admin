@@ -42,7 +42,7 @@ dashboard, tables, settings, activity and notifications.
   "version": "1.0.7",
   "accent": "#ffc400",
   "startUrl": "index.html",
-  "domain": "https://sector-ui.example"
+  "domain": "https://rusgosunagib.github.io/sector-admin"
 }
 ```
 
