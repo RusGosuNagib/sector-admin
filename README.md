@@ -84,7 +84,9 @@
 │   ├── pwa.md
 │   ├── observability.md
 │   ├── distribution.md
-│   └── integrations.md
+│   ├── integrations.md
+│   ├── qa.md
+│   └── security.md
 ├── examples/
 │   └── api/
 ├── package.json
@@ -209,9 +211,10 @@ python3 -m http.server 8080
 npm install
 npm run build      # dist/ + build.json
 npm run serve      # http://127.0.0.1:4173
-npm test           # 234 Playwright-теста
+npm test           # 235 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
+npm run security:check # CSP, headers, security.txt
 ```
 
 CI находится в `.github/workflows/ci.yml`: install → lint → Playwright Chromium → tests. Dev-сервер отдаёт gzip и security headers; Lighthouse на dashboard/login: Performance 98/99, Accessibility 100.

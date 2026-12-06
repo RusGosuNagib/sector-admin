@@ -72,6 +72,12 @@ test.describe("security headers and CSP", () => {
     expect(errors).toEqual([]);
   });
 
+  test("ships a valid security.txt", async () => {
+    const security = await readFile(new URL("../.well-known/security.txt", import.meta.url), "utf8");
+    expect(security).toContain("Contact:");
+    expect(security).toMatch(/Expires: \d{4}-\d{2}-\d{2}/);
+  });
+
   test("ships deployment configs for Netlify, Vercel and nginx docs", async () => {
     const root = new URL("../", import.meta.url);
     const netlify = await readFile(new URL("_headers", root), "utf8");

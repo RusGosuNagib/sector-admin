@@ -16,7 +16,8 @@
     "lint:html": "html-validate \"*.html\"",
     "lint:css": "stylelint \"assets/css/*.css\"",
     "lint:js": "eslint \"assets/js/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.mjs\"",
-    "lint:content": "node scripts/check-content.mjs"
+    "lint:content": "node scripts/check-content.mjs",
+    "security:check": "node scripts/security-check.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

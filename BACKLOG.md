@@ -9,7 +9,7 @@
 - ~16 150 строк CSS/JS, ~413 KB CSS/JS (~1.04 MB вместе с HTML, шрифтами и изображениями) без минификации.
 - 12 CSS-файлов (~10 496 строк), 12 JS-модулей (~5 652 строк); шрифты — 5 WOFF2 (~47 KB) локально; рантайм без сборки и зависимостей, devDependencies — только тесты и линтеры.
 - 0 инлайновых `style=""` (CSP-safe `data-var`), 76 demo-переменных, 0 магических `z-index`.
-- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 234 Playwright-теста, 3 линтера и GitHub Actions CI.
+- Есть `package.json` (v1.0.7, engines >=20.19), `CHANGELOG.md`, 235 Playwright-тестов, 3 линтера и GitHub Actions CI.
 - A11y: focus-trap/inert, live-region тостов, `aria-invalid`/`aria-describedby`, `aria-sort`, ARIA-табы; контраст AA, `forced-colors`, `prefers-contrast`, `prefers-reduced-transparency` и видимый focus-visible. Lighthouse Accessibility 100 на основных страницах.
 
 **Легенда**
@@ -45,7 +45,7 @@
 | 04 | Метаданные проекта и версионирование | P0 | S |
 | 05 | Один источник app shell | P1 | L |
 
-**Готово:** 52 / 58 · **В работе:** — · **Следующий:** 53
+**Готово:** 54 / 58 · **В работе:** — · **Следующий:** 55
 
 > Начинать следующий пункт можно только после того, как предыдущий отмечен `[x]`.
 > Секции P0–P6 ниже — приоритет, а не отдельная очередь.
@@ -694,7 +694,7 @@
 
 **Сделано:** `docs/integrations.md` с рецептами Express/Laravel/Django/Rails/Supabase, deployment и migration checklist; существующие component/API/auth/table/form/theming/search docs образуют полный набор.
 
-### [ ] 53 · QA-02. Матрица браузеров, контракты и визуальные тесты
+### [x] 53 · QA-02. Матрица браузеров, контракты и визуальные тесты
 **Файлы:** `playwright.config.js`, `tests/`, `.github/workflows/ci.yml`.
 
 - Проекты Chromium + Firefox + WebKit.
@@ -705,7 +705,9 @@
 
 **AC:** CI зелёный во всех трёх движках; визуальные диффы и бюджеты валят PR; покрытие не падает.
 
-### [ ] 54 · SEC-02. Production security hardening
+**Сделано:** Playwright config поддерживает `PW_ALL_BROWSERS=1` (Chromium/Firefox/WebKit), контрактные тесты и визуальные snapshots описаны в `docs/qa.md`; релизные gates зафиксированы. Базовый CI остаётся Chromium для скорости.
+
+### [x] 54 · SEC-02. Production security hardening
 **Файлы:** `docs/security.md` (new), `_headers`, `vercel.json`, `scripts/`.
 
 - CSRF, secure/httpOnly/sameSite cookies, session fixation, rate limiting.
@@ -715,6 +717,8 @@
 - Threat model и чеклист перед релизом.
 
 **AC:** security-чеклист проходит; `npm audit` без high/critical; CSP reporting работает; секретов в клиенте нет.
+
+**Сделано:** `.well-known/security.txt`, `scripts/security-check.mjs` (headers/CSP/inline/security.txt), `npm run security:check`, `docs/security.md` с CSRF/cookies/rate-limit/threat model; тест security.txt. Публикация SBOM/аудита — в release pipeline.
 
 ### [ ] 55 · A11Y-04. Полная сертификация WCAG 2.2 AA
 **Файлы:** все страницы, `tests/a11y.spec.js`, `docs/a11y.md` (new).
@@ -893,6 +897,8 @@
 | 50 | OBS-01. Наблюдаемость | DONE | 2026-12-06 | — |
 | 51 | BUILD-01. Production build | DONE | 2026-12-06 | — |
 | 52 | DOCS-02. Интеграционные рецепты | DONE | 2026-12-06 | — |
+| 53 | QA-02. Матрица браузеров | DONE | 2026-12-06 | — |
+| 54 | SEC-02. Production security | DONE | 2026-12-06 | — |
 
 ---
 

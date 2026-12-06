@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const allBrowsers = process.env.PW_ALL_BROWSERS === "1";
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -20,7 +22,11 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] }
-    }
+    },
+    ...(allBrowsers ? [
+      { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+      { name: "webkit", use: { ...devices["Desktop Safari"] } }
+    ] : [])
   ],
   webServer: {
     command: "npm run serve",

@@ -34,6 +34,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Sanitized observability hooks with breadcrumbs, sampling and optional collector endpoint.
 - Zero-dependency production build with dist packaging, hashes and build metadata.
 - Backend integration recipes for Express, Laravel, Django, Rails and Supabase.
+- Optional Firefox/WebKit Playwright matrix and QA release gates.
+- security.txt, security-check script and production security documentation.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.
