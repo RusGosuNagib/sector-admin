@@ -56,6 +56,12 @@
       "nav.tables": "Tables",
       "nav.charts": "Charts",
       "nav.activity": "Activity",
+      "nav.billing": "Billing",
+      "nav.calendar": "Calendar",
+      "nav.mail": "Mail",
+      "nav.board": "Board",
+      "nav.files": "Files",
+      "nav.users": "Users",
       "nav.forms": "Forms",
       "nav.components": "Components",
       "nav.visual": "Visual Kit",
@@ -215,6 +221,12 @@
       "nav.tables": "Таблицы",
       "nav.charts": "Графики",
       "nav.activity": "Активность",
+      "nav.billing": "Биллинг",
+      "nav.calendar": "Календарь",
+      "nav.mail": "Почта",
+      "nav.board": "Доска",
+      "nav.files": "Файлы",
+      "nav.users": "Пользователи",
       "nav.forms": "Формы",
       "nav.components": "Компоненты",
       "nav.visual": "Visual Kit",
@@ -602,6 +614,10 @@
     });
   }
 
+  function hasMessage(key) {
+    return (messages[primary] && messages[primary][key] != null) || messages.en[key] != null;
+  }
+
   function applyTranslations(root) {
     var scope = root || document;
     document.documentElement.lang = primary;
@@ -612,7 +628,9 @@
     });
 
     scope.querySelectorAll("[data-i18n]").forEach(function (el) {
-      el.textContent = t(el.getAttribute("data-i18n"));
+      var key = el.getAttribute("data-i18n");
+      if (!hasMessage(key)) return;
+      el.textContent = t(key);
     });
 
     applyPhrases(scope);
@@ -623,7 +641,7 @@
         if (split === -1) return;
         var attr = pair.slice(0, split).trim();
         var key = pair.slice(split + 1).trim();
-        if (attr && key) el.setAttribute(attr, t(key));
+        if (attr && key && hasMessage(key)) el.setAttribute(attr, t(key));
       });
     });
   }

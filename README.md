@@ -4,6 +4,37 @@
 
 **Zero-build рантайм.** Шаблон не требует сборки; `devDependencies` используются только для тестов и линтеров. Внешних запросов нет: шрифты и иконки лежат в репозитории, страницы работают офлайн.
 
+## Скриншоты
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.jpg" width="49%" alt="Sector Admin dashboard">
+  <img src="docs/screenshots/tables.jpg" width="49%" alt="Data registry table">
+</p>
+<p align="center">
+  <img src="docs/screenshots/charts.jpg" width="49%" alt="Signal analytics charts">
+  <img src="docs/screenshots/forms.jpg" width="49%" alt="Operator intake form">
+</p>
+<p align="center">
+  <img src="docs/screenshots/users.jpg" width="49%" alt="Users and roles">
+  <img src="docs/screenshots/billing.jpg" width="49%" alt="Billing and invoices">
+</p>
+<p align="center">
+  <img src="docs/screenshots/calendar.jpg" width="49%" alt="Operations calendar">
+  <img src="docs/screenshots/mail.jpg" width="49%" alt="Secure mail">
+</p>
+<p align="center">
+  <img src="docs/screenshots/board.jpg" width="49%" alt="Task board">
+  <img src="docs/screenshots/files.jpg" width="49%" alt="File storage">
+</p>
+<p align="center">
+  <img src="docs/screenshots/visual-kit.jpg" width="49%" alt="Visual Kit">
+  <img src="docs/screenshots/page-index.jpg" width="49%" alt="Page index">
+</p>
+<p align="center">
+  <img src="docs/screenshots/settings-light.jpg" width="49%" alt="Light theme settings">
+  <img src="docs/screenshots/dashboard-mobile.jpg" width="24%" alt="Mobile dashboard">
+</p>
+
 ## Нейминг
 
 - UI-kit — **Sector UI**
@@ -67,6 +98,7 @@
 ├── BACKLOG.md
 ├── CHANGELOG.md
 ├── docs/
+│   ├── screenshots/
 │   ├── api.md
 │   ├── auth.md
 │   ├── tables.md
