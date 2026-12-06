@@ -33,6 +33,35 @@ html[data-theme="light"] {
   --shadow: 0 20px 50px rgba(50, 40, 20, .18);
 }
 
+/* Light theme needs darker preset accents; the generic [data-accent]
+   rules in base.css would otherwise lose to the light token block. */
+html[data-theme="light"][data-accent="cyan"] {
+  --accent: #006d8f;
+  --accent-2: #008fb8;
+  --accent-soft: rgba(0, 109, 143, .12);
+  --accent-faint: rgba(0, 109, 143, .05);
+  --accent-line: rgba(0, 109, 143, .34);
+  --accent-wash: rgba(0, 109, 143, .16);
+}
+
+html[data-theme="light"][data-accent="red"] {
+  --accent: #b3261e;
+  --accent-2: #d13a32;
+  --accent-soft: rgba(179, 38, 30, .12);
+  --accent-faint: rgba(179, 38, 30, .05);
+  --accent-line: rgba(179, 38, 30, .34);
+  --accent-wash: rgba(179, 38, 30, .16);
+}
+
+html[data-theme="light"][data-accent="green"] {
+  --accent: #3f6f00;
+  --accent-2: #5a9400;
+  --accent-soft: rgba(63, 111, 0, .12);
+  --accent-faint: rgba(63, 111, 0, .05);
+  --accent-line: rgba(63, 111, 0, .34);
+  --accent-wash: rgba(63, 111, 0, .16);
+}
+
 html[data-theme="light"] body {
   background-color: var(--bg);
   color: var(--ink);

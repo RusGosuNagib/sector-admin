@@ -3,7 +3,7 @@
 Default suite:
 
 ```bash
-npm test              # Chromium, 263 tests
+npm test              # Chromium, 264 tests
 PW_PORT=4180 npm test # alternate port if 4173 is busy
 npm run test:a11y     # axe + modes
 npm run lint          # HTML/CSS/JS/content

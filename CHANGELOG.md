@@ -41,6 +41,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Human-readable page index and link coverage test for every shipped page.
 - Components 2 lab: combobox, tags, date range, wizard, trees, overlays, data tools, map and canvas player.
 - Components 3 course layer: reading progress, article/prose, code blocks, quiz states, local progress, lesson nav and module cards.
+- Light theme preset accents (cyan/red/green) now override the default tokens and keep AA contrast.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.
