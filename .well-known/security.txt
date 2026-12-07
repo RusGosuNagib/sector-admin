@@ -1,0 +1,5 @@
+Contact: mailto:security@sector-ui.example
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en, ru
+Canonical: https://rusgosunagib.github.io/sector-admin/.well-known/security.txt
+Policy: https://github.com/rusgosunagib/sector-admin/blob/main/docs/security.md

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <title>Operator Profile — Sector Admin</title>
+  <meta name="description" content="Sector Admin operator profile with activity timeline, skills and active sessions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Operator Profile — Sector Admin">
+  <meta property="og:description" content="Sector Admin operator profile with activity timeline, skills and active sessions.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/profile.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operator Profile — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin operator profile with activity timeline, skills and active sessions.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="profile">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>ACCOUNT</li><li>PROFILE</li></ol>
+          <h1 class="page-title glitch" data-text="OPERATOR PROFILE">OPERATOR PROFILE</h1>
+          <p class="page-sub">Personnel dossier for KAI VOSS, administrator of the Neon District control node.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-toast-message="Secure channel opened with operator K. VOSS." data-toast-title="Comms online" data-toast-type="ok"><span class="ico" data-icon="send"></span>Message</button>
+          <a class="btn btn--primary btn--sm" href="forms.html"><span class="ico" data-icon="edit"></span>Edit profile</a>
+        </div>
+      </div>
+
+      <section class="profile-cover">
+        <div class="profile-id">
+          <span class="avatar avatar--xl avatar--round">KV</span>
+          <div class="profile-id__meta">
+            <p class="eyebrow eyebrow--accent">OPERATOR · OP-0001</p>
+            <h1>KAI VOSS <span class="chip chip--ok">ACTIVE</span> <span class="chip chip--accent">LVL 05</span></h1>
+            <p>Callsign <span class="accent">#SECTOR-05</span> · Neon District control node · Joined 12 MAR 2019</p>
+          </div>
+          <div class="profile-id__actions">
+            <button type="button" class="btn btn--ghost btn--sm" data-toast-message="Dossier exported as encrypted archive." data-toast-title="Dossier exported" data-toast-type="accent"><span class="ico" data-icon="download"></span>Dossier</button>
+            <button type="button" class="btn btn--sm" data-toast-message="Profile visibility set to supervisors only." data-toast-title="Privacy updated" data-toast-type="ok"><span class="ico" data-icon="lock"></span>Privacy</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpis" aria-label="Operator statistics">
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">OPERATIONS LED</span><span class="stat__icon" data-icon="target"></span></div>
+          <p class="stat__value">1,284</p>
+          <p class="stat__delta up"><span class="ico" data-icon="arrow-up"></span> 18 THIS CYCLE <span class="stat__cmp">SINCE 2019</span></p>
+        </article>
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">SUCCESS RATE</span><span class="stat__icon" data-icon="activity"></span></div>
+          <p class="stat__value">98.6<small>%</small></p>
+          <p class="stat__delta up"><span class="ico" data-icon="arrow-up"></span> 1.2% <span class="stat__cmp">VS LAST QUARTER</span></p>
+        </article>
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">INCIDENTS FILED</span><span class="stat__icon" data-icon="alert-triangle"></span></div>
+          <p class="stat__value">07</p>
+          <p class="stat__delta up"><span class="ico" data-icon="arrow-down"></span> 3 RESOLVED <span class="stat__cmp">OPEN: 2</span></p>
+        </article>
+        <article class="stat">
+          <div class="stat__top"><span class="stat__label">SESSION UPTIME</span><span class="stat__icon" data-icon="power"></span></div>
+          <p class="stat__value">99.98<small>%</small></p>
+          <p class="stat__delta"><span class="ico" data-icon="clock"></span> 412 HRS <span class="stat__cmp">CURRENT SESSION</span></p>
+        </article>
+      </section>
+
+      <section class="profile-grid">
+        <div class="profile-col">
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Contact</h2><span class="led"></span></div>
+            <div class="panel__body">
+              <ul class="kv">
+                <li><span>EMAIL</span><b>k.voss@sector-ui.example</b></li>
+                <li><span>SECURE COMMS</span><b>CH-7741-XR</b></li>
+                <li><span>HOME SECTOR</span><b>NEON DISTRICT</b></li>
+                <li><span>STATION</span><b>CONTROL NODE 01</b></li>
+                <li><span>REPORTS TO</span><b>DIRECTOR / M. KADE</b></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Specialisation</h2><span class="mono dim">RATING</span></div>
+            <div class="panel__body">
+              <div class="skill-row">
+                <div class="skill-row__top"><span>SIGNAL ANALYSIS</span><b>92</b></div>
+                <div class="bar"><i class="bar__fill" data-var="--v:92"></i></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row__top"><span>GRID DEFENCE</span><b>84</b></div>
+                <div class="bar"><i class="bar__fill" data-var="--v:84"></i></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row__top"><span>NET INTRUSION</span><b>77</b></div>
+                <div class="bar bar--info"><i class="bar__fill" data-var="--v:77"></i></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-row__top"><span>DRONE OPS</span><b>63</b></div>
+                <div class="bar bar--warn"><i class="bar__fill" data-var="--v:63"></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Assigned modules</h2><span class="mono dim">4 / 5</span></div>
+            <div class="panel__body">
+              <div class="btn-row">
+                <span class="tag">TELEMETRY</span>
+                <span class="tag">REGISTRY</span>
+                <span class="tag">SECURITY</span>
+                <span class="tag">ARCHIVE</span>
+                <span class="tag opacity-40">BILLING</span>
+              </div>
+              <p class="field__hint mt-8">Billing module requires supervisor countersignature.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="profile-col">
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Activity timeline</h2><span class="mono dim">LAST 72 HOURS</span></div>
+            <div class="panel__body">
+              <div class="timeline">
+                <div class="timeline__item">
+                  <span class="timeline__time">15:02 · 05 DEC 2026</span>
+                  <strong>Signed transmission TRX-8432</strong>
+                  <p>Committed $32,100 transfer for N. HAYASHI at the orbital relay.</p>
+                </div>
+                <div class="timeline__item timeline__item--ok">
+                  <span class="timeline__time">13:58 · 05 DEC 2026</span>
+                  <strong>Granted clearance · level 5</strong>
+                  <p>Approved supervisor access for operator L. CHEN.</p>
+                </div>
+                <div class="timeline__item timeline__item--danger">
+                  <span class="timeline__time">13:40 · 05 DEC 2026</span>
+                  <strong>Flagged anomalous record</strong>
+                  <p>TRX-8418 routed to manual review after amount mismatch.</p>
+                </div>
+                <div class="timeline__item timeline__item--muted">
+                  <span class="timeline__time">11:20 · 05 DEC 2026</span>
+                  <strong>Rotated API credentials</strong>
+                  <p>Machine token for control node 01 replaced.</p>
+                </div>
+                <div class="timeline__item timeline__item--muted">
+                  <span class="timeline__time">08:00 · 04 DEC 2026</span>
+                  <strong>Shift handover complete</strong>
+                  <p>Telemetry handover confirmed with operator J. DALTON.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__head"><h2 class="panel__title">Active sessions</h2><span class="chip chip--ok">2 TRUSTED</span></div>
+            <div class="table-wrap" tabindex="0">
+              <table class="table">
+                <thead><tr><th>Device</th><th>Location</th><th>IP</th><th>Last active</th><th>Status</th></tr></thead>
+                <tbody data-sessions-body></tbody>
+              </table>
+            </div>
+            <div class="panel__foot"><span>3 SESSIONS</span><button type="button" class="panel__link panel__link--button" data-toast-message="All stale sessions terminated." data-toast-title="Sessions cleared" data-toast-type="warn">TERMINATE STALE</button></div>
+          </article>
+
+          <article class="panel danger-zone">
+            <div class="panel__head"><h2 class="panel__title">Danger zone</h2><span class="chip chip--danger">RESTRICTED</span></div>
+            <div class="panel__body">
+              <div class="row row--between row--top">
+                <div class="measure">
+                  <p class="strong fs-13">Decommission operator</p>
+                  <p class="muted fs-11 mt-3">Revokes all clearance, destroys hardware tokens and archives the dossier. Root countersignature required.</p>
+                </div>
+                <button type="button" class="btn btn--danger btn--sm" data-toast-message="Decommission request sent to director." data-toast-title="Request pending" data-toast-type="danger"><span class="ico" data-icon="trash"></span>Decommission</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

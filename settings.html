@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <title>Settings — Sector Admin</title>
+  <meta name="description" content="Sector Admin account settings: profile, security, API tokens, notifications and appearance.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Settings — Sector Admin">
+  <meta property="og:description" content="Sector Admin account settings: profile, security, API tokens, notifications and appearance.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/settings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Settings — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin account settings: profile, security, API tokens, notifications and appearance.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="settings">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>ACCOUNT</li><li>SETTINGS</li></ol>
+          <h1 class="page-title glitch" data-text="CONTROL SETTINGS">CONTROL SETTINGS</h1>
+          <p class="page-sub" data-i18n="settings.pageSub">Profile, credentials, API tokens and interface preferences. Everything on this page is stored locally in your browser.</p>
+        </div>
+        <div class="page-actions">
+          <span class="chip chip--warn"><span class="ico" data-icon="database"></span><span data-i18n="settings.localOnly">LOCAL ONLY</span></span>
+        </div>
+      </div>
+
+      <form class="form-layout" id="settingsForm" data-settings-form novalidate>
+        <div class="stack gap-16">
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.profile">Profile identity</h2><span class="mono dim">01 / 05</span></div>
+            <div class="panel__body">
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="sCall" data-i18n="nav.callsign">CALLSIGN</label>
+                  <div class="input-group">
+                    <span class="input-group__addon">#</span>
+                    <input class="input" id="sCall" name="callsign" type="text" value="SECTOR-05" maxlength="16" pattern="[A-Z0-9-]{4,16}" required>
+                  </div>
+                  <span class="field__hint" data-i18n="settings.callsignHint">4–16 characters, A–Z, 0–9 and hyphen.</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="sName" data-i18n="settings.displayName">DISPLAY NAME</label>
+                  <input class="input" id="sName" name="displayName" type="text" value="KAI VOSS" required autocomplete="name">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="sEmail" data-i18n="settings.emailLabel">CONTACT EMAIL</label>
+                  <input class="input" id="sEmail" name="email" type="email" value="k.voss@sector-ui.example" required autocomplete="email">
+                  <span class="field__hint" data-i18n="settings.emailHint">Demo addresses must stay on a .example domain.</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="sTimezone" data-i18n="settings.previewTimezone">TIMEZONE</label>
+                  <div class="select-wrap">
+                    <select class="select" id="sTimezone" name="timezone">
+                      <option value="UTC">UTC</option>
+                      <option value="Europe/Berlin">EUROPE / BERLIN</option>
+                      <option value="Europe/London">EUROPE / LONDON</option>
+                      <option value="America/New_York">AMERICA / NEW YORK</option>
+                      <option value="Asia/Tokyo" selected>ASIA / TOKYO</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="field mb-0">
+                <label class="field__label" for="sRole" data-i18n="settings.roleLabel">ACCESS ROLE</label>
+                <div class="select-wrap">
+                  <select class="select" id="sRole" name="role">
+                    <option>OPERATOR</option>
+                    <option selected>SUPERVISOR</option>
+                    <option>ADMINISTRATOR</option>
+                    <option>OBSERVER</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.security">Security</h2><span class="mono dim">02 / 05</span></div>
+            <div class="panel__body">
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="sCurrent" data-i18n="settings.currentPass">CURRENT PASSPHRASE</label>
+                  <input class="input" id="sCurrent" name="currentPassword" type="password" placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="sNew" data-i18n="settings.newPass">NEW PASSPHRASE</label>
+                  <input class="input" id="sNew" name="newPassword" type="password" placeholder="At least 12 characters" autocomplete="new-password">
+                </div>
+              </div>
+              <label class="switch-row">
+                <span class="switch-row__text"><strong data-i18n="settings.twoFactor">Two-factor authentication</strong><small data-i18n="settings.twoFactorHint">Hardware token + biometrics for privileged actions.</small></span>
+                <span class="switch"><input type="checkbox" name="twoFactor" checked><span class="switch__track"></span></span>
+              </label>
+              <label class="switch-row">
+                <span class="switch-row__text"><strong data-i18n="settings.sessionAlerts">Session alerts</strong><small data-i18n="settings.sessionAlertsHint">Notify on new device or location changes.</small></span>
+                <span class="switch"><input type="checkbox" name="sessionAlerts" checked><span class="switch__track"></span></span>
+              </label>
+
+              <div class="settings-session">
+                <span class="ico" data-icon="monitor"></span>
+                <span class="settings-session__meta"><strong>CONTROL TERMINAL · NODE-01</strong><small>Neon District · current session</small></span>
+                <span class="chip chip--ok">CURRENT</span>
+              </div>
+              <div class="settings-session">
+                <span class="ico" data-icon="box"></span>
+                <span class="settings-session__meta"><strong>FIELD RIG · OP-0001</strong><small>Sector 07 · trusted device</small></span>
+                <button type="button" class="btn btn--ghost btn--sm" data-toast-title="Session revoked" data-toast-message="Field rig OP-0001 signed out.">Revoke</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.tokens">API tokens</h2><span class="mono dim">03 / 05</span></div>
+            <div class="panel__body">
+              <div class="field-row">
+                <div class="field mb-0">
+                  <label class="field__label" for="tokenName" data-i18n="settings.tokenLabel">TOKEN LABEL</label>
+                  <input class="input" id="tokenName" type="text" placeholder="CI pipeline" maxlength="40">
+                </div>
+                <div class="field field--action">
+                  <button type="button" class="btn btn--ghost" data-token-create><span class="ico" data-icon="key"></span><span data-i18n="settings.generateToken">Generate token</span></button>
+                </div>
+              </div>
+              <div class="token-list" data-token-list></div>
+              <p class="field__hint" data-i18n="settings.tokenHint">Demo tokens are stored in localStorage and are not valid credentials for any service.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.notifications">Notifications</h2><span class="mono dim">04 / 05</span></div>
+            <div class="panel__body">
+              <label class="switch-row">
+                <span class="switch-row__text"><strong data-i18n="settings.notifyIncidents">Critical incidents</strong><small data-i18n="settings.notifyIncidentsHint">Relay failures, power surges and security alerts.</small></span>
+                <span class="switch"><input type="checkbox" name="notifyIncidents" checked><span class="switch__track"></span></span>
+              </label>
+              <label class="switch-row">
+                <span class="switch-row__text"><strong data-i18n="settings.notifyEmail">Email digest</strong><small data-i18n="settings.notifyEmailHint">Daily summary to the contact address above.</small></span>
+                <span class="switch"><input type="checkbox" name="notifyEmail" checked><span class="switch__track"></span></span>
+              </label>
+              <label class="switch-row">
+                <span class="switch-row__text"><strong data-i18n="settings.notifyAccess">Access requests</strong><small data-i18n="settings.notifyAccessHint">Clearance changes and new operator provisioning.</small></span>
+                <span class="switch"><input type="checkbox" name="notifyAccess" checked><span class="switch__track"></span></span>
+              </label>
+              <label class="switch-row">
+                <span class="switch-row__text"><strong data-i18n="settings.notifyDigest">Weekly telemetry report</strong><small data-i18n="settings.notifyDigestHint">Aggregated throughput and incident digest.</small></span>
+                <span class="switch"><input type="checkbox" name="notifyDigest"><span class="switch__track"></span></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.appearance">Appearance</h2><span class="mono dim">05 / 05</span></div>
+            <div class="panel__body">
+              <p class="field__label" data-i18n="settings.theme">THEME</p>
+              <div class="segmented segmented--full mb-16">
+                <button type="button" data-theme-set="system">SYSTEM</button>
+                <button type="button" data-theme-set="dark">DARK</button>
+                <button type="button" data-theme-set="light">LIGHT</button>
+              </div>
+
+              <p class="field__label" data-i18n="settings.language">LANGUAGE</p>
+              <div class="segmented segmented--full mb-16">
+                <button type="button" data-locale-set="en">ENGLISH</button>
+                <button type="button" data-locale-set="ru">РУССКИЙ</button>
+              </div>
+
+              <p class="field__label" data-i18n="settings.accent">ACCENT SIGNAL</p>
+              <div class="swatches mb-16">
+                <button class="swatch" type="button" data-var="--sw:#ffc400" data-accent-set="yellow" aria-label="Yellow accent"></button>
+                <button class="swatch" type="button" data-var="--sw:#28e0ff" data-accent-set="cyan" aria-label="Cyan accent"></button>
+                <button class="swatch" type="button" data-var="--sw:#ff2e46" data-accent-set="red" aria-label="Red accent"></button>
+                <button class="swatch" type="button" data-var="--sw:#a8ff3e" data-accent-set="green" aria-label="Green accent"></button>
+              </div>
+              <label class="custom-accent mb-16"><span data-i18n="settings.customAccent">Custom accent</span><input type="color" id="customAccentPage" data-accent-custom value="#ffc400"></label>
+
+              <p class="field__label" data-i18n="settings.density">DENSITY</p>
+              <div class="segmented segmented--full mb-16">
+                <button type="button" data-density-set="comfortable" class="is-active">COMFORTABLE</button>
+                <button type="button" data-density-set="compact">COMPACT</button>
+              </div>
+
+              <div class="settings__group">
+                <label class="switch-row">
+                  <span class="switch-row__text"><strong>Scanline overlay</strong><small>CRT texture above the interface.</small></span>
+                  <span class="switch"><input type="checkbox" data-fx="scan" checked><span class="switch__track"></span></span>
+                </label>
+                <label class="switch-row">
+                  <span class="switch-row__text"><strong>Background grid</strong><small>Industrial grid behind panels.</small></span>
+                  <span class="switch"><input type="checkbox" data-fx="grid" checked><span class="switch__track"></span></span>
+                </label>
+                <label class="switch-row">
+                  <span class="switch-row__text"><strong>Interface motion</strong><small>Animations and chart transitions.</small></span>
+                  <span class="switch"><input type="checkbox" data-fx="motion" checked><span class="switch__track"></span></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <p class="form-note" data-i18n="settings.footerNote">SETTINGS ARE STORED LOCALLY · NOTHING IS TRANSMITTED</p>
+            <div class="row gap-8">
+              <button type="button" class="btn btn--ghost" data-settings-clear data-i18n="settings.clear">Clear local data</button>
+              <button type="submit" class="btn btn--primary" data-requires-permission="settings:write"><span class="ico" data-icon="check"></span><span data-i18n="settings.save">Save settings</span></button>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="form-side">
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.livePreview">Live preview</h2><span class="mono dim" data-i18n="settings.local">LOCAL</span></div>
+            <div class="panel__body">
+              <div class="settings-preview">
+                <span class="avatar avatar--lg">KV</span>
+                <div>
+                  <strong data-preview-name>KAI VOSS</strong>
+                  <small data-preview-email>k.voss@sector-ui.example</small>
+                </div>
+              </div>
+              <ul class="kv mt-16">
+                <li><span data-i18n="settings.previewCallsign">CALLSIGN</span><b class="accent" data-preview-call>#SECTOR-05</b></li>
+                <li><span data-i18n="settings.previewRole">ROLE</span><b data-preview-role>SUPERVISOR</b></li>
+                <li><span data-i18n="settings.previewTimezone">TIMEZONE</span><b data-preview-zone>ASIA / TOKYO</b></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.storage">Storage notice</h2></div>
+            <div class="panel__body">
+              <div class="alert alert--warn"><span class="ico" data-icon="alert-triangle"></span><div data-i18n="settings.storageBody">This page is a demo. Profile fields, tokens and notification switches are saved only in this browser. Do not enter real secrets.</div></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title" data-i18n="settings.reset">Reset</h2></div>
+            <div class="panel__body">
+              <p class="muted" data-i18n="settings.resetHint">Restore accent, density, motion, scanlines and grid to their defaults.</p>
+              <button type="button" class="btn btn--ghost w-full" data-prefs-reset data-i18n="settings.resetAppearance">Reset appearance</button>
+            </div>
+          </section>
+        </aside>
+      </form>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+</body>
+</html>

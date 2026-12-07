@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <title>Visual Kit — Sector Admin</title>
+  <meta name="description" content="Sector Admin visual kit: HUD frames, brutalist marks, alerts, news modules, palettes, platform selectors and campaign layouts.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Visual Kit — Sector Admin">
+  <meta property="og:description" content="Sector Admin visual kit: HUD frames, brutalist marks, alerts, news modules, palettes, platform selectors and campaign layouts.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/elements.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Visual Kit — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin visual kit: HUD frames, brutalist marks, alerts, news modules, palettes, platform selectors and campaign layouts.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+  <link rel="stylesheet" href="assets/css/visual.css">
+  <link rel="stylesheet" href="assets/css/visual-modules.css">
+  <link rel="stylesheet" href="assets/css/visual-hardware.css">
+</head>
+<body data-page="visual">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+<div class="visual-page">
+
+  <div class="page-head">
+    <div>
+      <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>INTERFACE</li><li>VISUAL KIT</li></ol>
+      <h1 class="page-title glitch" data-text="VISUAL KIT">VISUAL KIT</h1>
+      <p class="page-sub">A growing archive of twenty motif and page-module systems: HUD frames, brutalist marks, alerts, editorial grids and campaign layouts.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn--ghost btn--sm" data-replay-fx><span class="ico" data-icon="refresh"></span>Replay FX</button>
+      <a class="btn btn--primary btn--sm" href="components.html"><span class="ico" data-icon="components"></span>UI Kit</a>
+    </div>
+  </div>
+
+  <div class="vis-intro">
+    <div class="vis-intro__copy">
+      <p class="eyebrow eyebrow--accent">MOTIF ARCHIVE // BATCH 01—04</p>
+      <p>Every frame, bar, glyph and alert on this page is drawn from scratch with CSS, gradients and inline SVG. No reference artwork, logos, brand names or third-party SVG assets are bundled.</p>
+    </div>
+    <div class="vis-intro__tags" role="group" aria-label="Reference systems">
+      <span><i>01</i>HUD</span>
+      <span><i>02</i>BRUTALIST</span>
+      <span><i>03</i>ALERT</span>
+      <span><i>04</i>GLYPHS</span>
+    </div>
+  </div>
+
+  <svg class="vis-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="g-radar" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="60" cy="60" r="52" opacity=".35"/>
+        <circle cx="60" cy="60" r="40"/>
+        <circle cx="60" cy="60" r="26" stroke-dasharray="3 5"/>
+        <path d="M60 8v20M60 92v20M8 60h20M92 60h20"/>
+        <path d="M60 60V8a52 52 0 0 1 45 26Z" fill="currentColor" stroke="none" opacity=".16"/>
+        <circle cx="60" cy="60" r="3" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="g-target" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="60" cy="60" r="44"/>
+        <circle cx="60" cy="60" r="28" stroke-dasharray="3 5"/>
+        <path d="M60 6v14M60 100v14M6 60h14M100 60h14"/>
+        <path d="M28 28l10 10M92 92l-10-10M92 28l-10 10M28 92l10-10"/>
+        <circle cx="60" cy="60" r="4" fill="currentColor" stroke="none"/>
+      </symbol>
+      <symbol id="g-hex" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M60 8 108 36v48L60 112 12 84V36Z"/>
+        <path d="M60 30 87 45v30L60 90 33 75V45Z" opacity=".45"/>
+        <circle cx="60" cy="60" r="6"/>
+        <path d="M60 30V18M87 45l10-6M87 75l10 6M60 90v12M33 75l-10 6M33 45l-10-6"/>
+      </symbol>
+      <symbol id="g-lock" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M60 8 108 36v48L60 112 12 84V36Z" opacity=".55"/>
+        <circle cx="60" cy="54" r="9"/>
+        <path d="M60 63v14M48 44a12 12 0 0 1 24 0"/>
+      </symbol>
+      <symbol id="g-scan" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="60" cy="60" r="46" stroke-dasharray="2 6"/>
+        <circle cx="60" cy="60" r="30"/>
+        <path d="M60 20v18M60 82v18M20 60h18M82 60h18"/>
+        <path d="M12 34V12h22M108 34V12H86M12 86v22h22M108 86v22H86"/>
+      </symbol>
+      <symbol id="g-x" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M60 8 108 36v48L60 112 12 84V36Z"/>
+        <path d="M38 38l44 44M82 38L38 82"/>
+      </symbol>
+      <symbol id="g-chevron" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M30 30 60 54l30-24M30 52 60 76l30-24M30 74 60 98l30-24"/>
+        <path d="M60 10v12"/>
+      </symbol>
+      <symbol id="g-alert" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M60 12 108 102H12L60 12Z"/>
+        <path d="M65 40 47 68h13l-4 18 18-28H61l4-18Z" fill="currentColor" stroke="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =====================================================
+       01 / FRAMES
+       ===================================================== -->
+  <section class="vis-section" id="frames" aria-labelledby="vis-frames-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">01</span>
+      <div>
+        <h2 id="vis-frames-title">Frame system</h2>
+        <p>Chamfered shells, side rails, vents and technical micro-labels.</p>
+      </div>
+      <span class="vis-head__tag">HUD / PANELS</span>
+    </header>
+
+    <div class="vis-grid vis-grid--frames">
+      <article class="hud-frame hud-frame--hero">
+        <div class="hud-frame__body">
+          <span class="hud-rail" aria-hidden="true"></span>
+          <span class="hud-vent" aria-hidden="true"></span>
+          <span class="hud-dots" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+
+          <div class="hud-top"><span>CONTROL FRAME // A-01</span><span class="hud-state"><i></i>SECURE</span></div>
+
+          <div class="hud-hero">
+            <div>
+              <p class="hud-kicker">SECTOR 07 / PRIMARY</p>
+              <p class="hud-big">78<small>%</small></p>
+              <p class="hud-caption">GRID CAPACITY</p>
+            </div>
+            <svg class="hud-reticle" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="44"/>
+              <circle cx="60" cy="60" r="28" stroke-dasharray="3 5"/>
+              <circle cx="60" cy="60" r="2" class="is-fill"/>
+              <path d="M60 6v18M60 96v18M6 60h18M96 60h18"/>
+              <path d="M34 34l9 9M86 86l-9-9M86 34l-9 9M34 86l9-9"/>
+            </svg>
+          </div>
+
+          <div class="hud-segs" aria-hidden="true">
+            <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i>
+          </div>
+
+          <div class="hud-foot"><span>CH-7741-XR</span><span>32.54.16.7</span><span>AES-256</span></div>
+        </div>
+      </article>
+
+      <article class="hud-frame hud-frame--plate">
+        <div class="hud-frame__body">
+          <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+          <div class="hud-plate-top"><span>DATA PLATE</span><span>B-12</span></div>
+          <div class="barcode barcode--plate" aria-hidden="true"></div>
+          <p class="hud-plate-title">ORBITAL RELAY</p>
+          <div class="hud-plate-rows">
+            <span>CHANNEL <b>08</b></span>
+            <span>LATENCY <b>42MS</b></span>
+            <span>STATUS <b class="ok">LOCKED</b></span>
+          </div>
+          <p class="hud-micro">SYS.READY // 05 DEC 2026</p>
+        </div>
+      </article>
+
+      <article class="hud-frame hud-frame--target">
+        <div class="hud-frame__body">
+          <span class="hud-rail hud-rail--right" aria-hidden="true"></span>
+          <div class="hud-top"><span>TARGET // T-09</span><span class="mono">LOCK</span></div>
+          <svg class="hud-target" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="34"/>
+            <circle cx="60" cy="60" r="22" stroke-dasharray="2 4"/>
+            <path d="M60 18v14M60 88v14M18 60h14M88 60h14"/>
+            <path d="M44 44l8 8M76 76l-8-8M76 44l-8 8M44 76l8-8"/>
+            <circle cx="60" cy="60" r="3" class="is-fill"/>
+          </svg>
+          <div class="hud-foot"><span>BEARING 084°</span><span class="accent">TRACKING</span></div>
+        </div>
+      </article>
+
+      <article class="hud-mini">
+        <span class="hud-mini__bar" aria-hidden="true"></span>
+        <span class="hud-mini__label">POWER CORE</span>
+        <span class="hud-mini__value">91<small>%</small></span>
+        <span class="hud-mini__dots" aria-hidden="true"></span>
+      </article>
+
+      <article class="hud-mini">
+        <span class="hud-mini__bar" aria-hidden="true"></span>
+        <span class="hud-mini__label">SHIELD GRID</span>
+        <span class="hud-mini__value">47<small>%</small></span>
+        <span class="hud-mini__dots" aria-hidden="true"></span>
+      </article>
+
+      <article class="hud-mini">
+        <span class="hud-mini__bar" aria-hidden="true"></span>
+        <span class="hud-mini__label">SIGNAL LOCK</span>
+        <span class="hud-mini__value">99<small>%</small></span>
+        <span class="hud-mini__dots" aria-hidden="true"></span>
+      </article>
+
+      <article class="hud-mini">
+        <span class="hud-mini__bar" aria-hidden="true"></span>
+        <span class="hud-mini__label">AUX FLOW</span>
+        <span class="hud-mini__value">63<small>%</small></span>
+        <span class="hud-mini__dots" aria-hidden="true"></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       02 / LOAD
+       ===================================================== -->
+  <section class="vis-section" id="load" aria-labelledby="vis-load-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">02</span>
+      <div>
+        <h2 id="vis-load-title">Load &amp; telemetry</h2>
+        <p>Circular rings, segmented bars and striped progress tracks.</p>
+      </div>
+      <span class="vis-head__tag">HUD / LOADING</span>
+    </header>
+
+    <div class="vis-grid vis-grid--load">
+      <article class="vis-panel">
+        <div class="vis-panel__head"><span>Circular load</span><span class="mono dim">RING / 04</span></div>
+        <div class="gauge-row">
+          <div class="gauge" data-var="--p:89">
+            <span class="gauge__ticks" aria-hidden="true"></span>
+            <span class="gauge__track" aria-hidden="true"></span>
+            <span class="gauge__ring" aria-hidden="true"></span>
+            <span class="gauge__core"><strong>89<small>%</small></strong><em>LOADING</em></span>
+            <span class="gauge__cap">UPLINK</span>
+          </div>
+          <div class="gauge" data-var="--p:76">
+            <span class="gauge__ticks" aria-hidden="true"></span>
+            <span class="gauge__track" aria-hidden="true"></span>
+            <span class="gauge__ring" aria-hidden="true"></span>
+            <span class="gauge__core"><strong>76<small>%</small></strong><em>LOADING</em></span>
+            <span class="gauge__cap">SYNC</span>
+          </div>
+          <div class="gauge gauge--info" data-var="--p:48">
+            <span class="gauge__ticks" aria-hidden="true"></span>
+            <span class="gauge__track" aria-hidden="true"></span>
+            <span class="gauge__ring" aria-hidden="true"></span>
+            <span class="gauge__core"><strong>48<small>%</small></strong><em>LOADING</em></span>
+            <span class="gauge__cap">MEMORY</span>
+          </div>
+          <div class="gauge gauge--danger" data-var="--p:24">
+            <span class="gauge__ticks" aria-hidden="true"></span>
+            <span class="gauge__track" aria-hidden="true"></span>
+            <span class="gauge__ring" aria-hidden="true"></span>
+            <span class="gauge__core"><strong>24<small>%</small></strong><em>LOADING</em></span>
+            <span class="gauge__cap">THERMAL</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="vis-panel">
+        <div class="vis-panel__head"><span>Segmented bars</span><span class="mono dim">BAR / 04</span></div>
+        <div class="load-list">
+          <div class="loadbar">
+            <div class="loadbar__top"><span>SYS.SYNC</span><b>64%</b></div>
+            <div class="loadbar__track loadbar__track--blocks"><i data-var="--p:64"></i></div>
+          </div>
+          <div class="loadbar loadbar--danger">
+            <div class="loadbar__top"><span>DECRYPT</span><b>38%</b></div>
+            <div class="loadbar__track loadbar__track--diag"><i data-var="--p:38"></i></div>
+          </div>
+          <div class="loadbar">
+            <div class="loadbar__top"><span>UPLINK</span><b>89%</b></div>
+            <div class="loadbar__track loadbar__track--slim"><i data-var="--p:89"></i></div>
+          </div>
+          <div class="loadbar loadbar--info">
+            <div class="loadbar__top"><span>POWER FLOW</span><b>76%</b></div>
+            <div class="loadbar__track loadbar__track--chevron"><i data-var="--p:76"></i></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       03 / BRUTALIST
+       ===================================================== -->
+  <section class="vis-section" id="mono" aria-labelledby="vis-mono-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">03</span>
+      <div>
+        <h2 id="vis-mono-title">Monochrome marks</h2>
+        <p>Outline type, barcode rhythm, wireframe geometry and hazard wedges.</p>
+      </div>
+      <span class="vis-head__tag">BRUTALIST / TYPE</span>
+    </header>
+
+    <div class="brutal">
+      <div class="brutal__grid">
+        <div class="brutal__left">
+          <div class="brutal__display">
+            <p class="brutal__overline">CONTROL IS ETERNAL / 2086</p>
+            <p class="brutal__type"><span>SIGNAL</span><em>CONTROL</em></p>
+            <div class="brutal__meta">
+              <span>SECTOR // 07</span>
+              <span>GRID // 19</span>
+              <span>ETERNAL // 2086</span>
+            </div>
+          </div>
+
+          <div class="brutal__barcode">
+            <div class="barcode barcode--mono" aria-hidden="true"></div>
+            <p>SECTOR // CONTROL // 2086</p>
+          </div>
+
+          <div class="brutal__social">
+            <span class="social-pill"><span class="ico" data-icon="mail"></span>COMMS / @SECTOR</span>
+            <span class="social-pill social-pill--fill"><span class="ico" data-icon="globe"></span>NET / SECTOR</span>
+            <span class="social-pill"><span class="ico" data-icon="wifi"></span>RELAY / 078 920 3987</span>
+            <span class="social-pill"><span class="ico" data-icon="play"></span>FEED / SECTOR</span>
+          </div>
+        </div>
+
+        <div class="brutal__right">
+          <div class="brutal__marks">
+            <div class="mark-card">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="42"/>
+                <circle cx="60" cy="60" r="28" stroke-dasharray="3 5"/>
+                <path d="M60 6v22M60 92v22M6 60h22M92 60h22"/>
+                <circle cx="60" cy="60" r="3" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>MARK // X-07</span>
+            </div>
+            <div class="mark-card">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle cx="70" cy="70" r="52"/>
+                <ellipse cx="70" cy="70" rx="25" ry="52"/>
+                <ellipse cx="70" cy="70" rx="52" ry="19"/>
+                <path d="M18 70h104M70 18v104"/>
+                <path d="M34 34l72 72M106 34 34 106" opacity=".45"/>
+              </svg>
+              <span>GRID // 07</span>
+            </div>
+            <div class="mark-card">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <ellipse cx="60" cy="60" rx="9" ry="22"/>
+                <ellipse cx="60" cy="60" rx="17" ry="34" transform="rotate(5 60 60)" stroke-dasharray="30 4"/>
+                <ellipse cx="60" cy="60" rx="25" ry="44" transform="rotate(-4 60 60)"/>
+                <ellipse cx="60" cy="60" rx="33" ry="52" transform="rotate(3 60 60)" stroke-dasharray="44 6"/>
+                <path d="M18 60c0-24 19-43 42-43s42 19 42 43"/>
+              </svg>
+              <span>IDENT // 7F3A</span>
+            </div>
+            <div class="mark-card">
+              <svg viewBox="0 0 140 120" aria-hidden="true">
+                <defs>
+                  <pattern id="visHexPattern" width="40" height="34.7" patternUnits="userSpaceOnUse">
+                    <path d="M20 0 40 11.5v23L20 46.1 0 34.6v-23Z"/>
+                  </pattern>
+                </defs>
+                <rect x="8" y="8" width="124" height="104" fill="url(#visHexPattern)" stroke="none"/>
+              </svg>
+              <span>HEX // 0x7F</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brutal__strip">
+          <div class="brutal__hazard" aria-hidden="true"><span class="hazard-tri"></span></div>
+          <div class="brutal__ruler" aria-hidden="true"><span>SCALE // 01</span></div>
+          <div class="brutal__dots" aria-hidden="true"></div>
+          <div class="brutal__coords">
+            <p>42°00'16.7"N<br>42°00'03.6"E</p>
+            <p class="brutal__micro">CYCLE 07 // 18:30</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       04 / ALERT
+       ===================================================== -->
+  <section class="vis-section" id="alert" aria-labelledby="vis-alert-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">04</span>
+      <div>
+        <h2 id="vis-alert-title">Breach alert</h2>
+        <p>Red alert typography, hazard glyphs, badge variants and binary readouts.</p>
+      </div>
+      <span class="vis-head__tag">ALERT / RED</span>
+    </header>
+
+    <div class="breach">
+      <div class="breach__bar"><span>ALERT // 0xDEAD</span><span>UNAUTHORIZED SIGNAL</span><span>05 DEC 2026</span></div>
+
+      <div class="breach__grid">
+        <div class="breach__main">
+          <div class="breach__copy">
+            <p class="breach__kicker">ACCESS DENIED</p>
+            <h3 class="breach__title" data-text="SIGNAL BREACH">SIGNAL BREACH</h3>
+            <p class="breach__text">Perimeter integrity lost. The control core is isolating the compromised relay and rotating all keys.</p>
+            <div class="breach__actions">
+              <button class="breach-btn breach-btn--solid" type="button">Abort</button>
+              <button class="breach-btn" type="button">Trace</button>
+              <button class="breach-btn" type="button">Purge</button>
+            </div>
+          </div>
+
+          <div class="breach__glyph" aria-hidden="true">
+            <svg viewBox="0 0 200 180">
+              <defs>
+                <pattern id="visAlertStripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                  <rect width="16" height="16" fill="#080005"/>
+                  <rect width="8" height="16" fill="#ff2038"/>
+                </pattern>
+              </defs>
+              <path d="M100 8 192 172H8L100 8Z" fill="url(#visAlertStripes)" stroke="#080005" stroke-width="7"/>
+              <path d="M105 58 70 112h24l-8 34 36-54h-24l7-34Z" fill="#080005"/>
+            </svg>
+          </div>
+
+          <pre class="breach__binary" aria-hidden="true">01001010 01000110 01001000
+01100101 01101100 01101001
+01111000 00100000 01101110
+01001111 01000100 01000101
+01000011 01001111 01000100
+01000101 00100000 01000010
+01010010 01000101 01000001
+01000011 01001000 00101110</pre>
+        </div>
+
+        <div class="breach__side">
+          <div class="breach__badges" aria-hidden="true">
+            <span class="breach-badge"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></span>
+            <span class="breach-badge breach-badge--outline"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></span>
+            <span class="breach-badge breach-badge--round"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></span>
+            <span class="breach-badge breach-badge--layered"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></span>
+          </div>
+
+          <div class="breach__readout">
+            <div class="breach__readline"><span>TRACE</span><i data-var="--w:78%"></i><b>78%</b></div>
+            <div class="breach__readline"><span>INTRUSION</span><i data-var="--w:42%"></i><b>42%</b></div>
+            <div class="breach__readline"><span>ISOLATION</span><i data-var="--w:91%"></i><b>91%</b></div>
+            <div class="breach__redact" aria-hidden="true"></div>
+            <p class="breach__micro">READING DATA… / SECTOR 04 / 0x7F3A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       05 / GLYPHS
+       ===================================================== -->
+  <section class="vis-section" id="glyphs" aria-labelledby="vis-glyphs-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">05</span>
+      <div>
+        <h2 id="vis-glyphs-title">Glyph matrix</h2>
+        <p>Radar rings, target locks, hexagonal nodes and relay marks.</p>
+      </div>
+      <span class="vis-head__tag">GLYPHS / 08</span>
+    </header>
+
+    <div class="glyph-grid">
+      <article class="glyph-tile">
+        <svg class="glyph glyph--spin" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-radar"></use></svg>
+        <div><strong>RADAR</strong><span>SCAN // 360°</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-target"></use></svg>
+        <div><strong>TARGET</strong><span>LOCK // T-09</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-hex"></use></svg>
+        <div><strong>NODE</strong><span>HEX // 07</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-lock"></use></svg>
+        <div><strong>LOCK</strong><span>KEY // AES</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-scan"></use></svg>
+        <div><strong>SCAN</strong><span>PING // 42MS</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-x"></use></svg>
+        <div><strong>DENY</strong><span>X // 0x00</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-chevron"></use></svg>
+        <div><strong>VECTOR</strong><span>UP // 03</span></div>
+      </article>
+      <article class="glyph-tile">
+        <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><use href="#g-alert"></use></svg>
+        <div><strong>ALERT</strong><span>RED // 01</span></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="vis-batch">
+    <div>
+      <p class="eyebrow eyebrow--accent">BATCH 02 // MODULE SYSTEMS</p>
+      <p>Window banners, slanted campaign splits, info and media modules, platform selectors and a full campaign layout.</p>
+    </div>
+    <div class="vis-intro__tags" role="group" aria-label="Module systems">
+      <span><i>06</i>BANNERS</span>
+      <span><i>07</i>SPLIT</span>
+      <span><i>08</i>INFO</span>
+      <span><i>09</i>MEDIA</span>
+      <span><i>10</i>PLATFORM</span>
+      <span><i>11</i>CAMPAIGN</span>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       06 / BANNERS
+       ===================================================== -->
+  <section class="vis-section" id="banners" aria-labelledby="vis-banners-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">06</span>
+      <div>
+        <h2 id="vis-banners-title">Banner system</h2>
+        <p>Typographic stacks, marquee strips and window frames with image placeholders.</p>
+      </div>
+      <span class="vis-head__tag">BANNER / WINDOW</span>
+    </header>
+
+    <div class="banner-layout">
+      <div class="banner-type" aria-hidden="true">
+        <p class="banner-type__line banner-type__line--outline">SECTOR</p>
+        <p class="banner-type__line">SECTOR</p>
+        <p class="banner-type__line banner-type__line--small">SECTOR</p>
+        <span class="banner-type__block"></span>
+        <p class="banner-type__micro">BANNER SYSTEM // 01<br>NO SIGNAL / NO SURRENDER</p>
+      </div>
+
+      <div class="rw rw--banner">
+        <div class="rw__bar"><span>WINDOW TITLE</span><span>MODULE // 01</span></div>
+
+        <div class="red-marquee" aria-hidden="true">
+          <div class="red-marquee__track">
+            <span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b>
+          </div>
+          <div class="red-marquee__track">
+            <span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b>
+          </div>
+        </div>
+
+        <div class="rw__body banner-body">
+          <div class="red-img">
+            <span>IMG</span>
+          </div>
+          <div class="red-copy">
+            <p class="red-kicker">BANNER // SIGNAL</p>
+            <h3>BANNER TITLE</h3>
+            <p>DESCRIPTION — a concise line of copy for the banner module.</p>
+            <button class="red-btn red-btn--solid" type="button">Button</button>
+            <div class="red-mini">
+              <button class="red-btn red-btn--mini" type="button">01</button>
+              <button class="red-btn red-btn--mini" type="button">02</button>
+              <button class="red-btn red-btn--mini" type="button">03</button>
+              <button class="red-btn red-btn--mini" type="button">04</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="red-marquee red-marquee--reverse" aria-hidden="true">
+          <div class="red-marquee__track">
+            <span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b>
+          </div>
+          <div class="red-marquee__track">
+            <span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b><span>SECTOR ####</span><b>»»»</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       07 / SLANTED CAMPAIGN
+       ===================================================== -->
+  <section class="vis-section" id="split" aria-labelledby="vis-split-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">07</span>
+      <div>
+        <h2 id="vis-split-title">Slanted campaign</h2>
+        <p>Diagonal red/black split with a floating download bar, chevrons and barcode.</p>
+      </div>
+      <span class="vis-head__tag">SPLIT / HERO</span>
+    </header>
+
+    <div class="slant-hero">
+      <div class="slant-hero__chevrons" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="slant-hero__bar">
+        <div class="slant-hero__emblem" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><use href="#g-hex"></use></svg>
+        </div>
+        <div class="slant-hero__meta"><span>LOADING</span><b>TITLE</b></div>
+        <div class="slant-hero__status"><span>»»»</span> DOWNLOAD STATUS <span>«««</span></div>
+        <div class="slant-hero__barcode" aria-hidden="true"></div>
+      </div>
+
+      <p class="slant-hero__caption">CAMPAIGN SPLIT // 104°</p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       08 / INFO MODULES
+       ===================================================== -->
+  <section class="vis-section" id="info" aria-labelledby="vis-info-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">08</span>
+      <div>
+        <h2 id="vis-info-title">Info modules</h2>
+        <p>Description windows, input panels, warning glyphs and ext-link grids.</p>
+      </div>
+      <span class="vis-head__tag">INFO / FORMS</span>
+    </header>
+
+    <div class="info-layout">
+      <div class="rw">
+        <div class="rw__bar"><span>DESCRIPTION</span><span>INFO // 01</span></div>
+        <div class="rw__body info-desc">
+          <span class="red-corner" aria-hidden="true">↘</span>
+          <p class="red-kicker">DESCRIPTION</p>
+          <p class="info-title">SYSTEM MESSAGE</p>
+          <p class="red-copy-text">The control core has logged an unclassified signal from sector 04. Review the trace and decide whether to isolate the relay.</p>
+          <span class="red-rule" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="rw">
+        <div class="rw__bar"><span>INPUT INFORMATION</span><span>FORM // 02</span></div>
+        <div class="rw__body info-input">
+          <span class="red-corner" aria-hidden="true">↘</span>
+          <div class="red-warning" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></div>
+          <label class="red-label" for="visEmail">ENTER YOUR EMAIL</label>
+          <div class="red-input-row">
+            <input class="red-input" id="visEmail" type="email" placeholder="operator@sector-ui.example">
+            <button class="red-btn red-btn--solid" type="button">Send →</button>
+          </div>
+          <label class="red-check"><input type="checkbox"><span></span>I AGREE TO RECEIVE SIGNAL DATA</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="rw rw--links">
+      <div class="rw__bar"><span>EXT.LINK</span><span>GRID // 03</span></div>
+      <div class="rw__body">
+        <div class="ext-grid">
+          <span class="ext-tile"><span>EXT.LINK 01 <i>↘</i></span><b>PLATFORM</b></span>
+          <span class="ext-tile"><span>EXT.LINK 02 <i>↘</i></span><b>PLATFORM</b></span>
+          <span class="ext-tile"><span>EXT.LINK 03 <i>↘</i></span><b>PLATFORM</b></span>
+          <span class="ext-tile"><span>EXT.LINK 04 <i>↘</i></span><b>PLATFORM</b></span>
+          <span class="ext-tile"><span>EXT.LINK 05 <i>↘</i></span><b>PLATFORM</b></span>
+          <span class="ext-tile"><span>EXT.LINK 06 <i>↘</i></span><b>PLATFORM</b></span>
+        </div>
+        <div class="link-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       09 / MEDIA MODULES
+       ===================================================== -->
+  <section class="vis-section" id="media" aria-labelledby="vis-media-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">09</span>
+      <div>
+        <h2 id="vis-media-title">Media modules</h2>
+        <p>File cards, tab strips, pagination and download status blocks.</p>
+      </div>
+      <span class="vis-head__tag">MEDIA / FILES</span>
+    </header>
+
+    <div class="media-ui">
+      <div class="media-tabs" role="group" aria-label="Media filters">
+        <button class="is-active" type="button" aria-pressed="true">SIGNAL 01</button>
+        <button type="button" aria-pressed="false">SIGNAL 02</button>
+        <button type="button" aria-pressed="false">SIGNAL 03</button>
+        <button type="button" aria-pressed="false">SIGNAL 04</button>
+        <button type="button" aria-pressed="false">SIGNAL 05</button>
+        <button type="button" aria-pressed="false">SIGNAL 06</button>
+      </div>
+
+      <div class="media-pages" aria-hidden="true">
+        <span class="is-active">PAGE / 01</span><span>PAGE / 02</span><span>PAGE / 03</span><span>PAGE / 04</span><span>PAGE / 05</span>
+      </div>
+
+      <div class="media-cards">
+        <article class="media-card">
+          <div class="rw__bar"><span>FILE NUMBER</span><span>01</span></div>
+          <div class="red-img"><span>IMG</span><button class="red-action" type="button">ACTION</button></div>
+          <div class="media-card__foot"><span>FILE NAME</span><b>SUBTITLE</b><small>DOWNLOAD STATUS ####</small></div>
+        </article>
+
+        <article class="media-card media-card--active">
+          <div class="rw__bar"><span>FILE NUMBER</span><span>02</span></div>
+          <div class="red-img"><span>IMG</span><button class="red-action" type="button">ACTION</button></div>
+          <div class="media-card__foot"><span>FILE NAME</span><b>SUBTITLE</b><small>DOWNLOAD STATUS ####</small></div>
+        </article>
+
+        <article class="media-card">
+          <div class="rw__bar"><span>FILE NUMBER</span><span>03</span></div>
+          <div class="red-img"><span>IMG</span><button class="red-action" type="button">ACTION</button></div>
+          <div class="media-card__foot"><span>FILE NAME</span><b>SUBTITLE</b><small>DOWNLOAD STATUS ####</small></div>
+        </article>
+      </div>
+
+      <div class="media-pager">
+        <button type="button" aria-label="Previous" data-media-prev>‹</button>
+        <span>## OF ##</span>
+        <button type="button" aria-label="Next" data-media-next>›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       10 / PLATFORM SELECTOR
+       ===================================================== -->
+  <section class="vis-section" id="platform" aria-labelledby="vis-platform-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">10</span>
+      <div>
+        <h2 id="vis-platform-title">Platform selector</h2>
+        <p>Window groups, tall file posters, platform rows and ext-link tiles.</p>
+      </div>
+      <span class="vis-head__tag">PLATFORM / GRID</span>
+    </header>
+
+    <div class="platform-ui">
+      <div class="platform-posters">
+        <article class="poster-card">
+          <div class="rw__bar"><span>TITLE ####</span><span>01</span></div>
+          <div class="red-img"><span>IMG</span></div>
+          <div class="poster-card__foot"><span>FILE NAME</span><small>SECTOR #### / 01</small></div>
+        </article>
+        <article class="poster-card">
+          <div class="rw__bar"><span>TITLE ####</span><span>02</span></div>
+          <div class="red-img"><span>IMG</span></div>
+          <div class="poster-card__foot"><span>FILE NAME</span><small>SECTOR #### / 02</small></div>
+        </article>
+      </div>
+
+      <div class="platform-side">
+        <div class="platform-row">
+          <article class="platform-file"><span>GAME</span><b>FILE NAME</b></article>
+          <article class="platform-file"><span>GAME</span><b>FILE NAME</b></article>
+          <article class="platform-file"><span>GAME</span><b>FILE NAME</b></article>
+        </div>
+
+        <div class="rw">
+          <div class="rw__bar"><span>PLATFORM</span><span>SELECT // 04</span></div>
+          <div class="rw__body platform-list">
+            <span>PC / WINDOWS <i>↘</i></span>
+            <span>MAC / OSX <i>↘</i></span>
+            <span>LINUX / DEB <i>↘</i></span>
+            <span>WEB / WASM <i>↘</i></span>
+          </div>
+        </div>
+
+        <div class="rw">
+          <div class="rw__bar"><span>EXT.LINK</span><span>GRID // 05</span></div>
+          <div class="rw__body">
+            <div class="ext-grid ext-grid--4">
+              <span class="ext-tile"><span>EXT.LINK 01 <i>↘</i></span><b>PLATFORM</b></span>
+              <span class="ext-tile"><span>EXT.LINK 02 <i>↘</i></span><b>PLATFORM</b></span>
+              <span class="ext-tile"><span>EXT.LINK 03 <i>↘</i></span><b>PLATFORM</b></span>
+              <span class="ext-tile"><span>EXT.LINK 04 <i>↘</i></span><b>PLATFORM</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       11 / CAMPAIGN
+       ===================================================== -->
+  <section class="vis-section" id="campaign" aria-labelledby="vis-campaign-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">11</span>
+      <div>
+        <h2 id="vis-campaign-title">Signal campaign</h2>
+        <p>Full-bleed accent block with newsletter window, social tiles and partner marks.</p>
+      </div>
+      <span class="vis-head__tag">CAMPAIGN / ACCENT</span>
+    </header>
+
+    <div class="campaign">
+      <div class="campaign__grid">
+        <div class="campaign__visual">
+          <div class="campaign__sigil" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="campaign__word">SECTOR</p>
+          <p class="campaign__micro">JOIN THE NETWORK // 2086</p>
+        </div>
+
+        <div class="campaign__panel">
+          <div class="campaign-window">
+            <div class="campaign-window__bar"><span>JOIN THE SIGNAL</span><span>INFO MODULE</span></div>
+            <div class="campaign-window__body">
+              <p class="campaign-window__kicker">SIGNAL SUBSCRIPTION</p>
+              <h3>SIGN UP FOR THE OFFICIAL SECTOR UI NEWSLETTER</h3>
+              <p>Be the first to receive grid updates, module drops and release notes — delivered directly to your inbox.</p>
+              <div class="campaign-form">
+                <label for="campaignEmail">ENTER YOUR EMAIL ADDRESS</label>
+                <div class="campaign-form__row">
+                  <input id="campaignEmail" type="email" placeholder="operator@sector-ui.example">
+                  <button type="button">Submit →</button>
+                </div>
+                <label class="campaign-check"><input type="checkbox"><span></span>I AGREE TO RECEIVE SIGNAL DATA AND CONFIRM I AM 18 OR OLDER.</label>
+              </div>
+            </div>
+            <div class="campaign-window__warn" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="campaign__links">
+        <div class="campaign__group">
+          <p class="campaign__label">FIND US ON</p>
+          <div class="campaign__social">
+            <a href="#"><span class="ico" data-icon="mail"></span>COMMS</a>
+            <a href="#"><span class="ico" data-icon="globe"></span>NET</a>
+            <a href="#"><span class="ico" data-icon="wifi"></span>RELAY</a>
+            <a href="#"><span class="ico" data-icon="play"></span>FEED</a>
+          </div>
+        </div>
+
+        <div class="campaign__group">
+          <p class="campaign__label">PARTNERS</p>
+          <div class="campaign__partners">
+            <span>NODE//01</span>
+            <span>GRIDWORKS</span>
+            <span>RELAY</span>
+            <span>ORBIT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="campaign__legal">
+        <a href="#">TERMS OF USE</a>
+        <a href="#">PRIVACY POLICY</a>
+        <a href="#">CAREERS</a>
+        <a href="#">USER AGREEMENT</a>
+        <a href="#">FAN GUIDELINES</a>
+        <a href="#">COOKIE POLICY</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="vis-batch">
+    <div>
+      <p class="eyebrow eyebrow--accent">BATCH 03 // PAGE MODULES</p>
+      <p>News feeds, project grids, colour cards, brand screens, platform selectors and terminal-style welcome pages.</p>
+    </div>
+    <div class="vis-intro__tags" role="group" aria-label="Page module systems">
+      <span><i>12</i>NEWS</span>
+      <span><i>13</i>PROJECTS</span>
+      <span><i>14</i>PALETTE</span>
+      <span><i>15</i>BRAND</span>
+      <span><i>16</i>PLATFORM</span>
+      <span><i>17</i>WELCOME</span>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       12 / NEWS & DETAILS
+       ===================================================== -->
+  <section class="vis-section" id="news" aria-labelledby="vis-news-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">12</span>
+      <div>
+        <h2 id="vis-news-title">News &amp; details</h2>
+        <p>Category tabs, stacked news cards, detail strips and metadata rows.</p>
+      </div>
+      <span class="vis-head__tag">NEWS / DETAILS</span>
+    </header>
+
+    <div class="news-tabs" role="group" aria-label="News categories">
+      <button class="is-active" type="button" aria-pressed="true">BRIEFING</button>
+      <button type="button" aria-pressed="false">ARCHIVE</button>
+      <button type="button" aria-pressed="false">NETWORK</button>
+      <button type="button" aria-pressed="false">OPERATORS</button>
+      <button type="button" aria-pressed="false">LATEST</button>
+    </div>
+
+    <div class="news-layout">
+      <div class="rw news-window">
+        <div class="rw__bar"><span>NEWS LIST</span><span>FEED // 03</span></div>
+        <div class="rw__body news-list">
+          <article class="news-item">
+            <div class="red-img red-img--news"><span>IMG</span></div>
+            <div class="news-item__foot"><span>WHAT'S NEW IN THE SIGNAL UPDATE</span><i>↘</i></div>
+          </article>
+          <article class="news-item">
+            <div class="red-img red-img--news"><span>IMG</span></div>
+            <div class="news-item__foot"><span>NEON DISTRICT AFTER DARK</span><i>↘</i></div>
+          </article>
+          <article class="news-item">
+            <div class="red-img red-img--news"><span>IMG</span></div>
+            <div class="news-item__foot"><span>THE NEW OPERATOR PROTOCOL</span><i>↘</i></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="rw news-window news-window--detail">
+        <div class="rw__bar"><span>DETAILS</span><span>FILE // 07</span></div>
+        <div class="rw__body news-detail">
+          <div class="news-strip" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <button class="news-play" type="button"><span>▶</span>PLAY VIDEO</button>
+
+          <div class="news-detail__body">
+            <p class="red-kicker">FEATURED // 01</p>
+            <h3>NEON DISTRICT: SIGNAL UPDATE</h3>
+
+            <div class="news-cols">
+              <div class="rw news-desc">
+                <div class="rw__bar"><span>DESCRIPTION</span><span>↘</span></div>
+                <div class="rw__body">
+                  <p>A new signal is moving through the Neon District. Trace the route, unlock the relay and meet the operators behind the next chapter of the grid.</p>
+                </div>
+              </div>
+
+              <div class="rw news-links">
+                <div class="rw__bar"><span>ADDITIONAL LINKS</span><span>↘</span></div>
+                <div class="rw__body news-linkgrid">
+                  <span>TEXT LINK <i>↘</i></span>
+                  <span>TEXT LINK <i>↘</i></span>
+                  <span>TEXT LINK <i>↘</i></span>
+                  <span>TEXT LINK <i>↘</i></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="news-meta">
+              <span>RELEASE <b>2086</b></span>
+              <span>SEASON <b>01</b></span>
+              <span>RATING <b>18+</b></span>
+              <span>FILE <b>#07</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       13 / PROJECT GRID
+       ===================================================== -->
+  <section class="vis-section" id="projects" aria-labelledby="vis-projects-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">13</span>
+      <div>
+        <h2 id="vis-projects-title">Project grid</h2>
+        <p>Four-up cards with project bars, placeholder media and ext-link footers.</p>
+      </div>
+      <span class="vis-head__tag">PROJECTS / GRID</span>
+    </header>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="rw__bar"><span>PROJECT NAME</span><span>↗</span></div>
+        <div class="red-img"><span>IMG</span></div>
+        <div class="project-card__foot"><span>EXT.LINK // 01</span><small>OPEN PROJECT ↗</small></div>
+      </article>
+      <article class="project-card">
+        <div class="rw__bar"><span>PROJECT NAME</span><span>↗</span></div>
+        <div class="red-img"><span>IMG</span></div>
+        <div class="project-card__foot"><span>EXT.LINK // 02</span><small>OPEN PROJECT ↗</small></div>
+      </article>
+      <article class="project-card">
+        <div class="rw__bar"><span>PROJECT NAME</span><span>↗</span></div>
+        <div class="red-img"><span>IMG</span></div>
+        <div class="project-card__foot"><span>EXT.LINK // 03</span><small>OPEN PROJECT ↗</small></div>
+      </article>
+      <article class="project-card">
+        <div class="rw__bar"><span>PROJECT NAME</span><span>↗</span></div>
+        <div class="red-img"><span>IMG</span></div>
+        <div class="project-card__foot"><span>EXT.LINK // 04</span><small>OPEN PROJECT ↗</small></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       14 / PALETTE
+       ===================================================== -->
+  <section class="vis-section" id="palette" aria-labelledby="vis-palette-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">14</span>
+      <div>
+        <h2 id="vis-palette-title">Signal palette</h2>
+        <p>Six clipped colour cards. Click any card to copy its hex value.</p>
+      </div>
+      <span class="vis-head__tag">COLOUR / TOKENS</span>
+    </header>
+
+    <div class="palette-grid">
+      <button class="palette-card" type="button" data-var="--sw:#ff2038" data-copy="#FF2038">
+        <span class="palette-card__label">SIGNAL RED</span>
+        <span class="palette-card__swatch"></span>
+        <span class="palette-card__hex">#FF2038 <i>copy</i></span>
+      </button>
+      <button class="palette-card" type="button" data-var="--sw:#ffc400" data-copy="#FFC400">
+        <span class="palette-card__label">CAUTION YELLOW</span>
+        <span class="palette-card__swatch"></span>
+        <span class="palette-card__hex">#FFC400 <i>copy</i></span>
+      </button>
+      <button class="palette-card" type="button" data-var="--sw:#28e0ff" data-copy="#28E0FF">
+        <span class="palette-card__label">UPLINK CYAN</span>
+        <span class="palette-card__swatch"></span>
+        <span class="palette-card__hex">#28E0FF <i>copy</i></span>
+      </button>
+      <button class="palette-card" type="button" data-var="--sw:#a8ff3e" data-copy="#A8FF3E">
+        <span class="palette-card__label">ACID GREEN</span>
+        <span class="palette-card__swatch"></span>
+        <span class="palette-card__hex">#A8FF3E <i>copy</i></span>
+      </button>
+      <button class="palette-card palette-card--light" type="button" data-var="--sw:#f2efe3" data-copy="#F2EFE3">
+        <span class="palette-card__label">BONE WHITE</span>
+        <span class="palette-card__swatch"></span>
+        <span class="palette-card__hex">#F2EFE3 <i>copy</i></span>
+      </button>
+      <button class="palette-card palette-card--dark" type="button" data-var="--sw:#0f1013" data-copy="#0F1013">
+        <span class="palette-card__label">VOID BLACK</span>
+        <span class="palette-card__swatch"></span>
+        <span class="palette-card__hex">#0F1013 <i>copy</i></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       15 / BRAND SPLIT
+       ===================================================== -->
+  <section class="vis-section" id="brand" aria-labelledby="vis-brand-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">15</span>
+      <div>
+        <h2 id="vis-brand-title">Brand split</h2>
+        <p>Red/black split, repeated wordmarks, halftone masks and an end screen.</p>
+      </div>
+      <span class="vis-head__tag">BRAND / END</span>
+    </header>
+
+    <div class="brandsplit">
+      <div class="brandsplit__red">
+        <div class="brandsplit__chevrons" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="brandsplit__words" aria-hidden="true">
+          <span>SECTOR</span><span>SECTOR</span><span>SECTOR</span>
+        </div>
+        <p class="brandsplit__micro">TRANSMISSION // 2086<br>NO SIGNAL / NO SURRENDER</p>
+      </div>
+
+      <div class="brandsplit__black">
+        <div class="brandsplit__words brandsplit__words--dark" aria-hidden="true">
+          <span>SECTOR</span><span>SECTOR</span><span>SECTOR</span>
+        </div>
+        <div class="brandsplit__barcode" aria-hidden="true"></div>
+        <p class="brandsplit__micro">CONTROL IS ETERNAL<br>GRID 07 // 0x7F3A</p>
+      </div>
+
+      <div class="brandsplit__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor">
+          <path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke-width="1.2"/>
+          <path d="M27 14H16v6h8v6H14" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="endscreen">
+      <span class="endscreen__tag">END OF CHAPTER // 07</span>
+      <p>END OF TRANSMISSION</p>
+      <div class="endscreen__bar" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       16 / PLATFORM MATRIX
+       ===================================================== -->
+  <section class="vis-section" id="matrix" aria-labelledby="vis-matrix-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">16</span>
+      <div>
+        <h2 id="vis-matrix-title">Platform matrix</h2>
+        <p>Edition selector, platform tabs and store tiles inside a two-tone shell.</p>
+      </div>
+      <span class="vis-head__tag">PLATFORM / STORE</span>
+    </header>
+
+    <div class="matrix">
+      <div class="matrix__band">
+        <span>CHOOSE PLATFORM</span>
+        <b>MODULE LOADED 100%</b>
+        <i aria-hidden="true">»»»</i>
+      </div>
+
+      <div class="matrix__body">
+        <div class="matrix__editions">
+          <article class="edition">
+            <div class="rw__bar"><span>PREVIEW</span><span>01</span></div>
+            <div class="red-img"><span>IMG</span></div>
+            <div class="edition__foot"><span>CORE EDITION</span><small>BASE // 01</small></div>
+          </article>
+          <article class="edition">
+            <div class="rw__bar"><span>PREVIEW</span><span>02</span></div>
+            <div class="red-img"><span>IMG</span></div>
+            <div class="edition__foot"><span>EXPANSION</span><small>ADD-ON // 02</small></div>
+          </article>
+        </div>
+
+        <div class="matrix__select">
+          <div class="matrix__editions-row">
+            <button class="matrix__edition" type="button" aria-pressed="false"><span>EXPANSION</span><b>X2</b></button>
+            <button class="matrix__edition is-active" type="button" aria-pressed="true"><span>BUNDLE</span><b>X2</b></button>
+            <button class="matrix__edition" type="button" aria-pressed="false"><span>PREMIUM</span><b>X1</b></button>
+          </div>
+
+          <div class="matrix__platforms">
+            <span>SELECT PLATFORM</span>
+            <button class="is-active" type="button" aria-pressed="true">PC</button>
+            <button type="button" aria-pressed="false">WEB</button>
+            <button type="button" aria-pressed="false">CONSOLE</button>
+          </div>
+
+          <div class="matrix__stores">
+            <span class="store-tile"><span>STORE 01 <i>↘</i></span><b>CLIENT</b></span>
+            <span class="store-tile"><span>STORE 02 <i>↘</i></span><b>WEB</b></span>
+            <span class="store-tile"><span>STORE 03 <i>↘</i></span><b>PACKAGE</b></span>
+            <span class="store-tile"><span>STORE 04 <i>↘</i></span><b>SOURCE</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       17 / WELCOME TERMINAL
+       ===================================================== -->
+  <section class="vis-section" id="welcome" aria-labelledby="vis-welcome-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">17</span>
+      <div>
+        <h2 id="vis-welcome-title">Welcome terminal</h2>
+        <p>Protocol strip, title fields, description block and parameter readout.</p>
+      </div>
+      <span class="vis-head__tag">TERMINAL / WELCOME</span>
+    </header>
+
+    <div class="welcome">
+      <div class="welcome__protocol">
+        <span>PROTOCOL 01001010 01000110 01001000 01100101 01101100 01101001 01111000</span>
+        <span>SECTOR // 0x7F3A</span>
+      </div>
+
+      <div class="welcome__grid">
+        <div class="welcome__side">
+          <div class="welcome__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor">
+              <path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke-width="1.2"/>
+              <path d="M27 14H16v6h8v6H14" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div class="welcome__params">
+            <span>OPERATOR <b>K. VOSS</b></span>
+            <span>CLEARANCE <b>LVL 05</b></span>
+            <span>SESSION <b>SECURE</b></span>
+            <span>NODE <b>01</b></span>
+          </div>
+          <div class="welcome__barcode" aria-hidden="true"></div>
+        </div>
+
+        <div class="welcome__form">
+          <div class="rw__bar"><span>TITLE</span><span>TITLE</span></div>
+          <div class="rw__bar"><span>SUBTITLE</span><span>SUBTITLE</span></div>
+          <div class="rw__body">
+            <p class="red-kicker">DESCRIPTION</p>
+            <p class="welcome__copy">Welcome back, operator. The grid is holding steady. Verify your session, review the latest transmissions and resume control.</p>
+            <button class="red-btn red-btn--solid" type="button">Enter terminal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome__bottom">
+        <span>WELCOME PAGE</span>
+        <span>END OF CHAPTER // 07</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="vis-batch">
+    <div>
+      <p class="eyebrow eyebrow--accent">BATCH 04 // HARDWARE &amp; START</p>
+      <p>Yellow control decks, warning systems, schematics and a start-page hero without any source artwork or platform logos.</p>
+    </div>
+    <div class="vis-intro__tags" role="group" aria-label="Hardware systems">
+      <span><i>18</i>DECK</span>
+      <span><i>19</i>WARNING</span>
+      <span><i>20</i>START</span>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       18 / CONTROL DECK
+       ===================================================== -->
+  <section class="vis-section" id="deck" aria-labelledby="vis-deck-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">18</span>
+      <div>
+        <h2 id="vis-deck-title">Control deck</h2>
+        <p>Yellow hardware panels: sliders, rows, gauges, keypad, triangles and radial controls.</p>
+      </div>
+      <span class="vis-head__tag">HARDWARE / YELLOW</span>
+    </header>
+
+    <div class="deck">
+      <div class="deck__top"><span>CONTROL SURFACE // 18</span><span>DECK / YELLOW</span></div>
+
+      <div class="deck__grid">
+        <article class="deck-card deck-card--sliders">
+          <div class="deck-card__head"><span>OVERLOAD</span><span>TOP</span></div>
+          <div class="deck-sliders">
+            <div class="deck-slider">
+              <span>A</span>
+              <div class="deck-slider__track"><i data-var="--v:72"></i><b data-var="--v:72"></b></div>
+              <small>LVL 2</small>
+            </div>
+            <div class="deck-slider">
+              <span>B</span>
+              <div class="deck-slider__track"><i data-var="--v:38"></i><b data-var="--v:38"></b></div>
+              <small>LVL 1</small>
+            </div>
+          </div>
+          <div class="deck-slider deck-slider--hz">
+            <span>LEVEL</span>
+            <div class="deck-slider__track"><i data-var="--v:64"></i><b data-var="--v:64"></b></div>
+            <small>64</small>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--rows">
+          <div class="deck-card__head"><span>CONTROL ROWS</span><span>03</span></div>
+          <div class="deck-row">
+            <span class="deck-avatar">×</span>
+            <span class="deck-row__meta"><span>R14</span><b>ON / STOP</b></span>
+            <button class="deck-btn" type="button">01</button>
+            <button class="deck-btn" type="button">02</button>
+          </div>
+          <div class="deck-row">
+            <span class="deck-avatar">×</span>
+            <span class="deck-row__meta"><span>R14</span><b>ON / STOP</b></span>
+            <button class="deck-btn" type="button">03</button>
+            <button class="deck-btn" type="button">04</button>
+          </div>
+          <div class="deck-row">
+            <span class="deck-avatar">×</span>
+            <span class="deck-row__meta"><span>R14</span><b>ON / STOP</b></span>
+            <button class="deck-btn" type="button">05</button>
+            <button class="deck-btn" type="button">06</button>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--windows">
+          <div class="deck-card__head"><span>WINDOW GROUPS</span><span>02</span></div>
+          <div class="deck-window">
+            <span class="deck-window__tag">WINDOW_ONE</span>
+            <div class="deck-window__body"><span>×</span><p>EXAMPLE TEXT<br><small>YOUR TEXT HERE</small></p></div>
+          </div>
+          <div class="deck-window">
+            <span class="deck-window__tag">WINDOW_TWO</span>
+            <div class="deck-window__body"><span>×</span><p>EXAMPLE TEXT<br><small>YOUR TEXT HERE</small></p></div>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--gauges">
+          <div class="deck-card__head"><span>GAUGES</span><span>03</span></div>
+          <div class="deck-gauges">
+            <div class="deck-gauge"><strong>074</strong><small>LOADING<br>EXAMPLE</small></div>
+            <div class="deck-gauge"><strong>071</strong><small>LOADING<br>EXAMPLE</small></div>
+            <div class="deck-gauge"><strong>063</strong><small>LOADING<br>EXAMPLE</small></div>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--keys">
+          <div class="deck-card__head"><span>KEYPAD</span><span>09</span></div>
+          <div class="deck-keypad">
+            <button type="button">B9</button><button type="button">▼</button><button type="button">U2</button>
+            <button type="button">F5</button><button type="button">×</button><button type="button">L3</button>
+            <button type="button">H7</button><button type="button">◐</button><button type="button">N8</button>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--triangles">
+          <div class="deck-card__head"><span>TRIANGLE CONTROLS</span><span>06</span></div>
+          <div class="deck-triangles">
+            <span class="deck-tri"><i>△</i><small>F55</small></span>
+            <span class="deck-tri deck-tri--solid"><i>▽</i><small>F1-X</small></span>
+            <span class="deck-tri"><i>◯</i><small>H-54</small></span>
+            <span class="deck-tri"><i>H3</i><small>3R</small></span>
+            <span class="deck-tri deck-tri--solid"><i>FE3</i><small>7G</small></span>
+            <span class="deck-tri"><i>›‹</i><small>XV</small></span>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--radials">
+          <div class="deck-card__head"><span>RADIAL CONTROLS</span><span>06</span></div>
+          <div class="deck-radials">
+            <span class="deck-radial">+</span>
+            <span class="deck-radial">×</span>
+            <span class="deck-radial deck-radial--solid">◇</span>
+            <span class="deck-radial">„</span>
+            <span class="deck-radial deck-radial--solid">F3</span>
+            <span class="deck-radial">◎</span>
+          </div>
+        </article>
+
+        <article class="deck-card deck-card--status">
+          <div class="deck-card__head"><span>STATUS STRIP</span><span>LIVE</span></div>
+          <div class="deck-status">
+            <span><b>74</b>CPU</span>
+            <span><b>71</b>MEM</span>
+            <span><b>63</b>THERMAL</span>
+          </div>
+          <div class="deck-bars">
+            <i data-var="--v:74"></i><i data-var="--v:71"></i><i data-var="--v:63"></i><i data-var="--v:48"></i><i data-var="--v:89"></i>
+          </div>
+          <p class="deck-note">ALL CHANNELS WITHIN NOMINAL RANGE // 0x7F3A</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       19 / WARNING SYSTEM
+       ===================================================== -->
+  <section class="vis-section" id="warning" aria-labelledby="vis-warning-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">19</span>
+      <div>
+        <h2 id="vis-warning-title">Warning system</h2>
+        <p>Hazard triangles, vertical warning banners, breach split and disclaimer window.</p>
+      </div>
+      <span class="vis-head__tag">WARNING / RED</span>
+    </header>
+
+    <div class="warn-split">
+      <div class="warn-split__red">
+        <div class="warn-tri-row" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="warn-kicker">HOST BREACH // 0xDEAD</p>
+        <h3>SYSTEM<br>BREACH</h3>
+        <div class="warn-chevrons" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="warn-copy">Perimeter integrity lost. The control core is isolating the compromised relay. Trace the signal before the grid collapses.</p>
+        <button class="warn-btn" type="button">Trace signal</button>
+        <div class="warn-vertical" aria-hidden="true">WARNING // WARNING // WARNING</div>
+      </div>
+
+      <div class="warn-split__black">
+        <div class="warn-sigil" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg>
+        </div>
+        <div class="warn-chips">
+          <span><i>▲</i>HOST BREACH</span>
+          <span><i>▲</i>DATA BREACH</span>
+          <span><i>◎</i>DECRYPTION DATA</span>
+        </div>
+
+        <div class="rw warn-disclaimer">
+          <div class="rw__bar"><span>DISCLAIMER</span><span>WARNING</span></div>
+          <div class="rw__body">
+            <p class="red-kicker">SYSTEM NOTICE</p>
+            <p class="warn-disclaimer__text">This module is a fictional interface study. No proprietary artwork, characters, logos or store marks are reproduced.</p>
+            <div class="warn-disclaimer__foot"><span>TITLE // 0x194</span><span>NO COMMERCIAL USE</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-banners">
+      <article class="warn-banner">
+        <span class="warn-banner__top">HOST HACKING</span>
+        <span class="warn-banner__mark"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></span>
+        <div class="warn-banner__chevrons" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>WARNING</p>
+        <span class="warn-banner__foot">DATA LOAD 55%</span>
+      </article>
+      <article class="warn-banner warn-banner--black">
+        <span class="warn-banner__top">DECRYPTION DATA</span>
+        <span class="warn-banner__mark"><svg viewBox="0 0 120 120"><use href="#g-scan"></use></svg></span>
+        <div class="warn-banner__chevrons" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>WARNING</p>
+        <span class="warn-banner__foot">DATA LOAD 100%</span>
+      </article>
+      <article class="warn-banner warn-banner--red">
+        <span class="warn-banner__top">DATA BREACH</span>
+        <span class="warn-banner__mark"><svg viewBox="0 0 120 120"><use href="#g-alert"></use></svg></span>
+        <div class="warn-banner__chevrons" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>WARNING</p>
+        <span class="warn-banner__foot">SIGNAL LOST</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       20 / START PAGE
+       ===================================================== -->
+  <section class="vis-section" id="start" aria-labelledby="vis-start-title">
+    <header class="vis-head">
+      <span class="vis-head__num" aria-hidden="true">20</span>
+      <div>
+        <h2 id="vis-start-title">Start page</h2>
+        <p>Split hero, platform chips, welcome panel and an abstract skyline.</p>
+      </div>
+      <span class="vis-head__tag">START / HERO</span>
+    </header>
+
+    <div class="start">
+      <div class="start__grid">
+        <div class="start__left">
+          <span class="start__eyebrow">START PAGE // 01</span>
+          <h3>ENTER<br>THE GRID</h3>
+          <p>Your access point to the Sector control network. Sign in, trace the signal and keep the relay alive.</p>
+          <div class="start__actions">
+            <button class="start-btn" type="button">Watch trailer</button>
+            <button class="start-btn start-btn--ghost" type="button">Read more</button>
+          </div>
+          <div class="start__platforms">
+            <span>PLATFORMS</span>
+            <b>PC</b><b>WEB</b><b>CONSOLE</b><b>CLOUD</b>
+          </div>
+        </div>
+
+        <div class="start__right">
+          <div class="start__sigil" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="start__badge">SIGNAL EXPANSION</span>
+          <p class="start__word">SECTOR</p>
+          <p class="start__copy">A new chapter of the control network. New modules, new signals, same grid.</p>
+          <button class="start-btn start-btn--red" type="button">Access granted</button>
+          <div class="start__barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="start__welcome">
+        <div class="start__skyline" aria-hidden="true"></div>
+        <span class="start__eyebrow">WELCOME TO THE GRID</span>
+        <h4>Experience the control network on the next generation of browsers.</h4>
+        <p>Built for wide screens, fast relays and operators who never sleep.</p>
+        <button class="start-btn" type="button">Start transmission</button>
+        <div class="start__status"><span>CHECKING PARAMETERS</span><span>NODE 01</span><span>ONLINE</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="vis-note">
+    <span class="ico" data-icon="info"></span>
+    <p>All motifs are original redraws inspired by HUD, brutalist, alert, editorial and campaign aesthetics. No reference artwork, proprietary logos, brand names or third-party SVG assets are included.</p>
+  </div>
+
+</div>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/visual.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail — Sector Admin</title>
+  <meta name="description" content="Sector Admin mail: inbox, threads and compose.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Billing &amp; Invoices — Sector Admin">
+  <meta property="og:description" content="Sector Admin mail: inbox, threads and compose.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/mail.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Billing &amp; Invoices — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin mail: inbox, threads and compose.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta name="view-transition" content="same-origin">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="mail">
+<div class="app">
+  <sector-sidebar></sector-sidebar>
+  <div class="main">
+    <sector-topbar></sector-topbar>
+    <main class="content" data-i18n-auto>
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>DATA</li><li>MAIL</li></ol>
+          <h1 class="page-title glitch" data-text="SECURE MAIL">SECURE MAIL</h1>
+          <p class="page-sub">Internal operator messages, threads and announcements.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--primary btn--sm" data-mail-compose><span class="ico" data-icon="send"></span>Compose</button>
+        </div>
+      </div>
+
+      <div class="mail-layout">
+        <aside class="panel mail-folders">
+          <div class="panel__head"><h2 class="panel__title">Folders</h2></div>
+          <div class="panel__body">
+            <button type="button" class="mail-folder is-active" data-mail-folder="inbox"><span class="ico" data-icon="mail"></span>Inbox <b data-mail-inbox-count>0</b></button>
+            <button type="button" class="mail-folder" data-mail-folder="sent"><span class="ico" data-icon="send"></span>Sent <b data-mail-sent-count>0</b></button>
+            <button type="button" class="mail-folder" data-mail-folder="all"><span class="ico" data-icon="layers"></span>All mail</button>
+          </div>
+        </aside>
+
+        <section class="panel mail-list-panel">
+          <div class="panel__head"><h2 class="panel__title">Messages</h2><span class="mono dim" data-mail-count>0</span></div>
+          <div class="panel__body panel__body--tight">
+            <div class="mail-search"><div class="input-group"><span class="input-group__addon"><span class="ico ico--sm" data-icon="search"></span></span><input class="input" type="search" placeholder="Search mail…" data-mail-search></div></div>
+            <div class="mail-list" data-mail-list></div>
+            <div class="token-empty" data-mail-empty hidden>No messages in this folder.</div>
+          </div>
+        </section>
+
+        <section class="panel mail-thread-panel">
+          <div class="panel__head"><h2 class="panel__title">Thread</h2><span class="mono dim" data-mail-thread-id>—</span></div>
+          <div class="panel__body" data-mail-thread>
+            <div class="token-empty">Select a message to read it.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<div class="modal" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+  <div class="modal__box">
+    <div class="modal__head"><div><h2 id="composeTitle">Compose message</h2><p>Send an internal demo message.</p></div><button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button></div>
+    <form data-compose-form novalidate>
+      <div class="modal__body">
+        <div class="field"><label class="field__label" for="composeTo">TO</label><input class="input" id="composeTo" type="text" placeholder="Operator or CORE" required></div>
+        <div class="field"><label class="field__label" for="composeSubject">SUBJECT</label><input class="input" id="composeSubject" type="text" required></div>
+        <div class="field mb-0"><label class="field__label" for="composeBody">MESSAGE</label><textarea class="textarea" id="composeBody" required></textarea></div>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" data-modal-close>Cancel</button><button type="submit" class="btn btn--primary"><span class="ico" data-icon="send"></span>Send</button></div>
+    </form>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

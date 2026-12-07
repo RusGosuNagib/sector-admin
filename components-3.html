@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <title>Components 3 — Sector Admin</title>
+  <meta name="description" content="Sector Admin course component layer: reading progress, article/prose, code blocks, quiz states, course progress, lesson navigation and module cards.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Components 3 — Sector Admin">
+  <meta property="og:description" content="Sector Admin course component layer: reading progress, article/prose, code blocks, quiz states, course progress, lesson navigation and module cards.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/components-3.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Components 3 — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin course component layer: reading progress, article/prose, code blocks, quiz states, course progress, lesson navigation and module cards.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/course.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="components3">
+
+<section aria-label="Индикатор чтения">
+  <!-- [html-validate-disable-next prefer-native-element] -->
+  <div class="readbar readbar--bottom" role="progressbar" aria-label="Прочитано" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-readbar>
+    <span class="readbar__fill" data-readbar-fill></span>
+  </div>
+</section>
+
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>INTERFACE</li><li>COMPONENTS 3</li></ol>
+          <h1 class="page-title glitch" data-text="COMPONENTS 3">COMPONENTS 3</h1>
+          <p class="page-sub">Optional course layer. Reading progress, article/prose, large code blocks, quizzes, course progress, lesson navigation and module cards — built on the existing tokens.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn--ghost btn--sm" href="components-2.html"><span class="ico" data-icon="layers"></span>Components 2</a>
+          <a class="btn btn--primary btn--sm" href="components.html"><span class="ico" data-icon="components"></span>Base UI kit</a>
+        </div>
+      </div>
+
+      <div class="alert alert--info">
+        <span class="ico" data-icon="info"></span>
+        <div><strong>COMPONENT SHOWCASE.</strong> These are course-layer components, not a lesson. Each block is interactive and lives in <code>assets/css/course.css</code> + <code>assets/js/course.js</code>.</div>
+      </div>
+
+      <div class="section-head"><h2>Reading and article</h2><span class="eyebrow">01 / LONG FORM</span></div>
+
+      <section class="c3-grid">
+
+        <article class="panel c3-card">
+          <div class="panel__head"><h2 class="panel__title">Reading progress</h2><span class="mono dim">READBAR</span></div>
+          <div class="panel__body">
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div class="readbar readbar--demo" role="progressbar" aria-label="Демо прогресса чтения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-readbar-demo>
+              <span class="readbar__fill" data-readbar-demo-fill></span>
+            </div>
+            <p class="field__hint" data-readbar-demo-label>0% прочитано</p>
+            <div class="row gap-8">
+              <button type="button" class="btn btn--ghost btn--sm" data-readbar-demo-value="0">0%</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-readbar-demo-value="35">35%</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-readbar-demo-value="70">70%</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-readbar-demo-value="100">100%</button>
+            </div>
+            <p class="muted fs-11">The live bar sits under the topbar and follows this page while you scroll. The demo strip above shows the same fill and <code>.is-complete</code> state at fixed values.</p>
+          </div>
+        </article>
+
+        <article class="panel c3-card">
+          <div class="panel__head"><h2 class="panel__title">Readbar variants</h2><span class="mono dim">STATES</span></div>
+          <div class="panel__body">
+            <p class="demo-label">DEFAULT · 35%</p>
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div class="readbar readbar--demo" role="progressbar" aria-label="Демо: обычная полоса" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+              <span class="readbar__fill" data-var="--v:35"></span>
+            </div>
+
+            <p class="demo-label mt-12">BOTTOM · 35%</p>
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div class="readbar readbar--demo readbar--bottom" role="progressbar" aria-label="Демо: полоса под топбаром" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+              <span class="readbar__fill" data-var="--v:35"></span>
+            </div>
+
+            <p class="demo-label mt-12">COMPLETE · 100%</p>
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div class="readbar readbar--demo is-complete" role="progressbar" aria-label="Демо: чтение завершено" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <span class="readbar__fill" data-var="--v:100"></span>
+            </div>
+            <p class="field__hint"><code>.is-complete</code> переключает заливку на <code>--ok</code>.</p>
+          </div>
+        </article>
+
+        <article class="panel c3-card c3-card--wide">
+          <div class="panel__head"><h2 class="panel__title">Article / prose</h2><span class="mono dim">TYPOGRAPHY</span></div>
+          <div class="panel__body">
+            <article class="article article-demo">
+              <a class="article__skip" href="#demo-toc">К содержанию</a>
+              <header class="article__head">
+                <p class="eyebrow eyebrow--accent">ARTICLE COMPONENT</p>
+                <h2 class="article-demo__title">Длинный материал в одной читаемой колонке</h2>
+                <p class="page-sub">Колонка 68–76ch, липкое оглавление, якоря с отступом и таблицы, которые скроллятся внутри.</p>
+                <div class="article__meta">
+                  <span class="chip chip--accent">DEMO</span>
+                  <span class="chip">5 МИН</span>
+                  <span class="chip chip--muted">PROSE</span>
+                </div>
+              </header>
+
+              <div class="article__layout">
+                <nav class="article__toc" id="demo-toc" data-toc aria-label="Содержание демо-статьи">
+                  <p class="nav-label"><span>СОДЕРЖАНИЕ</span><span>01–02</span></p>
+                  <a href="#demo-layout" class="is-active" aria-current="location">01 · Колонка</a>
+                  <a href="#demo-typography">02 · Типографика</a>
+                </nav>
+
+                <details class="article__toc-mobile" data-toc-mobile>
+                  <summary>Содержание</summary>
+                  <nav aria-label="Содержание демо-статьи (мобильное)">
+                    <a href="#demo-layout" class="is-active" aria-current="location">01 · Колонка</a>
+                    <a href="#demo-typography">02 · Типографика</a>
+                  </nav>
+                </details>
+
+                <div class="article__body prose">
+                  <p>Демонстрационный фрагмент показывает ритм длинного материала: заголовок, метаданные, абзацы, список и врезка. Это не урок, а проверка типографики и раскладки.</p>
+
+                  <h3 id="demo-layout" data-toc-target="demo-layout">01 / Колонка</h3>
+                  <p>Текст ограничен по ширине, поэтому строки не растягиваются на весь экран. Оглавление остаётся слева на десктопе и превращается в <code>&lt;details&gt;</code> на мобильных.</p>
+                  <ul>
+                    <li>Максимальная ширина: <strong>68–76ch</strong>.</li>
+                    <li>Заголовки получают <code>scroll-margin-top</code>.</li>
+                    <li>Код и таблицы не ломают сетку.</li>
+                  </ul>
+                  <blockquote><p>Врезка использует только <code>--accent</code>, <code>--accent-faint</code> и существующие токены.</p></blockquote>
+
+                  <h3 id="demo-typography" data-toc-target="demo-typography">02 / Типографика</h3>
+                  <p>Внутри <code>.prose</code> работают списки, ссылки, инлайн-код и таблицы. Проверьте переносы на 320 px и печать: оглавление и кнопки должны исчезнуть, текст остаться.</p>
+                  <div class="table-scroll">
+                    <table class="table">
+                      <caption>Пример таблицы внутри статьи</caption>
+                      <thead><tr><th scope="col">Элемент</th><th scope="col">Поведение</th></tr></thead>
+                      <tbody>
+                        <tr><td>Заголовок h2</td><td>Якорь с отступом под топбар</td></tr>
+                        <tr><td>Таблица</td><td>Горизонтальный скролл внутри</td></tr>
+                        <tr><td>Код</td><td>Отдельный блок с копированием</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>Large code block</h2><span class="eyebrow">02 / CODE</span></div>
+
+      <section class="c3-grid">
+
+        <article class="panel c3-card">
+          <div class="panel__head"><h2 class="panel__title">Code with line numbers</h2><span class="mono dim">PYTHON</span></div>
+          <div class="panel__body">
+            <figure class="code-block code-block--lines" data-code-block data-lang="python">
+              <figcaption class="code-block__head">
+                <span class="code-block__lang">PYTHON</span>
+                <button class="code-block__copy" type="button" data-code-copy aria-label="Копировать код">Копировать</button>
+              </figcaption>
+              <pre class="code-block__pre" tabindex="0"><code>import torch
+
+def causal_mask(seq_len):
+    mask = torch.triu(
+        torch.ones(seq_len, seq_len),
+        diagonal=1,
+    ).bool()
+    return mask.masked_fill(mask, float("-inf"))
+
+print(causal_mask(4))</code></pre>
+              <span class="sr-only" aria-live="polite" data-code-status></span>
+            </figure>
+            <p class="field__hint">Номера строк — CSS counters. Копирование работает через Clipboard API с textarea-fallback.</p>
+          </div>
+        </article>
+
+        <article class="panel c3-card">
+          <div class="panel__head"><h2 class="panel__title">Scrollable block</h2><span class="mono dim">JSON</span></div>
+          <div class="panel__body">
+            <figure class="code-block code-block--scroll" data-code-block data-lang="json">
+              <figcaption class="code-block__head">
+                <span class="code-block__lang">JSON</span>
+                <button class="code-block__copy" type="button" data-code-copy aria-label="Копировать код">Копировать</button>
+              </figcaption>
+              <pre class="code-block__pre" tabindex="0"><code>{
+  "model": "sector-llm",
+  "temperature": 0.2,
+  "stream": true,
+  "tools": ["search", "calculator"],
+  "limits": {
+    "max_tokens": 4096,
+    "context_window": 128000
+  },
+  "guardrails": {
+    "pii_redaction": true,
+    "allow_external_links": false
+  }
+}</code></pre>
+              <span class="sr-only" aria-live="polite" data-code-status></span>
+            </figure>
+            <p class="field__hint">Длинный пример ограничен по высоте и получает собственный вертикальный скролл.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>Quiz and answer states</h2><span class="eyebrow">03 / PRACTICE</span></div>
+
+      <section class="c3-grid">
+
+        <section class="quiz panel panel--bracket" data-quiz data-quiz-id="causal-mask" data-answer="0" aria-labelledby="quizCausalTitle">
+          <div class="panel__head">
+            <h2 class="panel__title" id="quizCausalTitle">Single choice</h2>
+            <span class="chip chip--accent">QUIZ</span>
+          </div>
+          <div class="panel__body">
+            <fieldset class="quiz__fieldset">
+              <legend class="quiz__question">Что делает causal mask?</legend>
+              <label class="quiz__option">
+                <input type="radio" name="q-causal" value="0">
+                <span class="quiz__mark" aria-hidden="true"></span>
+                <span>Запрещает смотреть на будущие токены</span>
+              </label>
+              <label class="quiz__option">
+                <input type="radio" name="q-causal" value="1">
+                <span class="quiz__mark" aria-hidden="true"></span>
+                <span>Ускоряет обучение за счёт пропуска слоёв</span>
+              </label>
+              <label class="quiz__option">
+                <input type="radio" name="q-causal" value="2">
+                <span class="quiz__mark" aria-hidden="true"></span>
+                <span>Нормализует градиенты между батчами</span>
+              </label>
+            </fieldset>
+            <p class="quiz__result" aria-live="polite" data-quiz-result></p>
+            <p class="quiz__explanation" data-quiz-explanation hidden>Causal mask обнуляет вероятности будущих токенов, поэтому модель учится предсказывать следующий токен только по уже увиденному тексту.</p>
+          </div>
+        </section>
+
+        <section class="quiz panel panel--bracket" data-quiz data-quiz-id="token-facts" data-answer="0,2" data-multiple aria-labelledby="quizTokenTitle">
+          <div class="panel__head">
+            <h2 class="panel__title" id="quizTokenTitle">Multiple choice</h2>
+            <span class="chip chip--accent">QUIZ</span>
+          </div>
+          <div class="panel__body">
+            <fieldset class="quiz__fieldset">
+              <legend class="quiz__question">Какие утверждения о токенах верны?</legend>
+              <label class="quiz__option">
+                <input type="checkbox" name="q-token[]" value="0">
+                <span class="quiz__mark" aria-hidden="true"></span>
+                <span>Токен может быть частью слова</span>
+              </label>
+              <label class="quiz__option">
+                <input type="checkbox" name="q-token[]" value="1">
+                <span class="quiz__mark" aria-hidden="true"></span>
+                <span>Один токен всегда равен одному слову</span>
+              </label>
+              <label class="quiz__option">
+                <input type="checkbox" name="q-token[]" value="2">
+                <span class="quiz__mark" aria-hidden="true"></span>
+                <span>Стоимость запроса зависит от числа токенов</span>
+              </label>
+            </fieldset>
+            <button class="btn btn--primary btn--sm" type="button" data-quiz-check>Проверить</button>
+            <p class="quiz__result" aria-live="polite" data-quiz-result></p>
+            <p class="quiz__explanation" data-quiz-explanation hidden>Токен — это единица разбиения текста, а не всегда слово. Число токенов влияет и на цену, и на контекстное окно.</p>
+          </div>
+        </section>
+
+        <article class="panel c3-card">
+          <div class="panel__head"><h2 class="panel__title">Answer states</h2><span class="mono dim">STATES</span></div>
+          <div class="panel__body">
+            <div class="quiz__option is-selected">
+              <span class="quiz__mark" aria-hidden="true"></span>
+              <span><strong>Выбран.</strong> Акцентная линия слева</span>
+            </div>
+            <div class="quiz__option is-correct">
+              <span class="quiz__mark" aria-hidden="true"></span>
+              <span><strong>Верно.</strong> Иконка и текст результата</span>
+            </div>
+            <div class="quiz__option is-wrong">
+              <span class="quiz__mark" aria-hidden="true"></span>
+              <span><strong>Неверно.</strong> Не только красный цвет</span>
+            </div>
+            <div class="quiz__option is-revealed">
+              <span class="quiz__mark" aria-hidden="true"></span>
+              <span><strong>Правильный ответ</strong> показан после ошибки</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <div class="section-head"><h2>Course progress and lessons</h2><span class="eyebrow">04 / COURSE</span></div>
+
+      <div class="course-demo__grid">
+
+        <div class="course-demo__stack">
+
+          <section class="course-progress panel" data-course-progress data-total="5" data-current-lesson="1.1" aria-labelledby="courseProgressTitle">
+            <div class="panel__head">
+              <h2 class="panel__title" id="courseProgressTitle">Course progress</h2>
+              <span class="chip chip--accent" data-progress-label>0%</span>
+            </div>
+            <div class="panel__body">
+              <!-- [html-validate-disable-next prefer-native-element] -->
+              <div class="bar" role="progressbar" aria-label="Прогресс курса" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar>
+                <span class="bar__fill" data-progress-fill></span>
+              </div>
+              <p class="course-progress__meta">
+                <span data-progress-count>0 / 5</span>
+                <span>localStorage · без бэкенда</span>
+              </p>
+              <div class="course-progress__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-course-complete aria-pressed="false">Отметить пройденным</button>
+                <button class="btn btn--ghost btn--sm" type="button" data-progress-reset>Сбросить</button>
+              </div>
+            </div>
+          </section>
+
+          <article class="module-card panel panel--bracket" data-module="01" aria-labelledby="moduleTitle">
+            <div class="panel__head">
+              <span class="chip chip--accent">01</span>
+              <h2 class="panel__title" id="moduleTitle"><a href="#demo-layout">Module card: длинные названия уроков</a></h2>
+              <span class="chip">6 Ч · 3 НЕДЕЛИ</span>
+            </div>
+            <div class="panel__body">
+              <!-- [html-validate-disable-next prefer-native-element] -->
+              <div class="bar" role="progressbar" aria-label="Прогресс модуля 01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-bar>
+                <span class="bar__fill" data-module-fill></span>
+              </div>
+              <p class="module-card__meta"><span data-module-count>0 / 5 шагов</span><span>МОДУЛЬ 01</span></p>
+              <ul class="lesson-list">
+                <li>
+                  <a class="lesson-link is-active" href="#demo-layout" aria-current="page" data-lesson-id="1.1" title="Как LLM превращает текст в следующий токен — урок 1.1">
+                    <span class="lesson-link__num">1.1</span>
+                    <span class="lesson-link__text">Как LLM превращает текст в следующий токен</span>
+                    <span class="lesson-link__state" data-lesson-state>Текущий</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="#demo-typography" data-lesson-id="1.2" title="Токены, контекст и цена запроса — урок 1.2">
+                    <span class="lesson-link__num">1.2</span>
+                    <span class="lesson-link__text">Токены, контекст и цена запроса</span>
+                    <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="#demo-layout" data-lesson-id="1.3" title="Практика: собираем первый промпт — урок 1.3">
+                    <span class="lesson-link__num">1.3</span>
+                    <span class="lesson-link__text">Практика: собираем первый промпт</span>
+                    <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="#demo-typography" data-lesson-id="1.4" title="Ошибки, ограничения и чек-лист — урок 1.4">
+                    <span class="lesson-link__num">1.4</span>
+                    <span class="lesson-link__text">Ошибки, ограничения и чек-лист</span>
+                    <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="lesson-link" href="#demo-layout" data-lesson-id="1.5" title="Мини-проект модуля — урок 1.5">
+                    <span class="lesson-link__num">1.5</span>
+                    <span class="lesson-link__text">Мини-проект модуля: калькулятор токенов</span>
+                    <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+                  </a>
+                </li>
+                <li>
+                  <span class="lesson-link lesson-link--locked" aria-disabled="true" title="Бонусный урок откроется после проекта">
+                    <span class="lesson-link__num">1.6</span>
+                    <span class="lesson-link__text">Бонус: сравнение моделей на одном промпте</span>
+                    <span class="lesson-link__state">Закрыт</span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div class="panel__foot">
+              <a class="panel__link" href="#demo-layout">Проект модуля →</a>
+            </div>
+          </article>
+
+        </div>
+
+        <details class="lesson-nav-mobile" data-lesson-nav open>
+          <summary>Lesson list</summary>
+          <nav class="lesson-nav" aria-label="Уроки модуля">
+            <p class="nav-label"><span>МОДУЛЬ 01</span><span>5 УРОКОВ</span></p>
+            <!-- [html-validate-disable-next prefer-native-element] -->
+            <div class="bar lesson-nav__bar" role="progressbar" aria-label="Прогресс модуля" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-module-bar>
+              <span class="bar__fill" data-module-fill></span>
+            </div>
+            <div class="lesson-list">
+              <a class="lesson-link is-active" href="#demo-layout" aria-current="page" data-lesson-id="1.1">
+                <span class="lesson-link__num">1.1</span>
+                <span class="lesson-link__text">Как LLM превращает текст в следующий токен</span>
+                <span class="lesson-link__state" data-lesson-state>Текущий</span>
+              </a>
+              <a class="lesson-link" href="#demo-typography" data-lesson-id="1.2">
+                <span class="lesson-link__num">1.2</span>
+                <span class="lesson-link__text">Токены, контекст и цена запроса</span>
+                <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+              </a>
+              <a class="lesson-link" href="#demo-layout" data-lesson-id="1.3">
+                <span class="lesson-link__num">1.3</span>
+                <span class="lesson-link__text">Практика: собираем первый промпт</span>
+                <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+              </a>
+              <a class="lesson-link" href="#demo-typography" data-lesson-id="1.4">
+                <span class="lesson-link__num">1.4</span>
+                <span class="lesson-link__text">Ошибки, ограничения и чек-лист</span>
+                <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+              </a>
+              <a class="lesson-link" href="#demo-layout" data-lesson-id="1.5">
+                <span class="lesson-link__num">1.5</span>
+                <span class="lesson-link__text">Мини-проект модуля: калькулятор токенов</span>
+                <span class="lesson-link__state" data-lesson-state>Не пройден</span>
+              </a>
+              <span class="lesson-link lesson-link--locked" aria-disabled="true">
+                <span class="lesson-link__num">1.6</span>
+                <span class="lesson-link__text">Бонус: сравнение моделей на одном промпте</span>
+                <span class="lesson-link__state">Закрыт</span>
+              </span>
+            </div>
+          </nav>
+        </details>
+      </div>
+
+    </main>
+
+    <sector-footer></sector-footer>
+
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+<script src="assets/js/course.js" defer></script>
+</body>
+</html>

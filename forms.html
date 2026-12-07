@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <title>Operator Intake — Sector Admin</title>
+  <meta name="description" content="Sector Admin forms: inputs, selects, switches, radio cards, dropzone and validation.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Operator Intake — Sector Admin">
+  <meta property="og:description" content="Sector Admin forms: inputs, selects, switches, radio cards, dropzone and validation.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/forms.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operator Intake — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin forms: inputs, selects, switches, radio cards, dropzone and validation.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="forms">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>INTERFACE</li><li>FORMS</li></ol>
+          <h1 class="page-title glitch" data-text="OPERATOR INTAKE">OPERATOR INTAKE</h1>
+          <p class="page-sub">Register a new operator, assign clearance and provision access modules.</p>
+        </div>
+        <div class="page-actions">
+          <span class="chip chip--accent">DRAFT · UNSAVED</span>
+        </div>
+      </div>
+
+      <form class="form-layout" id="operatorForm" data-validate data-draft="true" novalidate>
+        <div class="stack gap-16">
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Operator identity</h2><span class="mono dim">01 / 03</span></div>
+            <div class="panel__body">
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="fFirst">FIRST NAME <span class="req">*</span></label>
+                  <input class="input" id="fFirst" type="text" value="KAI" required autocomplete="given-name">
+                  <span class="field__error">Enter the operator first name</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="fLast">LAST NAME</label>
+                  <input class="input" id="fLast" type="text" value="VOSS" autocomplete="family-name">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="fCall">CALLSIGN <span class="req">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group__addon">#</span>
+                    <input class="input" id="fCall" type="text" value="SECTOR-05" maxlength="16" pattern="[A-Z0-9-]{4,16}" required>
+                  </div>
+                  <span class="field__hint">Unique handle, 4–16 characters.</span>
+                  <span class="field__error">A callsign is required</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="fMail">EMAIL <span class="req">*</span></label>
+                  <input class="input" id="fMail" type="email" value="k.voss@sector-ui.example" required autocomplete="email">
+                  <span class="field__error">Enter a valid email address</span>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label" for="fSector">HOME SECTOR</label>
+                  <div class="select-wrap">
+                    <select class="select" id="fSector">
+                      <option>NEON DISTRICT</option>
+                      <option>CORPORATE ZONE</option>
+                      <option>INDUSTRIAL ZONE</option>
+                      <option>OUTLANDS</option>
+                      <option>DOCKSIDE</option>
+                      <option>SECTOR 07</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="fRole">ACCESS ROLE</label>
+                  <div class="select-wrap">
+                    <select class="select" id="fRole">
+                      <option>OPERATOR</option>
+                      <option>SUPERVISOR</option>
+                      <option>ADMINISTRATOR</option>
+                      <option>OBSERVER</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field mb-0">
+                <label class="field__label" for="fBio">OPERATOR BIO</label>
+                <textarea class="textarea" id="fBio" maxlength="400" data-bio placeholder="Service history, specialisation, known affiliations…">Ex-corporate security division. Specialised in signal interception and grid defence. Level 5 clearance since 2021.</textarea>
+                <span class="field__hint"><span data-bio-count>0</span> / 400 characters · Visible to supervisors only.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Access &amp; permissions</h2><span class="mono dim">02 / 03</span></div>
+            <div class="panel__body">
+              <p class="field__label">CLEARANCE TIER</p>
+              <div class="radio-cards mb-16">
+                <label class="radio-card"><input type="radio" name="tier" value="1"><strong>OBSERVER</strong><small>READ ONLY · LVL 1</small></label>
+                <label class="radio-card"><input type="radio" name="tier" value="2"><strong>OPERATOR</strong><small>STANDARD · LVL 3</small></label>
+                <label class="radio-card"><input type="radio" name="tier" value="3" checked><strong>SUPERVISOR</strong><small>ELEVATED · LVL 5</small></label>
+                <label class="radio-card"><input type="radio" name="tier" value="4"><strong>ROOT</strong><small>FULL CONTROL · LVL 9</small></label>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label class="field__label">SECURITY PROTOCOLS</label>
+                  <label class="switch-row"><span class="switch-row__text"><strong>Two-factor authentication</strong><small>Hardware token + biometrics required.</small></span><span class="switch"><input type="checkbox" checked><span class="switch__track"></span></span></label>
+                  <label class="switch-row"><span class="switch-row__text"><strong>Anomaly alerts</strong><small>Push notifications on suspicious activity.</small></span><span class="switch"><input type="checkbox" checked><span class="switch__track"></span></span></label>
+                  <label class="switch-row"><span class="switch-row__text"><strong>API access</strong><small>Allow machine-to-machine authentication.</small></span><span class="switch"><input type="checkbox"><span class="switch__track"></span></span></label>
+                </div>
+                <div class="field">
+                  <label class="field__label">ENABLED MODULES</label>
+                  <div class="check-group check-group--column">
+                    <label class="check"><input type="checkbox" checked><span class="check__box"></span>Telemetry grid</label>
+                    <label class="check"><input type="checkbox" checked><span class="check__box"></span>Transmission registry</label>
+                    <label class="check"><input type="checkbox"><span class="check__box"></span>Billing &amp; credits</label>
+                    <label class="check"><input type="checkbox" checked><span class="check__box"></span>Security console</label>
+                    <label class="check"><input type="checkbox"><span class="check__box"></span>Cold archive</label>
+                  </div>
+                  <span class="field__hint">Modules can be adjusted later by a supervisor.</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Payment credentials</h2><span class="mono dim">03 / 03</span></div>
+            <div class="panel__body">
+              <div class="field">
+                <label class="field__label" for="fCard">CREDIT CHIP ID</label>
+                <div class="input-group">
+                  <span class="input-group__addon"><span class="ico ico--sm" data-icon="credit-card"></span></span>
+                  <input class="input" id="fCard" type="text" value="7741 2210 8842 0091" inputmode="numeric" maxlength="19" autocomplete="cc-number">
+                </div>
+              </div>
+              <div class="field-row field-row--3">
+                <div class="field"><label class="field__label" for="fExp">EXPIRY</label><input class="input" id="fExp" type="text" value="11 / 29" placeholder="MM / YY" inputmode="numeric" maxlength="7" autocomplete="cc-exp"></div>
+                <div class="field"><label class="field__label" for="fCvc">CVC</label><input class="input" id="fCvc" type="password" value="" placeholder="•••" maxlength="4" inputmode="numeric" autocomplete="new-password"></div>
+                <div class="field"><label class="field__label" for="fLimit">DAILY LIMIT</label><div class="input-group"><span class="input-group__addon">$</span><input class="input" id="fLimit" type="number" value="25000"></div></div>
+              </div>
+              <div class="field">
+                <label class="field__label">IDENTIFICATION UPLOAD</label>
+                <div class="dropzone" data-dropzone>
+                  <input type="file" id="fUpload" accept="image/png,image/jpeg,application/pdf" hidden>
+                  <label class="dropzone__prompt" for="fUpload">
+                    <span class="ico" data-icon="upload"></span>
+                    <strong>DROP ID SCAN OR BROWSE</strong>
+                    <small>PNG / JPG / PDF — MAX 8 MB</small>
+                  </label>
+                  <div class="dropzone__file" data-dropzone-file hidden>
+                    <span class="ico" data-icon="file"></span>
+                    <span class="dropzone__meta"><strong data-dropzone-name></strong><small data-dropzone-size></small></span>
+                    <button type="button" class="icon-btn icon-btn--sm" data-dropzone-remove aria-label="Remove file"><span class="ico" data-icon="close"></span></button>
+                  </div>
+                  <p class="dropzone__error" data-dropzone-error></p>
+                </div>
+                <div class="upload-progress" data-upload-progress hidden>
+                  <div class="upload-progress__bar"><i></i></div>
+                  <span data-upload-percent>0%</span>
+                  <button type="button" class="btn btn--ghost btn--sm" data-upload-cancel>Cancel</button>
+                </div>
+              </div>
+              <label class="check"><input type="checkbox" checked><span class="check__box"></span>I confirm the operator has signed the corporate loyalty agreement.</label>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <p class="form-note">ENCRYPTED WITH AES-256 · EVERY CHANGE IS AUDIT LOGGED</p>
+            <button class="btn btn--ghost" type="button" data-discard-form><span data-i18n="form.discard">Discard</span></button>
+            <button class="btn btn--primary" type="submit" data-requires-permission="records:write"><span class="ico" data-icon="check"></span><span data-i18n="form.saveOperator">Save operator</span></button>
+          </div>
+        </div>
+
+        <aside class="form-side" aria-label="Form guidance">
+          <section class="panel">
+            <div class="panel__head"><h2 class="panel__title">Validation rules</h2></div>
+            <div class="panel__body">
+              <ul class="checklist">
+                <li><span class="ico" data-icon="check"></span>First name, callsign and email are required.</li>
+                <li><span class="ico" data-icon="check"></span>Email must match a valid address pattern.</li>
+                <li><span class="ico" data-icon="check"></span>Clearance tier is mandatory for provisioning.</li>
+                <li><span class="ico" data-icon="check"></span>Two-factor auth is enforced for level 5+.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="panel panel--bracket">
+            <div class="panel__head"><h2 class="panel__title">Live preview</h2><span class="chip chip--accent">NEW</span></div>
+            <div class="panel__body">
+              <div class="row gap-12">
+                <span class="avatar avatar--lg">KV</span>
+                <div>
+                  <p class="strong fs-14 ls-06">KAI VOSS</p>
+                  <p class="mono dim fs-9 ls-1">#SECTOR-05 · LVL 5</p>
+                </div>
+              </div>
+              <div class="rule"></div>
+              <ul class="kv">
+                <li><span>SECTOR</span><b>NEON DISTRICT</b></li>
+                <li><span>ROLE</span><b>SUPERVISOR</b></li>
+                <li><span>2FA</span><b class="ok">ENABLED</b></li>
+                <li><span>MODULES</span><b>4 / 5</b></li>
+              </ul>
+            </div>
+            <div class="panel__foot"><span>PROFILE READY</span><span class="ok">VALID</span></div>
+          </section>
+
+          <div class="alert alert--danger">
+            <span class="ico" data-icon="shield"></span>
+            <div><strong>SECURITY NOTICE</strong> — Never store raw credentials in the notes field. All intake forms are retained for 90 days.</div>
+          </div>
+        </aside>
+      </form>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="modal" id="discardModal" role="dialog" aria-modal="true" aria-labelledby="discardTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div><h2 id="discardTitle">Discard changes?</h2><p>Unsaved operator data will be lost.</p></div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="Close"><span class="ico" data-icon="close"></span></button>
+    </div>
+    <div class="modal__body">
+      <div class="alert alert--warn"><span class="ico" data-icon="alert-triangle"></span><div>This form has unsaved changes. Continue only if you want to reset it.</div></div>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" data-modal-close>Keep editing</button>
+      <button type="button" class="btn btn--danger" data-modal-close data-discard-confirm>Discard changes</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+<script src="assets/js/charts.js" defer></script>
+</body>
+</html>

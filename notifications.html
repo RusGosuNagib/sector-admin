@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="yellow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-schemes" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <title>Notifications — Sector Admin</title>
+  <meta name="description" content="Sector Admin notification center with unread filters, grouping and bulk actions.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sector Admin">
+  <meta property="og:title" content="Notifications — Sector Admin">
+  <meta property="og:description" content="Sector Admin notification center with unread filters, grouping and bulk actions.">
+  <meta property="og:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <meta property="og:url" content="https://rusgosunagib.github.io/sector-admin/notifications.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notifications — Sector Admin">
+  <meta name="twitter:description" content="Sector Admin notification center with unread filters, grouping and bulk actions.">
+  <meta name="twitter:image" content="https://rusgosunagib.github.io/sector-admin/assets/img/og-cover.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="assets/js/prefs.js"></script>
+  <link rel="preload" href="assets/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/share-tech-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/buttons.css">
+  <link rel="stylesheet" href="assets/css/data-display.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body data-page="notifications">
+<div class="app">
+
+  <sector-sidebar></sector-sidebar>
+
+  <div class="main">
+
+    <sector-topbar></sector-topbar>
+
+    <main class="content" data-i18n-auto>
+
+      <div class="page-head">
+        <div>
+          <ol class="crumbs"><li><a href="index.html">HOME</a></li><li>ACCOUNT</li><li>NOTIFICATIONS</li></ol>
+          <h1 class="page-title glitch" data-text="NOTIFICATION CENTER">NOTIFICATION CENTER</h1>
+          <p class="page-sub" data-i18n="notifications.pageSub">System alerts, access requests and telemetry notices. Unread state is shared with the topbar badge.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-notif-read-all><span class="ico" data-icon="check"></span><span data-i18n="notifications.markAll">MARK ALL READ</span></button>
+          <a class="btn btn--primary btn--sm" href="settings.html"><span class="ico" data-icon="settings"></span><span data-i18n="notifications.preferences">Preferences</span></a>
+        </div>
+      </div>
+
+      <section class="panel notif-center" aria-label="Notification filters">
+        <div class="panel__body notif-toolbar">
+          <div class="segmented" role="group" aria-label="Filter notifications">
+            <button type="button" class="is-active" data-notif-filter="all" data-i18n="notifications.all">ALL</button>
+            <button type="button" data-notif-filter="unread" data-i18n="notifications.unread">UNREAD</button>
+            <button type="button" data-notif-filter="read" data-i18n="notifications.read">READ</button>
+          </div>
+          <span class="mono dim" data-notif-summary>0 UNREAD / 0 TOTAL</span>
+        </div>
+      </section>
+
+      <section class="notif-groups" data-notif-groups aria-live="polite"></section>
+
+      <div class="empty-state" data-notif-empty hidden>
+        <span class="ico" data-icon="bell"></span>
+        <strong data-i18n="notifications.emptyTitle">No notifications</strong>
+        <p data-i18n="notifications.emptyBody">Nothing matches the current filter.</p>
+      </div>
+
+    </main>
+
+    <sector-footer></sector-footer>
+  </div>
+</div>
+
+<sector-settings></sector-settings>
+
+<div class="toast-stack" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/dom.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/api.js" defer></script>
+<script src="assets/js/auth.js" defer></script>
+<script src="assets/js/realtime.js" defer></script>
+<script src="assets/js/observability.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+<script src="assets/js/components.js" defer></script>
+</body>
+</html>
