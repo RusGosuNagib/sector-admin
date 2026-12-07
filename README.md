@@ -188,7 +188,7 @@ npm install
 npm run build      # dist/ + build.json
 npm run serve      # http://127.0.0.1:4173
 PW_PORT=4180 npm test  # тесты на другом порту, если 4173 занят
-npm test           # 266 Playwright-тестов
+npm test           # 267 Playwright-тестов
 npm run test:a11y  # axe-аудит + проверки contrast/forced-colors/reduced-transparency
 npm run lint       # HTML + CSS + JS + content-lint
 npm run security:check # CSP, headers, security.txt

@@ -43,6 +43,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Components 3 course layer: reading progress, article/prose, code blocks, quiz states, local progress, lesson nav and module cards.
 - Light theme preset accents (cyan/red/green) now override the default tokens and keep AA contrast.
 - Fix empty color-token swatches on the components page and constrain sparkline canvases.
+- Highlight Components 2/3 in the sidebar by matching page ids.
 - Shared web-component app shell (sidebar, topbar, settings, footer).
 - Single demo data layer for transactions, operators, incidents, sessions, notifications and chart datasets.
 - Unified `window.Sector` namespace with shared DOM, focus, scroll and formatting utilities.

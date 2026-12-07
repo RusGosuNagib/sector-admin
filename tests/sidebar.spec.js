@@ -58,6 +58,19 @@ test.describe("collapsible desktop sidebar", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 
+  test("highlights the current components page", async ({ page }) => {
+    for (const [path, label] of [
+      ["components-2.html", "Components 2"],
+      ["components-3.html", "Components 3"]
+    ]) {
+      await page.goto(`/${path}`, { waitUntil: "networkidle" });
+      const link = page.locator(`.nav-link[data-side-label="${label}"]`);
+      await expect(link).toHaveClass(/is-active/);
+      await expect(link).toHaveAttribute("aria-current", "page");
+      await expect(page.locator(".nav-link.is-active")).toHaveCount(1);
+    }
+  });
+
   test("does not apply the icon rail on mobile navigation", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.reload({ waitUntil: "networkidle" });
