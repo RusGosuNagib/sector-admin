@@ -13,6 +13,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 14px;
+  align-items: start;
 }
 
 .c3-card {
@@ -416,6 +417,7 @@
 
 .quiz .panel__body {
   display: grid;
+  align-content: start;
   gap: 10px;
 }
 
@@ -536,6 +538,10 @@
 
 .quiz__option.is-revealed .quiz__mark::after {
   content: "\2713";
+}
+
+.quiz__result:empty {
+  display: none;
 }
 
 .quiz__result {

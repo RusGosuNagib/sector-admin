@@ -63,6 +63,7 @@ test.describe("components 3 course layer", () => {
     await open(page);
 
     const single = page.locator("[data-quiz-id='causal-mask']");
+    await expect(single.locator("[data-quiz-result]")).toHaveCSS("display", "none");
     await single.locator("input[value='1']").check();
     await expect(single.locator("[data-quiz-result]")).toContainText("Неверно");
     await expect(single.locator(".quiz__option.is-wrong")).toHaveCount(1);
