@@ -65,6 +65,26 @@ test.describe("chart interaction and accessibility", () => {
     await expect(legend).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("keeps spark canvases inside their chart cells", async ({ page }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/charts.html", { waitUntil: "networkidle" });
+      const sizes = await page.locator(".spark-cell__chart").evaluateAll((cells) =>
+        cells.map((cell) => {
+          const canvas = cell.querySelector("canvas");
+          return {
+            cell: cell.getBoundingClientRect().height,
+            canvas: canvas.getBoundingClientRect().height
+          };
+        })
+      );
+      expect(sizes.length).toBe(6);
+      for (const size of sizes) {
+        expect(size.canvas, `spark canvas at ${width}px`).toBeLessThanOrEqual(size.cell + 1);
+      }
+    }
+  });
+
   test("exposes a hidden data table and description for assistive tech", async ({ page }) => {
     const canvas = page.locator('canvas[data-set="throughput-30d"]');
     await expect.poll(() => canvas.evaluate((el) => !!el.__cpDrawn), { timeout: 4000 }).toBe(true);

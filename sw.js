@@ -1,5 +1,5 @@
 /* Sector UI service worker: offline shell + stale-while-revalidate assets. */
-const VERSION = "sector-v7";
+const VERSION = "sector-v8";
 const SHELL = [
   "offline.html",
   "index.html",

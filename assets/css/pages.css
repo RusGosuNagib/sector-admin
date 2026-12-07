@@ -418,7 +418,16 @@
 
 .spark-cell__head b { color: var(--ink); font-weight: 400; }
 
-.spark-cell__chart { height: 38px; }
+.spark-cell__chart {
+  height: 38px;
+  overflow: hidden;
+}
+
+.spark-cell__chart canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 
 .heat-grid {
   display: grid;
