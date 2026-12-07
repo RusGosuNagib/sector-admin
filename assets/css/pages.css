@@ -738,7 +738,7 @@
 .color-tile i {
   display: block;
   height: 42px;
-  background: var(--c);
+  background: var(--sw);
 }
 
 .color-tile span {
