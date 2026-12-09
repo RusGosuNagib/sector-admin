@@ -43,3 +43,17 @@ export { Text } from "./components/Text.js";
 export type { TextElement, TextTone, TextSize } from "./components/Text.js";
 export { Tooltip } from "./components/Tooltip.js";
 export type { SlotContent } from "./types.js";
+export { Tabs, TabsPanel } from "./components/Tabs.js";
+export { Segmented } from "./components/Segmented.js";
+export {
+  Dropdown,
+  DropdownItem,
+  DropdownLink,
+  DropdownSeparator,
+  DropdownHead,
+} from "./components/Dropdown.js";
+export { Modal } from "./components/Modal.js";
+export { Drawer } from "./components/Drawer.js";
+export { ToastProvider } from "./components/Toast.js";
+export { useToast } from "./composables/useToast.js";
+export type { ToastApi, ToastOptions, ToastTone } from "./composables/useToast.js";
