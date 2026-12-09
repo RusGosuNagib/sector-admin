@@ -1,0 +1,63 @@
+{
+  "name": "sector-ui-react",
+  "version": "0.1.0",
+  "description": "Sector UI — React adapter for the Sector admin component library",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./styles.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json",
+    "./components/*": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js",
+      "require": "./dist/components/*.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && node ../../scripts/prepare-react-styles.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@sector-ui/core": "workspace:*",
+    "@sector-ui/icons": "workspace:*"
+  },
+  "devDependencies": {
+    "@sector-ui/styles": "workspace:*",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
