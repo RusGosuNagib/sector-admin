@@ -19,5 +19,6 @@ export default defineConfig({
       jsdom: { pretendToBeVisual: true },
     },
     include: ["src/**/*.test.ts"],
+    setupFiles: ["./vitest.setup.ts"],
   },
 });
