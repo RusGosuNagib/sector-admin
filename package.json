@@ -21,6 +21,10 @@
     "perf:check": "node scripts/check-budgets.mjs",
     "release:check": "node scripts/check-version.mjs",
     "pack:check": "npm pack --dry-run",
+    "styles:sync": "node scripts/sync-styles.mjs",
+    "icons:extract": "node scripts/extract-icons.mjs",
+    "lib:build": "pnpm -r build",
+    "lib:test": "pnpm -r test",
     "prepublishOnly": "npm test && npm run lint && npm run build"
   },
   "devDependencies": {

@@ -1,0 +1,37 @@
+/* ============================================================
+   Sector UI :: spinner
+   Extracted from assets/css/components-2.css (.c2-spinner) by
+   scripts/sync-styles.mjs — class names normalized for the library.
+   ============================================================ */
+
+@layer components {
+.spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: sector-spinner-spin .8s linear infinite;
+}
+
+.spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.spinner--lg {
+  width: 42px;
+  height: 42px;
+  border-width: 3px;
+}
+
+@keyframes sector-spinner-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 1.8s; }
+}
+}
