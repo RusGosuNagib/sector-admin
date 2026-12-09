@@ -1,6 +1,7 @@
 import type { HTMLAttributes, SVGAttributes } from "svelte/elements";
 import type { Snippet } from "svelte";
 import type { IconName } from "@sector-ui/icons";
+import type { ItemDescriptor } from "@sector-ui/core";
 
 // ---------------------------------------------------------------------------
 // Icon
@@ -468,3 +469,190 @@ export interface TooltipProps {
    * unlike the clone-based React/Vue adapters. */
   children?: Snippet;
 }
+
+// ---------------------------------------------------------------------------
+// IconButton
+// ---------------------------------------------------------------------------
+
+export interface IconButtonProps
+  extends Omit<HTMLAttributes<HTMLButtonElement>, "class" | "children"> {
+  icon: IconName;
+  /** Accessible name (rendered as `aria-label`). */
+  label: string;
+  /** Small preset (`.icon-btn--sm`). */
+  small?: boolean;
+  /** Extra classes, merged with the base `.icon-btn` (string only). */
+  class?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Tabs / TabsPanel / Segmented
+// ---------------------------------------------------------------------------
+
+export interface TabsProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Tab definitions (order = visual order). */
+  items: ItemDescriptor[];
+  /** Current active value (bindable — use `bind:value` for two-way
+   * binding; while set, the component follows this prop). */
+  value?: string;
+  /** Initial value for uncontrolled usage (no `value` prop). */
+  defaultValue?: string;
+  /** Reports every selection (fires in controlled usage too). */
+  onValueChange?: (value: string) => void;
+  /** Extra classes, merged with the base `.tabs` (string only). */
+  class?: string;
+  /** `TabsPanel` elements rendered after the tablist. */
+  children?: Snippet;
+}
+
+export interface TabsPanelProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Matches the `value` of the corresponding tab item. */
+  value: string;
+  /** Extra classes, merged with the base `.tab-panel` (string only). */
+  class?: string;
+  /** Panel content. */
+  children?: Snippet;
+}
+
+export interface SegmentedProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Segment definitions (order = visual order). */
+  items: ItemDescriptor[];
+  /** Current active value (bindable — use `bind:value` for two-way
+   * binding; while set, the component follows this prop). */
+  value?: string;
+  /** Initial value for uncontrolled usage (no `value` prop). */
+  defaultValue?: string;
+  /** Reports every selection (fires in controlled usage too). */
+  onValueChange?: (value: string) => void;
+  /** Full-width preset (`.segmented--full`). */
+  full?: boolean;
+  /** Accessible name for the group (`.segmented` has role="group"). */
+  ariaLabel?: string;
+  /** Extra classes, merged with the base `.segmented` (string only). */
+  class?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Dropdown (+ Item / Link / Separator / Head)
+// ---------------------------------------------------------------------------
+
+export interface DropdownProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Trigger content (Svelte snippet). Add `aria-haspopup`/
+   * `aria-expanded` to it yourself — Svelte cannot inject attributes into
+   * arbitrary children (the React/Vue adapters clone and merge). */
+  trigger?: Snippet;
+  /** Open state (bindable — use `bind:open` for two-way binding; its
+   * initial value doubles as the uncontrolled `defaultOpen`). */
+  open?: boolean;
+  /** Reports open-state changes (trigger, outside click, Escape, items). */
+  onOpenChange?: (open: boolean) => void;
+  /** Narrow panel preset (`.dropdown__panel--sm`). */
+  small?: boolean;
+  /** Extra classes, merged with the base `.dropdown` (string only). */
+  class?: string;
+  /** `DropdownItem` / `DropdownLink` / `DropdownSeparator` / `DropdownHead`. */
+  children?: Snippet;
+}
+
+export interface DropdownItemProps
+  extends Omit<HTMLAttributes<HTMLButtonElement>, "class" | "children"> {
+  /** Leading icon (`.ico` before the label). */
+  icon?: IconName;
+  /** Danger treatment (`.dropdown__item--danger`). */
+  danger?: boolean;
+  /** Extra classes, merged with the base `.dropdown__item` (string only). */
+  class?: string;
+  /** Item content. */
+  children?: Snippet;
+}
+
+export interface DropdownLinkProps
+  extends Omit<HTMLAttributes<HTMLAnchorElement>, "class" | "children"> {
+  /** Link target (rendered on the `<a>`; Svelte's HTMLAttributes has no
+   * anchor-specific props, unlike React's AnchorHTMLAttributes). */
+  href?: string;
+  /** Leading icon (`.ico` before the label). */
+  icon?: IconName;
+  /** Danger treatment (`.dropdown__item--danger`). */
+  danger?: boolean;
+  /** Extra classes, merged with the base `.dropdown__item` (string only). */
+  class?: string;
+  /** Link content. */
+  children?: Snippet;
+}
+
+export interface DropdownSeparatorProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Extra classes, merged with the base `.dropdown__sep` (string only). */
+  class?: string;
+}
+
+export interface DropdownHeadProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Extra classes, merged with the base `.dropdown__head` (string only). */
+  class?: string;
+  /** Head content. */
+  children?: Snippet;
+}
+
+// ---------------------------------------------------------------------------
+// Modal / Drawer
+// ---------------------------------------------------------------------------
+
+export interface ModalProps {
+  /** Open state (bindable — use `bind:open` for two-way binding). */
+  open?: boolean;
+  /** Reports open-state changes (Escape, backdrop, close button). */
+  onOpenChange?: (open: boolean) => void;
+  /** Heading rendered as `h2` inside `.modal__head`: string or snippet. */
+  title?: ContentProp;
+  /** Muted description under the heading: string or snippet. */
+  description?: ContentProp;
+  /** Actions row (`.modal__foot`), e.g. Cancel/Confirm: string or snippet. */
+  footer?: ContentProp;
+  /** Wider box preset (`.modal--wide`). */
+  wide?: boolean;
+  /** Close when the backdrop is clicked (default true). */
+  closeOnBackdrop?: boolean;
+  /** Show the close button in the head (default true). */
+  closable?: boolean;
+  /** Override the auto-generated `aria-labelledby` target. */
+  labelledBy?: string;
+  /** Extra classes on `.modal__box` (string only). */
+  class?: string;
+  /** Dialog body content. */
+  children?: Snippet;
+}
+
+export interface DrawerProps {
+  /** Open state (bindable — use `bind:open` for two-way binding). */
+  open?: boolean;
+  /** Reports open-state changes (Escape, backdrop, close button). */
+  onOpenChange?: (open: boolean) => void;
+  /** Accent eyebrow above the title (`.eyebrow--accent`): string or
+   * snippet. */
+  eyebrow?: ContentProp;
+  /** Heading rendered as `h2` inside `.settings__head`: string or snippet. */
+  title?: ContentProp;
+  /** Replaces the default head entirely (eyebrow/title/close are ignored):
+   * string or snippet. */
+  head?: ContentProp;
+  /** Show the close button (default true; ignored when `head` is set). */
+  closable?: boolean;
+  /** Override the auto-generated `aria-labelledby` target. */
+  labelledBy?: string;
+  /** Extra classes on the aside (string only). */
+  class?: string;
+  /** Drawer body content. */
+  children?: Snippet;
+}
+
+// ---------------------------------------------------------------------------
+// Toast (types live in contexts.ts — re-exported for the public API)
+// ---------------------------------------------------------------------------
+
+export type { ToastApi, ToastOptions, ToastTone } from "./contexts.js";

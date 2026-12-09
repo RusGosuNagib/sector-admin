@@ -25,6 +25,20 @@ export { default as Skeleton } from "./components/Skeleton.svelte";
 export { default as Progress } from "./components/Progress.svelte";
 export { default as CircularProgress } from "./components/CircularProgress.svelte";
 export { default as Tooltip } from "./components/Tooltip.svelte";
+export { default as IconButton } from "./components/IconButton.svelte";
+export { default as Tabs } from "./components/Tabs.svelte";
+export { default as TabsPanel } from "./components/TabsPanel.svelte";
+export { default as Segmented } from "./components/Segmented.svelte";
+export { default as Dropdown } from "./components/Dropdown.svelte";
+export { default as DropdownItem } from "./components/DropdownItem.svelte";
+export { default as DropdownLink } from "./components/DropdownLink.svelte";
+export { default as DropdownSeparator } from "./components/DropdownSeparator.svelte";
+export { default as DropdownHead } from "./components/DropdownHead.svelte";
+export { default as Modal } from "./components/Modal.svelte";
+export { default as Drawer } from "./components/Drawer.svelte";
+export { default as ToastProvider } from "./components/ToastProvider.svelte";
+export { useToast } from "./useToast.js";
+export { createFocusTrap, type FocusTrapOptions } from "./focusTrap.js";
 export type {
   ButtonProps,
   ButtonSize,
@@ -66,4 +80,19 @@ export type {
   CircularProgressProps,
   RingTone,
   TooltipProps,
+  IconButtonProps,
+  TabsProps,
+  TabsPanelProps,
+  SegmentedProps,
+  DropdownProps,
+  DropdownItemProps,
+  DropdownLinkProps,
+  DropdownSeparatorProps,
+  DropdownHeadProps,
+  ModalProps,
+  DrawerProps,
+  ToastApi,
+  ToastOptions,
+  ToastTone,
 } from "./types.js";
+export type { ItemDescriptor } from "@sector-ui/core";
