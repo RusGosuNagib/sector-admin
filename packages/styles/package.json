@@ -1,0 +1,29 @@
+{
+  "name": "@sector-ui/styles",
+  "version": "0.1.0",
+  "description": "Sector UI base styles and component styles — the Sector Admin visual language as a stylesheet",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": "./dist/styles.css",
+    "./src/*": "./src/*",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "fonts",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

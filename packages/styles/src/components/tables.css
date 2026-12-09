@@ -1,0 +1,240 @@
+@layer components {
+/* ============================================================
+   Sector UI — Sector Admin
+   tables.css :: data tables, toolbars, pagers
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   tables
+   ------------------------------------------------------------ */
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.table th {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .018);
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table th.is-sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color .15s ease;
+}
+
+.table th.is-sortable:hover { color: var(--accent); }
+
+.table th.is-sortable::after {
+  content: "↕";
+  margin-left: 6px;
+  color: #3d3e44;
+}
+
+.table th.sort-asc { color: var(--accent); }
+.table th.sort-asc::after { content: "↑"; color: var(--accent); }
+.table th.sort-desc { color: var(--accent); }
+.table th.sort-desc::after { content: "↓"; color: var(--accent); }
+
+.table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .045);
+  color: var(--muted);
+}
+
+.table tbody tr {
+  transition: background .14s ease;
+}
+
+.table tbody tr:hover { background: var(--accent-faint); }
+
+.table tbody tr:hover td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.table tbody tr.is-selected {
+  background: var(--accent-soft);
+}
+
+.table tbody tr[hidden] { display: none; }
+
+.table .cell-strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.table .cell-mono {
+  font-family: var(--font-mono);
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+
+.table .cell-id {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+
+.table .cell-dim {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dim);
+}
+
+.table .cell-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.table th.cell-check,
+.table td.cell-check {
+  width: 38px;
+  padding-right: 0;
+}
+
+.table .amount { font-family: var(--font-mono); color: var(--ink); }
+.table .amount--pos { color: var(--ok); }
+.table .amount--neg { color: var(--danger); }
+
+.table--comfortable td { padding: 14px 16px; }
+
+/* table toolbar */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-toolbar .search { width: auto; flex: 1 1 220px; }
+
+.table-toolbar .input,
+.table-toolbar .select-wrap { height: 34px; }
+
+.table-toolbar__count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--dim);
+}
+
+.table-toolbar__count b { color: var(--accent); font-weight: 400; }
+
+.table-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-skeleton .skeleton { height: 12px; }
+.table-skeleton .skeleton:nth-child(2n) { width: 82%; }
+
+.table-empty { padding: 40px 16px; }
+
+/* bulk bar */
+.bulkbar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+
+.bulkbar.is-visible { display: flex; }
+
+.bulkbar__actions { margin-left: auto; display: flex; gap: 6px; }
+
+/* table foot + pagination */
+.table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pager button,
+.pager a {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-decoration: none;
+  transition: color .14s ease, border-color .14s ease, background .14s ease;
+}
+
+.pager button:hover,
+.pager a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.pager .is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.pager .is-disabled {
+  opacity: .3;
+  pointer-events: none;
+}
+
+.pager .ico { width: 13px; height: 13px; }
+
+
+@media (max-width: 640px) {
+  .table-toolbar .search { flex-basis: 100%; }
+}
+}
+
+
+@media (max-width: 760px) {
+  .table-wrap {
+    box-shadow: inset -14px 0 14px -14px var(--accent);
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@sector-ui/tokens",
+  "version": "0.1.0",
+  "description": "Sector UI design tokens — CSS custom properties (colors, typography, spacing, radii, z-index, themes)",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

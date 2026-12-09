@@ -1,0 +1,17 @@
+/* ============================================================
+   Sector UI :: aggregate stylesheet (source form)
+   Import tokens separately: @sector-ui/tokens/tokens.css
+   Built bundle: @sector-ui/styles/styles.css (dist)
+   ============================================================ */
+
+@layer reset, base, layout, components, pages, utilities;
+
+@import "./base.css";
+@import "./components/buttons.css";
+@import "./components/forms.css";
+@import "./components/overlays.css";
+@import "./components/data-display.css";
+@import "./components/tables.css";
+@import "./components/layout.css";
+@import "./components/spinner.css";
+@import "./themes/light.css";
