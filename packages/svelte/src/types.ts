@@ -226,3 +226,245 @@ export interface InputGroupProps
   /** The input (and any trailing controls). */
   children?: Snippet;
 }
+
+// ---------------------------------------------------------------------------
+// Badge / Chip / Spinner / Divider
+// ---------------------------------------------------------------------------
+
+export type BadgeVariant = "default" | "danger" | "muted";
+
+export interface BadgeProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "class" | "children"> {
+  variant?: BadgeVariant;
+  /** Extra classes, merged with the base `.badge` (string only). */
+  class?: string;
+  /** Badge content (Svelte snippet). */
+  children?: Snippet;
+}
+
+export type ChipVariant =
+  | "default"
+  | "accent"
+  | "ok"
+  | "warn"
+  | "danger"
+  | "info"
+  | "muted";
+
+export interface ChipProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "class" | "children"> {
+  variant?: ChipVariant;
+  /** Extra classes, merged with the base `.chip` (string only). */
+  class?: string;
+  /** Chip content (Svelte snippet). */
+  children?: Snippet;
+}
+
+export type SpinnerSize = "sm" | "md" | "lg";
+
+export interface SpinnerProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "class" | "children"> {
+  size?: SpinnerSize;
+  /** Extra classes, merged with the base `.spinner` (string only). */
+  class?: string;
+}
+
+export interface DividerProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Extra classes, merged with the base `.rule` (string only). */
+  class?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Panel / Stat
+// ---------------------------------------------------------------------------
+
+export interface PanelProps
+  extends Omit<
+    HTMLAttributes<HTMLElement>,
+    "class" | "children" | "title"
+  > {
+  /** Heading rendered as `h2.panel__title` (head appears when set). */
+  title?: ContentProp;
+  /** Muted mono annotation on the right of the head (`.mono.dim`). */
+  meta?: ContentProp;
+  /** Right-side controls (buttons/chips); takes the head's right slot
+   * and wins over `meta`. */
+  actions?: ContentProp;
+  /** Skip the `.panel__body` wrapper (render children directly). */
+  noBody?: boolean;
+  /** Extra classes, merged with the base `.panel` (string only). */
+  class?: string;
+  /** Panel content. */
+  children?: Snippet;
+}
+
+export interface StatDelta {
+  direction?: "up" | "down" | "flat";
+  /** Main delta text, e.g. "12.4%". */
+  text: ContentProp;
+  /** Trailing comparison label, e.g. "VS LAST CYCLE". */
+  compare?: ContentProp;
+}
+
+export interface StatProps
+  extends Omit<HTMLAttributes<HTMLElement>, "class" | "children"> {
+  /** KPI label (`.stat__label`). */
+  label: ContentProp;
+  /** KPI value (`.stat__value`). */
+  value: ContentProp;
+  icon?: IconName;
+  delta?: StatDelta | null;
+  /** Inverted "solid" treatment (`.stat--solid`). */
+  solid?: boolean;
+  /** Optional snippet inside `.stat__spark` (charts stay consumer-side). */
+  spark?: Snippet;
+  /** Extra classes, merged with the base `.stat` (string only). */
+  class?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Text / Avatar / EmptyState
+// ---------------------------------------------------------------------------
+
+export type TextElement = "p" | "span" | "div" | "small" | "strong" | "label";
+
+export type TextTone =
+  | "default"
+  | "muted"
+  | "dim"
+  | "accent"
+  | "ok"
+  | "info"
+  | "warn"
+  | "danger";
+
+export type TextSize = 8 | 9 | 10 | 11 | 12 | 13 | 14;
+
+export interface TextProps
+  extends Omit<HTMLAttributes<HTMLElement>, "class" | "children"> {
+  /** Rendered element (default `p`). */
+  as?: TextElement;
+  tone?: TextTone;
+  /** Font size via the template's `.fs-*` utilities (px). */
+  size?: TextSize;
+  mono?: boolean;
+  eyebrow?: boolean;
+  strong?: boolean;
+  nowrap?: boolean;
+  /** Extra classes, merged with the utility classes (string only). */
+  class?: string;
+  /** Text content (Svelte snippet). */
+  children?: Snippet;
+}
+
+export type AvatarSize = "sm" | "md" | "lg" | "xl";
+
+export interface AvatarProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "class" | "children"> {
+  /** Pre-formatted initials, e.g. "KV". Wins over `name` and children. */
+  initials?: string;
+  /** Full name; up to two initials are derived when `initials` is absent. */
+  name?: string;
+  size?: AvatarSize;
+  /** Circular crop (`.avatar--round`). */
+  round?: boolean;
+  /** Extra classes, merged with the base `.avatar` (string only). */
+  class?: string;
+  /** Fallback content (Svelte snippet) when no initials can be derived. */
+  children?: Snippet;
+}
+
+export interface EmptyStateProps
+  extends Omit<
+    HTMLAttributes<HTMLDivElement>,
+    "class" | "children" | "title"
+  > {
+  icon?: IconName;
+  /** Bold line (`<strong>`). */
+  title?: ContentProp;
+  /** Description (`<p>`). */
+  description?: ContentProp;
+  /** Dashed border variant (`.empty-state.dashed-box`). */
+  dashed?: boolean;
+  /** Extra classes, merged with the base `.empty-state` (string only). */
+  class?: string;
+  /** Optional action below the text (buttons, links…). */
+  children?: Snippet;
+}
+
+// ---------------------------------------------------------------------------
+// Alert / Skeleton / Progress / CircularProgress
+// ---------------------------------------------------------------------------
+
+export type AlertTone = "default" | "ok" | "warn" | "danger" | "info";
+
+export interface AlertProps
+  extends Omit<
+    HTMLAttributes<HTMLDivElement>,
+    "class" | "children" | "title"
+  > {
+  tone?: AlertTone;
+  /** Bold lead-in rendered as `<strong>`. */
+  title?: ContentProp;
+  /** Override the tone's default icon. */
+  icon?: IconName;
+  /** Show the trailing dismiss button (`.alert__close`). */
+  dismissible?: boolean;
+  /** Called when the dismiss button is clicked. */
+  onDismiss?: () => void;
+  /** Extra classes, merged with the base `.alert` (string only). */
+  class?: string;
+  /** Alert body content (Svelte snippet). */
+  children?: Snippet;
+}
+
+export interface SkeletonProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Bar width in percent (0–100), mapped to the `--v` custom property. */
+  width?: number;
+  /** Bar height in px (defaults to the stylesheet value). */
+  height?: number;
+  /** Extra classes, merged with the base `.skeleton` (string only). */
+  class?: string;
+}
+
+export interface ProgressProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Percent complete (0–100), mapped to the `--v` custom property. */
+  value: number;
+  /** Extra classes, merged with the base `.meter` (string only). */
+  class?: string;
+}
+
+export type RingTone = "default" | "ok" | "danger" | "info" | "warn";
+
+export interface CircularProgressProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "children"> {
+  /** Percent complete (0–100), mapped to the `--v` custom property. */
+  value: number;
+  /** Bold center value; defaults to "`{value}%`". */
+  valueLabel?: ContentProp;
+  /** Muted caption under the value (`.ring__inner small`). */
+  label?: ContentProp;
+  tone?: RingTone;
+  /** Large preset (`.ring--lg`, 124px). */
+  large?: boolean;
+  /** Custom diameter in px (sets `--size`), wins over `large`. */
+  size?: number;
+  /** Extra classes, merged with the base `.ring` (string only). */
+  class?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Tooltip
+// ---------------------------------------------------------------------------
+
+export interface TooltipProps {
+  /** Tooltip text (rendered via the template's `data-tip` CSS). */
+  tip: string;
+  /** Trigger content (Svelte snippet), rendered inside the `data-tip`
+   * wrapper — Svelte cannot inject attributes into an arbitrary child,
+   * unlike the clone-based React/Vue adapters. */
+  children?: Snippet;
+}
