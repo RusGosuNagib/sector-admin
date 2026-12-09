@@ -155,7 +155,6 @@ pnpm lib:build        # собрать все пакеты
 │   ├── check-budgets.mjs       # perf:check
 │   ├── check-version.mjs       # release:check
 │   └── security-check.mjs      # CSP/inline/security.txt
-├── .github/workflows/ci.yml    # lint + tests, без деплоя
 └── assets/
     ├── css/
     │   ├── base.css            # токены, reset, утилиты, z-index
@@ -226,7 +225,7 @@ npm run release:check  # version sync
 npm run pack:check     # npm tarball preview
 ```
 
-CI находится в `.github/workflows/ci.yml`: install → lint → Playwright Chromium → tests. Публикация — через ветку `gh-pages` (см. `docs/github-pages.md`), без deploy Actions. Dev-сервер отдаёт gzip и security headers; Lighthouse на dashboard/login: Performance 98/99, Accessibility 100.
+Публикация — через ветку `gh-pages` (см. `docs/github-pages.md`), без GitHub Actions и CI-воркфлоу. Dev-сервер отдаёт gzip и security headers; Lighthouse на dashboard/login: Performance 98/99, Accessibility 100.
 
 ## Что уже работает
 
