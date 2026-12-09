@@ -25,7 +25,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "svelte-package -i src -o dist",
+    "build": "svelte-package -i src -o dist && node ../../scripts/prune-svelte-dist.mjs",
     "test": "vitest run",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --output human",
     "prepublishOnly": "npm run build"
